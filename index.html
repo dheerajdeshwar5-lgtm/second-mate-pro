@@ -34,13 +34,81 @@ footer{text-align:center;padding:25px;color:#64748b}
 .admin label{display:block;margin-top:10px}
 .question-item{background:#243449;padding:12px;border-radius:8px;margin:10px 0}
 @media(max-width:500px){.grid{grid-template-columns:1fr}main{padding:13px}}
+ 
+.mep-header {
+  background:
+    linear-gradient(90deg, rgba(4,22,45,.94), rgba(4,22,45,.18)),
+    url('ship.jpg') center / cover no-repeat;
+  color: white;
+  min-height: 220px;
+  padding: 35px 22px;
+  display: flex;
+  align-items: center;
+  border-bottom: 5px solid #e5b442;
+}
+
+.mep-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mep-logo {
+  width: 75px;
+  height: 75px;
+  border: 3px solid #e5b442;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #e5b442;
+}
+
+.mep-header h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+  color: white;
+}
+
+.mep-header h1 span {
+  color: #e5b442;
+}
+
+.mep-header p {
+  color: white;
+  margin: 0;
+  font-size: 14px;
+}
+
+@media(max-width:500px) {
+  .mep-header {
+    min-height: 190px;
+    padding: 25px 12px;
+  }
+  .mep-logo {
+    width: 55px;
+    height: 55px;
+    font-size: 35px;
+  }
+  .mep-header h1 {
+    font-size: 21px;
+  }
+}
+
 </style>
 </head>
 <body>
 
-<header>
-<h1>⚓ Second Mate Pro</h1>
-<p>Merchant Navy Examination Preparation</p>
+
+<header class="mep-header">
+  <div class="mep-brand">
+    <div class="mep-logo">⚓</div>
+    <div>
+      <h1>MARITIME <span>EXAM PRO</span></h1>
+      <p>Merchant Navy Examination Preparation</p>
+    </div>
+  </div>
 </header>
 
 <main>
