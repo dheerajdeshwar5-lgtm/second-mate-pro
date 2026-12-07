@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,7 +211,7 @@ footer{text-align:center;padding:25px;color:#64748b}
 
 <main>
 
-<!-- MAIN DASHBOARD: 8 FOLDERS -->
+<!-- MAIN DASHBOARD -->
 
 <section id="home">
 <h2>Dashboard</h2>
@@ -225,6 +224,17 @@ footer{text-align:center;padding:25px;color:#64748b}
 <p>Mock Tests: <b id="tests">0</b></p>
 <p>Total Correct Answers: <b id="correct">0</b></p>
 <p>Last Score: <b id="last">-</b></p>
+</div>
+</section>
+
+<!-- SECOND MATE FG SUBJECTS -->
+
+<section id="secondMatePage" class="hidden">
+<button class="secondary" onclick="show('home')">← Back to Dashboard</button>
+<div class="card">
+<h2 class="folder-page-title">Second Mate FG</h2>
+<p>Select your subject.</p>
+<div class="grid" id="subjects"></div>
 </div>
 </section>
 
@@ -243,10 +253,10 @@ footer{text-align:center;padding:25px;color:#64748b}
 </div>
 </section>
 
-<!-- SECOND MATE SUBJECT PAGE - UNCHANGED -->
+<!-- SUBJECT MENU -->
 
 <section id="subjectPage" class="hidden">
-<button class="secondary" onclick="show('home')">← Back</button>
+<button class="secondary" onclick="show('secondMatePage')">← Back to Subjects</button>
 <div class="card">
 <h2 id="subjectTitle"></h2>
 <p>Select what you want to study.</p>
@@ -314,7 +324,7 @@ footer{text-align:center;padding:25px;color:#64748b}
 </main>
 
 <footer>
-Second Mate Pro ©️ 2026<br>Merchant Navy Examination Preparation
+Maritime Exam Pro © 2026<br>Merchant Navy Examination Preparation
 </footer>
 
 <!-- ADMIN LOGIN -->
@@ -330,7 +340,7 @@ Second Mate Pro ©️ 2026<br>Merchant Navy Examination Preparation
 <!-- ADMIN DASHBOARD -->
 
 <div id="adminDashboard" class="admin hidden">
-<h2>⚓ Second Mate Pro</h2>
+<h2>⚓ Maritime Exam Pro</h2>
 <h3>Admin Dashboard</h3>
 <p>Upload and manage MCQs</p>
 
@@ -405,7 +415,7 @@ const adminAuth=firebase.auth();
 const db=firebase.firestore();
 const ADMIN_UID="UunzHeOprWXKMS9kaUMimq3dj7T2";
 
-/* SECOND MATE SUBJECTS - SAME AS BEFORE */
+/* SECOND MATE SUBJECTS */
 
 const subjects=[
  "Bridge Equipment",
@@ -464,7 +474,7 @@ function backSubject(){
  show("subjectPage");
 }
 
-/* DISPLAY 8 FOLDERS */
+/* DISPLAY 8 MAIN FOLDERS */
 
 document.getElementById("folders").innerHTML=folders.map((f,i)=>`
  <div class="folder-card" onclick="openFolder(${i})">
@@ -475,24 +485,29 @@ document.getElementById("folders").innerHTML=folders.map((f,i)=>`
  </div>
 `).join("");
 
+/* DISPLAY SIX SUBJECTS INSIDE SECOND MATE FG */
+
+document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`
+ <div class="card subject" onclick="selectSubject(${i})">
+  <h3>⚓ ${s}</h3>
+  <p>Open Subject →</p>
+ </div>
+`).join("");
+
 function openFolder(i){
  const folder=folders[i];
 
- /* SECOND MATE OPENS THE EXISTING SUBJECT PAGE */
-
  if(i===0){
-  show("subjectPage");
+  show("secondMatePage");
   return;
  }
-
- /* OTHER SEVEN FOLDERS */
 
  document.getElementById("folderTitle").innerText=folder.name;
  document.getElementById("folderDescription").innerText=folder.description;
  show("folderPage");
 }
 
-/* SECOND MATE SUBJECT NAVIGATION */
+/* SUBJECT NAVIGATION */
 
 function selectSubject(i){
  selectedSubject=subjects[i];
@@ -501,7 +516,7 @@ function selectSubject(i){
  show("subjectPage");
 }
 
-/* FIREBASE MCQ DATABASE - UNCHANGED */
+/* FIREBASE MCQ DATABASE - SAME COLLECTION PATHS */
 
 function mcqCollection(subject){
  return db.collection("subjects").doc(slugs[subject]).collection("mcqs");
@@ -575,9 +590,11 @@ function openNotes(){
  document.getElementById("notesArea").innerHTML=`<div class="card info"><h3>${esc(selectedSubject)} Notes</h3><p>Study notes will be uploaded here.</p></div>`;
 }
 
-function openMock(){show("mock");}
+function openMock(){
+ show("mock");
+}
 
-/* MOCK TEST - SAME SETTINGS */
+/* MOCK TEST - 90 MINUTES, 25 MCQS, NO NEGATIVE MARKING */
 
 async function startTest(){
  const bank=await loadMCQs(selectedSubject);
@@ -654,7 +671,7 @@ function updateStats(){
 
 updateStats();
 
-/* ADMIN LOGIN - UNCHANGED */
+/* ADMIN LOGIN */
 
 async function adminLoginNow(){
  const email=document.getElementById("adminEmail").value.trim();
