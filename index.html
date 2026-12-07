@@ -5,7 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maritime Exam Pro</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#142b45}
@@ -41,182 +44,222 @@ footer{text-align:center;padding:25px;color:#64748b}
 .admin label{display:block;margin-top:10px}
 .item{background:#f1f5f9;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
 .result-answer{background:#edf3f8;padding:13px;border-radius:8px;margin:10px 0}
-.pdf-frame{width:100%;height:75vh;border:1px solid #ccd5df;border-radius:8px}
+.pdf-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;background:#102b50;padding:12px;border-radius:9px;margin-bottom:12px}
+.pdf-toolbar button{margin:2px;padding:10px 13px}
+.pdf-toolbar span{color:white;font-weight:bold;padding:5px}
+#pdfCanvasContainer{background:#dce4ed;padding:10px;border-radius:8px;min-height:300px;overflow:auto;text-align:center}
+#pdfCanvas{display:block;max-width:100%;height:auto;margin:auto;background:white;box-shadow:0 2px 8px #0003}
 @media(max-width:550px){
- .mep-header{min-height:160px;padding:20px 12px}
- .mep-brand{gap:12px}
- .mep-logo{width:65px;height:65px;min-width:65px;padding:6px}
- .mep-header h1{font-size:20px;letter-spacing:.5px}
- .mep-header p{font-size:8px;letter-spacing:.5px}
- main{padding:12px}
- .folder-grid{gap:10px}
- .folder-card{padding:16px 10px;min-height:120px}
- .folder-card h3{font-size:14px}
- .folder-icon{font-size:29px}
- .menu{grid-template-columns:1fr 1fr}
+.mep-header{min-height:160px;padding:20px 12px}
+.mep-brand{gap:12px}
+.mep-logo{width:65px;height:65px;min-width:65px;padding:6px}
+.mep-header h1{font-size:20px;letter-spacing:.5px}
+.mep-header p{font-size:8px;letter-spacing:.5px}
+main{padding:12px}
+.folder-grid{gap:10px}
+.folder-card{padding:16px 10px;min-height:120px}
+.folder-card h3{font-size:14px}
+.folder-icon{font-size:29px}
+.menu{grid-template-columns:1fr 1fr}
+.pdf-toolbar button{font-size:12px;padding:9px}
 }
 </style>
 </head>
+
 <body>
 
 <header class="mep-header" id="siteHeader">
- <div class="mep-brand">
-  <div class="mep-logo">
-   <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="60" cy="60" r="53" fill="none" stroke="#e5b442" stroke-width="2"/>
-    <path d="M60 9 L65 43 L60 35 L55 43 Z" fill="#e5b442"/>
-    <path d="M60 111 L65 77 L60 85 L55 77 Z" fill="#e5b442"/>
-    <path d="M9 60 L43 55 L35 60 L43 65 Z" fill="#e5b442"/>
-    <path d="M111 60 L77 55 L85 60 L77 65 Z" fill="#e5b442"/>
-    <path d="M23 72 L97 72 L85 89 L36 89 Z" fill="#e5b442" stroke="#fff"/>
-    <path d="M39 70 L39 59 L81 59 L81 70 Z" fill="#e5b442"/>
-    <path d="M25 96 Q35 90 45 96 T65 96 T85 96 T100 96" fill="none" stroke="#e5b442" stroke-width="2"/>
-   </svg>
-  </div>
-  <div>
-   <h1>MARITIME <span>EXAM PRO</span></h1>
-   <p>MERCHANT NAVY EXAMINATION PREPARATION</p>
-  </div>
- </div>
+<div class="mep-brand">
+<div class="mep-logo">
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" r="53" fill="none" stroke="#e5b442" stroke-width="2"/>
+<path d="M60 9 L65 43 L60 35 L55 43 Z" fill="#e5b442"/>
+<path d="M60 111 L65 77 L60 85 L55 77 Z" fill="#e5b442"/>
+<path d="M9 60 L43 55 L35 60 L43 65 Z" fill="#e5b442"/>
+<path d="M111 60 L77 55 L85 60 L77 65 Z" fill="#e5b442"/>
+<path d="M23 72 L97 72 L85 89 L36 89 Z" fill="#e5b442" stroke="#fff"/>
+<path d="M39 70 L39 59 L81 59 L81 70 Z" fill="#e5b442"/>
+<path d="M25 96 Q35 90 45 96 T65 96 T85 96 T100 96" fill="none" stroke="#e5b442" stroke-width="2"/>
+</svg>
+</div>
+<div>
+<h1>MARITIME <span>EXAM PRO</span></h1>
+<p>MERCHANT NAVY EXAMINATION PREPARATION</p>
+</div>
+</div>
 </header>
 
 <main>
+
 <section id="home">
- <h2>Dashboard</h2>
- <p>Select your examination category.</p>
- <div class="folder-grid" id="folders"></div>
- <div class="card">
-  <h3>My Progress</h3>
-  <p>Mock Tests: <b id="tests">0</b></p>
-  <p>Last Test: <b id="last">-</b></p>
- </div>
+<h2>Dashboard</h2>
+<p>Select your examination category.</p>
+<div class="folder-grid" id="folders"></div>
+<div class="card">
+<h3>My Progress</h3>
+<p>Mock Tests: <b id="tests">0</b></p>
+<p>Last Test: <b id="last">-</b></p>
+</div>
 </section>
 
 <section id="secondMatePage" class="hidden">
- <button class="secondary" onclick="show('home')">← Dashboard</button>
- <div class="card"><h2>Second Mate FG</h2><p>Select subject.</p><div class="grid" id="subjects"></div></div>
+<button class="secondary" onclick="show('home')">← Dashboard</button>
+<div class="card">
+<h2>Second Mate FG</h2>
+<p>Select subject.</p>
+<div class="grid" id="subjects"></div>
+</div>
 </section>
 
 <section id="folderPage" class="hidden">
- <button class="secondary" onclick="show('home')">← Dashboard</button>
- <div class="card"><h2 id="folderTitle"></h2><p id="folderDescription"></p><div class="info">Study material will be added here.</div></div>
+<button class="secondary" onclick="show('home')">← Dashboard</button>
+<div class="card">
+<h2 id="folderTitle"></h2>
+<p id="folderDescription"></p>
+<div class="info">Study material will be added here.</div>
+</div>
 </section>
 
 <section id="subjectPage" class="hidden">
- <button class="secondary" onclick="show('secondMatePage')">← Back</button>
- <div class="card">
-  <h2 id="subjectTitle"></h2>
-  <p>Select what you want to study.</p>
-  <div class="menu">
-   <button onclick="openMaterials('Books')">📚 Books</button>
-   <button onclick="openMaterials('Notes')">📖 Notes</button>
-   <button onclick="openMock()">⏱ Mock Test</button>
-  </div>
- </div>
+<button class="secondary" onclick="show('secondMatePage')">← Back</button>
+<div class="card">
+<h2 id="subjectTitle"></h2>
+<p>Select what you want to study.</p>
+<div class="menu">
+<button onclick="openMaterials('Books')">📚 Books</button>
+<button onclick="openMaterials('Notes')">📖 Notes</button>
+<button onclick="openMock()">⏱ Mock Test</button>
+</div>
+</div>
 </section>
 
 <section id="materialsPage" class="hidden">
- <button class="secondary" onclick="backSubject()">← Back</button>
- <h2 id="materialHeading"></h2>
- <div id="materialList"></div>
+<button class="secondary" onclick="backSubject()">← Back</button>
+<h2 id="materialHeading"></h2>
+<div id="materialList"></div>
 </section>
 
 <section id="pdfPage" class="hidden">
- <button class="secondary" onclick="backSubject()">← Back</button>
- <h2 id="pdfTitle"></h2>
- <div class="card">
-  <iframe id="pdfFrame" class="pdf-frame" title="PDF Viewer"></iframe>
-  <p class="info">PDF viewing only. Browser or device capture cannot be completely prevented.</p>
- </div>
+<button class="secondary" onclick="backSubject()">← Back</button>
+<h2 id="pdfTitle"></h2>
+<div class="card">
+<div class="pdf-toolbar">
+<button onclick="previousPDFPage()">◀ Previous</button>
+<span id="pdfPageInfo">Page 0 / 0</span>
+<button onclick="nextPDFPage()">Next ▶</button>
+<button onclick="zoomPDF(0.2)">＋ Zoom</button>
+<button onclick="zoomPDF(-0.2)">－ Zoom</button>
+</div>
+<div id="pdfCanvasContainer">
+<p id="pdfLoading">Loading PDF...</p>
+<canvas id="pdfCanvas" style="display:none"></canvas>
+</div>
+<p class="info">PDF viewing only. Browser or device capture cannot be completely prevented.</p>
+</div>
 </section>
 
 <section id="mock" class="hidden">
- <button class="secondary" onclick="backSubject()">← Back</button>
- <div class="card">
-  <h2>Written Mock Examination</h2>
-  <p>Subject: <b id="mockSubject"></b></p>
-  <p>Duration: <b id="mockDuration"></b></p>
-  <p>Maximum Questions: 15</p>
-  <p>No MCQ options.</p>
-  <button onclick="startTest()">Start Test</button>
- </div>
+<button class="secondary" onclick="backSubject()">← Back</button>
+<div class="card">
+<h2>Written Mock Examination</h2>
+<p>Subject: <b id="mockSubject"></b></p>
+<p>Duration: <b id="mockDuration"></b></p>
+<p>Maximum Questions: 15</p>
+<p>No MCQ options.</p>
+<button onclick="startTest()">Start Test</button>
+</div>
 </section>
 
 <section id="test" class="hidden">
- <h2>Written Mock Test</h2>
- <h3 id="timer">02:00:00</h3>
- <div class="card">
-  <p id="testNumber"></p>
-  <div id="testQuestion"></div>
- </div>
- <button class="secondary" onclick="previousQuestion()">Previous</button>
- <button onclick="nextQuestion()">Next</button>
- <button class="danger" onclick="submitTest()">Submit Test</button>
+<h2>Written Mock Test</h2>
+<h3 id="timer">02:00:00</h3>
+<div class="card">
+<p id="testNumber"></p>
+<div id="testQuestion"></div>
+</div>
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="danger" onclick="submitTest()">Submit Test</button>
 </section>
 
 <section id="result" class="hidden">
- <h2>Test Result</h2>
- <div class="card"><h2 id="score"></h2><p id="details"></p></div>
- <div id="reviewArea"></div>
- <button onclick="backSubject()">Back to Subject</button>
- <button onclick="show('home')">Dashboard</button>
+<h2>Test Result</h2>
+<div class="card"><h2 id="score"></h2><p id="details"></p></div>
+<div id="reviewArea"></div>
+<button onclick="backSubject()">Back to Subject</button>
+<button onclick="show('home')">Dashboard</button>
 </section>
 
 <section id="studentAuth" class="hidden">
- <button class="secondary" onclick="show('home')">← Back</button>
- <div class="card">
-  <h2>Student Signup / Login</h2>
-  <input id="studentName" placeholder="Full Name (Signup)">
-  <input id="studentEmail" type="email" placeholder="Email Address">
-  <input id="studentPassword" type="password" placeholder="Password">
-  <button onclick="studentSignup()">Sign Up</button>
-  <button onclick="studentLogin()">Login</button>
-  <button class="secondary" onclick="studentLogout()">Logout</button>
-  <p id="studentMessage"></p><p id="studentStatus"></p>
- </div>
+<button class="secondary" onclick="show('home')">← Back</button>
+<div class="card">
+<h2>Student Signup / Login</h2>
+<input id="studentName" placeholder="Full Name (Signup)">
+<input id="studentEmail" type="email" placeholder="Email Address">
+<input id="studentPassword" type="password" placeholder="Password">
+<button onclick="studentSignup()">Sign Up</button>
+<button onclick="studentLogin()">Login</button>
+<button class="secondary" onclick="studentLogout()">Logout</button>
+<p id="studentMessage"></p>
+<p id="studentStatus"></p>
+</div>
 </section>
+
 </main>
 
 <footer id="siteFooter">Maritime Exam Pro © 2026<br>Merchant Navy Examination Preparation</footer>
 
 <div id="adminLogin" class="card" style="max-width:430px;margin:25px auto">
- <h2>Admin Login</h2>
- <input id="adminEmail" type="email" placeholder="Admin Email">
- <input id="adminPassword" type="password" placeholder="Admin Password">
- <button onclick="adminLogin()">Login</button>
- <p id="adminMessage"></p>
+<h2>Admin Login</h2>
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPassword" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login</button>
+<p id="adminMessage"></p>
 </div>
 
 <div id="adminDashboard" class="admin hidden">
- <h2>⚓ Maritime Exam Pro</h2>
- <h3>Admin Dashboard</h3>
- <div class="card">
-  <h3>Upload Books / Notes PDF</h3>
-  <label>Type</label>
-  <select id="uploadType"><option>Books</option><option>Notes</option></select>
-  <label>Subject</label><select id="uploadSubject"></select>
-  <label>PDF Title</label><input id="uploadTitle" placeholder="PDF Title">
-  <label>Select PDF (maximum 20 MB)</label><input id="uploadFile" type="file" accept="application/pdf">
-  <button onclick="uploadPDF()">Upload PDF</button>
-  <p id="uploadMessage"></p>
- </div>
- <div class="card">
-  <h3>Manage PDFs</h3>
-  <label>Type</label><select id="manageType" onchange="loadAdminPDFs()"><option>Books</option><option>Notes</option></select>
-  <label>Subject</label><select id="manageSubject" onchange="loadAdminPDFs()"></select>
-  <div id="adminPDFList"></div>
- </div>
- <div class="card">
-  <h3>Written Mock Test Questions</h3>
-  <label>Subject</label><select id="questionSubject" onchange="loadQuestions()"></select>
-  <label>Question</label><textarea id="qText"></textarea>
-  <label>Correct Answer</label><textarea id="qAnswer"></textarea>
-  <label>Solution</label><textarea id="qSolution"></textarea>
-  <button onclick="saveQuestion()">Save Question</button>
-  <p id="questionMessage"></p>
-  <div id="questionList"></div>
- </div>
- <button class="danger" onclick="adminLogout()">Logout</button>
+<h2>⚓ Maritime Exam Pro</h2>
+<h3>Admin Dashboard</h3>
+
+<div class="card">
+<h3>Upload Books / Notes PDF</h3>
+<label>Type</label>
+<select id="uploadType"><option>Books</option><option>Notes</option></select>
+<label>Subject</label>
+<select id="uploadSubject"></select>
+<label>PDF Title</label>
+<input id="uploadTitle" placeholder="PDF Title">
+<label>Select PDF (maximum 20 MB)</label>
+<input id="uploadFile" type="file" accept="application/pdf">
+<button onclick="uploadPDF()">Upload PDF</button>
+<p id="uploadMessage"></p>
+</div>
+
+<div class="card">
+<h3>Manage PDFs</h3>
+<label>Type</label>
+<select id="manageType" onchange="loadAdminPDFs()"><option>Books</option><option>Notes</option></select>
+<label>Subject</label>
+<select id="manageSubject" onchange="loadAdminPDFs()"></select>
+<div id="adminPDFList"></div>
+</div>
+
+<div class="card">
+<h3>Written Mock Test Questions</h3>
+<label>Subject</label>
+<select id="questionSubject" onchange="loadQuestions()"></select>
+<label>Question</label>
+<textarea id="qText"></textarea>
+<label>Correct Answer</label>
+<textarea id="qAnswer"></textarea>
+<label>Solution</label>
+<textarea id="qSolution"></textarea>
+<button onclick="saveQuestion()">Save Question</button>
+<p id="questionMessage"></p>
+<div id="questionList"></div>
+</div>
+
+<button class="danger" onclick="adminLogout()">Logout</button>
 </div>
 
 <script>
@@ -224,297 +267,570 @@ const SUPABASE_URL="https://fptcmlmsbdhkgiojcnwq.supabase.co";
 const SUPABASE_KEY="sb_publishable_i3cT_eW3H90PJYlZze2d4Q_P5CaIxGD";
 const BUCKET="study-notes";
 const ADMIN_EMAIL="dheerajdeshwar5@gmail.com";
+
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
 const subjects=["Bridge Equipment","Meteorology","Cargo Work","TCN","CN","Stability"];
+
 const slugs={
- "Bridge Equipment":"bridge_equipment","Meteorology":"meteorology",
- "Cargo Work":"cargo_work","TCN":"tcn","CN":"cn","Stability":"stability"
+"Bridge Equipment":"bridge_equipment",
+"Meteorology":"meteorology",
+"Cargo Work":"cargo_work",
+"TCN":"tcn",
+"CN":"cn",
+"Stability":"stability"
 };
+
 const folders=[
- {name:"Second Mate FG",icon:"⚓",description:"Second Mate FG Examination"},
- {name:"Chief Mate",icon:"🚢",description:"Chief Mate Examination"},
- {name:"Master FG",icon:"🧭",description:"Master FG Examination"},
- {name:"STCW Courses",icon:"📘",description:"STCW Training and Courses"},
- {name:"DNS / B.Sc Nautical",icon:"🎓",description:"Nautical Science Education"},
- {name:"GP Rating",icon:"🛳️",description:"GP Rating Examination"},
- {name:"MEO Class Exams",icon:"⚙️",description:"Marine Engineer Officer Exams"},
- {name:"GMDSS & ECDIS",icon:"📡",description:"GMDSS and ECDIS Courses"}
+{name:"Second Mate FG",icon:"⚓",description:"Second Mate FG Examination"},
+{name:"Chief Mate",icon:"🚢",description:"Chief Mate Examination"},
+{name:"Master FG",icon:"🧭",description:"Master FG Examination"},
+{name:"STCW Courses",icon:"📘",description:"STCW Training and Courses"},
+{name:"DNS / B.Sc Nautical",icon:"🎓",description:"Nautical Science Education"},
+{name:"GP Rating",icon:"🛳️",description:"GP Rating Examination"},
+{name:"MEO Class Exams",icon:"⚙️",description:"Marine Engineer Officer Exams"},
+{name:"GMDSS & ECDIS",icon:"📡",description:"GMDSS and ECDIS Courses"}
 ];
 
-let selectedSubject="",testQuestions=[],testIndex=0,answers={},seconds=7200,clock=null;
+let selectedSubject="";
+let testQuestions=[];
+let testIndex=0;
+let answers={};
+let seconds=7200;
+let clock=null;
+
+let currentPDF=null;
+let currentPDFPage=1;
+let currentPDFScale=1.2;
+let currentPDFRender=null;
+
 let stats=JSON.parse(localStorage.getItem("mepStats")||'{"tests":0,"last":"-"}');
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
-function backSubject(){clearInterval(clock);show("subjectPage");}
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+function backSubject(){
+clearInterval(clock);
+if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
+show("subjectPage");
+}
 
 document.getElementById("folders").innerHTML=folders.map((f,i)=>`
 <div class="folder-card" onclick="openFolder(${i})">
-<div class="folder-number">FOLDER 0${i+1}</div><div class="folder-icon">${f.icon}</div>
-<h3>${esc(f.name)}</h3><p>Open Folder →</p></div>`).join("");
+<div class="folder-number">FOLDER 0${i+1}</div>
+<div class="folder-icon">${f.icon}</div>
+<h3>${esc(f.name)}</h3>
+<p>Open Folder →</p>
+</div>`).join("");
 
 document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`
 <div class="card" onclick="selectSubject(${i})" style="cursor:pointer;border-left:4px solid #1266a5">
-<h3>⚓ ${esc(s)}</h3><p>Open Subject →</p></div>`).join("");
+<h3>⚓ ${esc(s)}</h3>
+<p>Open Subject →</p>
+</div>`).join("");
 
 ["uploadSubject","manageSubject","questionSubject"].forEach(id=>{
- document.getElementById(id).innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");
+document.getElementById(id).innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 });
 
 function openFolder(i){
- if(i===0){show("secondMatePage");return;}
- document.getElementById("folderTitle").innerText=folders[i].name;
- document.getElementById("folderDescription").innerText=folders[i].description;
- show("folderPage");
+if(i===0){show("secondMatePage");return;}
+document.getElementById("folderTitle").innerText=folders[i].name;
+document.getElementById("folderDescription").innerText=folders[i].description;
+show("folderPage");
 }
+
 function selectSubject(i){
- selectedSubject=subjects[i];
- document.getElementById("subjectTitle").innerText=selectedSubject;
- document.getElementById("mockSubject").innerText=selectedSubject;
- document.getElementById("mockDuration").innerText=selectedSubject==="Meteorology"?"2 Hours":"3 Hours";
- show("subjectPage");
+selectedSubject=subjects[i];
+document.getElementById("subjectTitle").innerText=selectedSubject;
+document.getElementById("mockSubject").innerText=selectedSubject;
+document.getElementById("mockDuration").innerText=selectedSubject==="Meteorology"?"2 Hours":"3 Hours";
+show("subjectPage");
 }
-function folderPath(type,subject){return type.toLowerCase()+"/"+slugs[subject];}
+
+function openMock(){show("mock");}
+
+function folderPath(type,subject){
+return type.toLowerCase()+"/"+slugs[subject];
+}
 
 async function studentSession(){
- const {data,error}=await sb.auth.getSession();
- if(error||!data.session){alert("Please login first.");show("studentAuth");return false;}
- return true;
+const {data,error}=await sb.auth.getSession();
+if(error||!data.session){
+alert("Please login first.");
+show("studentAuth");
+return false;
 }
+return true;
+}
+
 async function openMaterials(type){
- if(!await studentSession())return;
- document.getElementById("materialHeading").innerText=type+" - "+selectedSubject;
- const list=document.getElementById("materialList");
- list.innerText="Loading...";
- show("materialsPage");
- try{
-  const {data,error}=await sb.storage.from(BUCKET).list(folderPath(type,selectedSubject),{limit:100});
-  if(error)throw error;
-  const files=(data||[]).filter(f=>f.name&&f.name.toLowerCase().endsWith(".pdf"));
-  if(!files.length){list.innerHTML="<div class='card info'>No PDFs uploaded yet.</div>";return;}
-  list.innerHTML=files.map(f=>{
-   const path=folderPath(type,selectedSubject)+"/"+f.name;
-   return `<div class="card"><b>${esc(f.name.replace(/\.pdf$/i,""))}</b><br>
-   <button onclick="viewPDF('${encodeURIComponent(path)}','${encodeURIComponent(f.name)}')">View PDF</button></div>`;
-  }).join("");
- }catch(e){list.innerText="Error: "+e.message;}
+if(!await studentSession())return;
+
+document.getElementById("materialHeading").innerText=type+" - "+selectedSubject;
+const list=document.getElementById("materialList");
+list.innerText="Loading...";
+show("materialsPage");
+
+try{
+const {data,error}=await sb.storage.from(BUCKET).list(folderPath(type,selectedSubject),{limit:100});
+if(error)throw error;
+
+const files=(data||[]).filter(f=>f.name&&f.name.toLowerCase().endsWith(".pdf"));
+
+if(!files.length){
+list.innerHTML="<div class='card info'>No PDFs uploaded yet.</div>";
+return;
 }
+
+list.innerHTML=files.map(f=>{
+const path=folderPath(type,selectedSubject)+"/"+f.name;
+return `<div class="card"><b>${esc(f.name.replace(/\.pdf$/i,""))}</b><br>
+<button onclick="viewPDF('${encodeURIComponent(path)}','${encodeURIComponent(f.name)}')">View PDF</button></div>`;
+}).join("");
+
+}catch(e){list.innerText="Error: "+e.message;}
+}
+
+/* PDF VIEWER */
+
 async function viewPDF(p,n){
- if(!await studentSession())return;
- const path=decodeURIComponent(p),name=decodeURIComponent(n);
- try{
-  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,300);
-  if(error)throw error;
-  document.getElementById("pdfTitle").innerText=name;
-  document.getElementById("pdfFrame").src=data.signedUrl+"#toolbar=0&navpanes=0";
-  show("pdfPage");
- }catch(e){alert("PDF error: "+e.message);}
+if(!await studentSession())return;
+
+const path=decodeURIComponent(p);
+const name=decodeURIComponent(n);
+
+try{
+document.getElementById("pdfTitle").innerText=name;
+document.getElementById("pdfLoading").innerText="Loading PDF...";
+document.getElementById("pdfLoading").style.display="block";
+document.getElementById("pdfCanvas").style.display="none";
+
+currentPDF=null;
+currentPDFPage=1;
+currentPDFScale=1.2;
+
+show("pdfPage");
+
+const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);
+if(error)throw error;
+
+const loadingTask=pdfjsLib.getDocument({url:data.signedUrl});
+currentPDF=await loadingTask.promise;
+
+document.getElementById("pdfLoading").style.display="none";
+document.getElementById("pdfCanvas").style.display="block";
+
+await renderPDFPage();
+
+}catch(e){
+document.getElementById("pdfLoading").style.display="block";
+document.getElementById("pdfLoading").innerText="Unable to open PDF: "+e.message;
 }
+}
+
+async function renderPDFPage(){
+if(!currentPDF)return;
+
+if(currentPDFRender){
+currentPDFRender.cancel();
+currentPDFRender=null;
+}
+
+const page=await currentPDF.getPage(currentPDFPage);
+const container=document.getElementById("pdfCanvasContainer");
+const canvas=document.getElementById("pdfCanvas");
+const context=canvas.getContext("2d");
+
+const availableWidth=Math.max(250,container.clientWidth-20);
+const baseViewport=page.getViewport({scale:1});
+const fitScale=Math.min(availableWidth/baseViewport.width,1.5);
+
+const viewport=page.getViewport({scale:fitScale*currentPDFScale});
+
+const outputScale=window.devicePixelRatio||1;
+canvas.width=Math.floor(viewport.width*outputScale);
+canvas.height=Math.floor(viewport.height*outputScale);
+canvas.style.width=viewport.width+"px";
+canvas.style.height=viewport.height+"px";
+
+document.getElementById("pdfPageInfo").innerText=
+"Page "+currentPDFPage+" / "+currentPDF.numPages;
+
+currentPDFRender=page.render({
+canvasContext:context,
+viewport:viewport,
+transform:outputScale!==1?[outputScale,0,0,outputScale,0,0]:null
+});
+
+try{
+await currentPDFRender.promise;
+}catch(e){
+if(e.name!=="RenderingCancelledException")throw e;
+}
+currentPDFRender=null;
+}
+
+function nextPDFPage(){
+if(!currentPDF||currentPDFPage>=currentPDF.numPages)return;
+currentPDFPage++;
+renderPDFPage();
+}
+
+function previousPDFPage(){
+if(!currentPDF||currentPDFPage<=1)return;
+currentPDFPage--;
+renderPDFPage();
+}
+
+function zoomPDF(change){
+if(!currentPDF)return;
+currentPDFScale=Math.max(0.5,Math.min(3,currentPDFScale+change));
+renderPDFPage();
+}
+
+/* STUDENT LOGIN */
 
 async function studentSignup(){
- const name=document.getElementById("studentName").value.trim();
- const email=document.getElementById("studentEmail").value.trim();
- const password=document.getElementById("studentPassword").value;
- const msg=document.getElementById("studentMessage");
- if(!name||!email||password.length<6){msg.innerText="Enter name, email and password (minimum 6 characters).";return;}
- try{
-  const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
-  if(error)throw error;
-  msg.innerText=data.session?"Account created and logged in.":"Account created. Verify your email, then login.";
-  updateStudentStatus();
- }catch(e){msg.innerText=e.message;}
+const name=document.getElementById("studentName").value.trim();
+const email=document.getElementById("studentEmail").value.trim();
+const password=document.getElementById("studentPassword").value;
+const msg=document.getElementById("studentMessage");
+
+if(!name||!email||password.length<6){
+msg.innerText="Enter name, email and password (minimum 6 characters).";
+return;
 }
+
+try{
+const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+if(error)throw error;
+msg.innerText=data.session?"Account created and logged in.":"Account created. Verify your email, then login.";
+updateStudentStatus();
+}catch(e){msg.innerText=e.message;}
+}
+
 async function studentLogin(){
- try{
-  const email=document.getElementById("studentEmail").value.trim();
-  const password=document.getElementById("studentPassword").value;
-  const {error}=await sb.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  document.getElementById("studentMessage").innerText="Login successful.";
-  updateStudentStatus();
- }catch(e){document.getElementById("studentMessage").innerText=e.message;}
+try{
+const email=document.getElementById("studentEmail").value.trim();
+const password=document.getElementById("studentPassword").value;
+const {error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw error;
+document.getElementById("studentMessage").innerText="Login successful.";
+updateStudentStatus();
+}catch(e){document.getElementById("studentMessage").innerText=e.message;}
 }
-async function studentLogout(){await sb.auth.signOut();updateStudentStatus();document.getElementById("studentMessage").innerText="Logged out.";}
+
+async function studentLogout(){
+await sb.auth.signOut();
+updateStudentStatus();
+document.getElementById("studentMessage").innerText="Logged out.";
+}
+
 async function updateStudentStatus(){
- const {data}=await sb.auth.getSession();
- document.getElementById("studentStatus").innerText=data.session?"Logged in: "+data.session.user.email:"Not logged in";
+const {data}=await sb.auth.getSession();
+document.getElementById("studentStatus").innerText=data.session?"Logged in: "+data.session.user.email:"Not logged in";
 }
+
+/* ADMIN */
 
 async function adminLogin(){
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const msg=document.getElementById("adminMessage");
- if(email.toLowerCase()!==ADMIN_EMAIL){msg.innerText="Unauthorized Admin email.";return;}
- try{
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  const {data:role,error:re}=await sb.from("user_roles").select("role").eq("user_id",data.user.id).maybeSingle();
-  if(re)throw re;
-  if(role?.role!=="admin"){await sb.auth.signOut();throw new Error("Admin role not found.");}
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("siteHeader").classList.add("hidden");
-  document.getElementById("siteFooter").classList.add("hidden");
-  document.querySelector("main").classList.add("hidden");
-  document.getElementById("adminDashboard").classList.remove("hidden");
-  loadAdminPDFs();loadQuestions();
- }catch(e){msg.innerText="Login failed: "+e.message;}
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+const msg=document.getElementById("adminMessage");
+
+if(email.toLowerCase()!==ADMIN_EMAIL){
+msg.innerText="Unauthorized Admin email.";
+return;
 }
+
+try{
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw error;
+
+const {data:role,error:re}=await sb.from("user_roles").select("role").eq("user_id",data.user.id).maybeSingle();
+if(re)throw re;
+if(role?.role!=="admin"){
+await sb.auth.signOut();
+throw new Error("Admin role not found.");
+}
+
+document.getElementById("adminLogin").classList.add("hidden");
+document.getElementById("siteHeader").classList.add("hidden");
+document.getElementById("siteFooter").classList.add("hidden");
+document.querySelector("main").classList.add("hidden");
+document.getElementById("adminDashboard").classList.remove("hidden");
+
+loadAdminPDFs();
+loadQuestions();
+
+}catch(e){msg.innerText="Login failed: "+e.message;}
+}
+
 async function isAdmin(){
- const {data}=await sb.auth.getSession();
- return data.session?.user?.email?.toLowerCase()===ADMIN_EMAIL;
+const {data}=await sb.auth.getSession();
+return data.session?.user?.email?.toLowerCase()===ADMIN_EMAIL;
 }
-async function adminLogout(){await sb.auth.signOut();location.reload();}
+
+async function adminLogout(){
+await sb.auth.signOut();
+location.reload();
+}
 
 async function uploadPDF(){
- const msg=document.getElementById("uploadMessage");
- if(!await isAdmin()){msg.innerText="Admin login required.";return;}
- const type=document.getElementById("uploadType").value;
- const subject=document.getElementById("uploadSubject").value;
- const title=document.getElementById("uploadTitle").value.trim();
- const file=document.getElementById("uploadFile").files[0];
- if(!title||!file){msg.innerText="Enter title and choose PDF.";return;}
- if(file.type!=="application/pdf"||file.size>20*1024*1024){msg.innerText="PDF only, maximum 20 MB.";return;}
- const safe=title.replace(/[^\w.-]+/g,"_")+".pdf";
- const path=folderPath(type,subject)+"/"+safe;
- msg.innerText="Uploading...";
- try{
-  const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:true});
-  if(error)throw error;
-  const {error:dbError}=await sb.from("study_materials").upsert({
-   subject,title,category:type,storage_path:path
-  },{onConflict:"storage_path"});
-  if(dbError)throw dbError;
-  msg.innerText="PDF uploaded successfully.";
-  document.getElementById("uploadTitle").value="";
-  document.getElementById("uploadFile").value="";
-  loadAdminPDFs();
- }catch(e){msg.innerText="Upload error: "+e.message;}
+const msg=document.getElementById("uploadMessage");
+
+if(!await isAdmin()){
+msg.innerText="Admin login required.";
+return;
+}
+
+const type=document.getElementById("uploadType").value;
+const subject=document.getElementById("uploadSubject").value;
+const title=document.getElementById("uploadTitle").value.trim();
+const file=document.getElementById("uploadFile").files[0];
+
+if(!title||!file){msg.innerText="Enter title and choose PDF.";return;}
+if(file.type!=="application/pdf"||file.size>20*1024*1024){
+msg.innerText="PDF only, maximum 20 MB.";
+return;
+}
+
+const safe=title.replace(/[^\w.-]+/g,"_")+".pdf";
+const path=folderPath(type,subject)+"/"+safe;
+
+msg.innerText="Uploading...";
+
+try{
+const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:true});
+if(error)throw error;
+
+const {error:dbError}=await sb.from("study_materials").upsert({
+subject,title,category:type,storage_path:path
+},{onConflict:"storage_path"});
+
+if(dbError)throw dbError;
+
+msg.innerText="PDF uploaded successfully.";
+document.getElementById("uploadTitle").value="";
+document.getElementById("uploadFile").value="";
+loadAdminPDFs();
+
+}catch(e){msg.innerText="Upload error: "+e.message;}
 }
 
 async function loadAdminPDFs(){
- if(!await isAdmin())return;
- const type=document.getElementById("manageType").value;
- const subject=document.getElementById("manageSubject").value;
- const list=document.getElementById("adminPDFList");
- list.innerText="Loading...";
- try{
-  const {data,error}=await sb.from("study_materials").select("*").eq("category",type).eq("subject",subject).order("created_at",{ascending:false});
-  if(error)throw error;
-  if(!data.length){list.innerHTML="<p>No PDFs found.</p>";return;}
-  list.innerHTML=data.map(f=>`<div class="item"><b>${esc(f.title)}</b>
-   <p>${esc(f.category)} — ${esc(f.subject)}</p>
-   <button onclick="replacePDF('${f.id}')">Replace PDF</button>
-   <button class="danger" onclick="deletePDF('${f.id}')">Delete</button></div>`).join("");
- }catch(e){list.innerText="Error: "+e.message;}
-}
-async function replacePDF(id){
- const fileInput=document.createElement("input");
- fileInput.type="file";fileInput.accept="application/pdf";
- fileInput.onchange=async()=>{
-  const file=fileInput.files[0];if(!file)return;
-  if(file.type!=="application/pdf"||file.size>20*1024*1024){alert("PDF only, max 20 MB.");return;}
-  const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
-  if(error){alert(error.message);return;}
-  const {error:upError}=await sb.storage.from(BUCKET).update(data.storage_path,file,{contentType:"application/pdf",upsert:true});
-  if(upError){alert(upError.message);return;}
-  alert("PDF replaced.");
-  loadAdminPDFs();
- };
- fileInput.click();
-}
-async function deletePDF(id){
- if(!confirm("Delete this PDF?"))return;
- const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
- if(error){alert(error.message);return;}
- const {error:storageError}=await sb.storage.from(BUCKET).remove([data.storage_path]);
- if(storageError){alert(storageError.message);return;}
- const {error:dbError}=await sb.from("study_materials").delete().eq("id",id);
- if(dbError){alert(dbError.message);return;}
- alert("PDF deleted.");
- loadAdminPDFs();
+if(!await isAdmin())return;
+
+const type=document.getElementById("manageType").value;
+const subject=document.getElementById("manageSubject").value;
+const list=document.getElementById("adminPDFList");
+
+list.innerText="Loading...";
+
+try{
+const {data,error}=await sb.from("study_materials").select("*").eq("category",type).eq("subject",subject).order("created_at",{ascending:false});
+if(error)throw error;
+
+if(!data.length){list.innerHTML="<p>No PDFs found.</p>";return;}
+
+list.innerHTML=data.map(f=>`<div class="item"><b>${esc(f.title)}</b>
+<p>${esc(f.category)} — ${esc(f.subject)}</p>
+<button onclick="replacePDF('${f.id}')">Replace PDF</button>
+<button class="danger" onclick="deletePDF('${f.id}')">Delete</button></div>`).join("");
+
+}catch(e){list.innerText="Error: "+e.message;}
 }
 
+async function replacePDF(id){
+const fileInput=document.createElement("input");
+fileInput.type="file";
+fileInput.accept="application/pdf";
+
+fileInput.onchange=async()=>{
+const file=fileInput.files[0];
+if(!file)return;
+
+if(file.type!=="application/pdf"||file.size>20*1024*1024){
+alert("PDF only, max 20 MB.");
+return;
+}
+
+const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
+if(error){alert(error.message);return;}
+
+const {error:upError}=await sb.storage.from(BUCKET).update(data.storage_path,file,{contentType:"application/pdf",upsert:true});
+if(upError){alert(upError.message);return;}
+
+alert("PDF replaced.");
+loadAdminPDFs();
+};
+
+fileInput.click();
+}
+
+async function deletePDF(id){
+if(!confirm("Delete this PDF?"))return;
+
+const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
+if(error){alert(error.message);return;}
+
+const {error:storageError}=await sb.storage.from(BUCKET).remove([data.storage_path]);
+if(storageError){alert(storageError.message);return;}
+
+const {error:dbError}=await sb.from("study_materials").delete().eq("id",id);
+if(dbError){alert(dbError.message);return;}
+
+alert("PDF deleted.");
+loadAdminPDFs();
+}
+
+/* QUESTIONS */
+
 function qTable(){return sb.from("exam_questions");}
+
 async function saveQuestion(){
- if(!await isAdmin()){alert("Admin login required.");return;}
- const subject=document.getElementById("questionSubject").value;
- const question=document.getElementById("qText").value.trim();
- const answer=document.getElementById("qAnswer").value.trim();
- const solution=document.getElementById("qSolution").value.trim();
- const msg=document.getElementById("questionMessage");
- if(!question||!answer){msg.innerText="Question and correct answer required.";return;}
- const {error}=await qTable().insert({subject,question,written_answer:answer,solution});
- if(error){msg.innerText=error.message;return;}
- msg.innerText="Question saved.";
- document.getElementById("qText").value="";
- document.getElementById("qAnswer").value="";
- document.getElementById("qSolution").value="";
- loadQuestions();
+if(!await isAdmin()){alert("Admin login required.");return;}
+
+const subject=document.getElementById("questionSubject").value;
+const question=document.getElementById("qText").value.trim();
+const answer=document.getElementById("qAnswer").value.trim();
+const solution=document.getElementById("qSolution").value.trim();
+const msg=document.getElementById("questionMessage");
+
+if(!question||!answer){
+msg.innerText="Question and correct answer required.";
+return;
 }
+
+const {error}=await qTable().insert({subject,question,written_answer:answer,solution});
+if(error){msg.innerText=error.message;return;}
+
+msg.innerText="Question saved.";
+document.getElementById("qText").value="";
+document.getElementById("qAnswer").value="";
+document.getElementById("qSolution").value="";
+loadQuestions();
+}
+
 async function loadQuestions(){
- if(!await isAdmin())return;
- const subject=document.getElementById("questionSubject").value;
- const list=document.getElementById("questionList");
- if(!list)return;
- const {data,error}=await qTable().select("*").eq("subject",subject).order("created_at",{ascending:false});
- if(error){list.innerText=error.message;return;}
- list.innerHTML=(data||[]).map(q=>`<div class="item"><b>${esc(q.question)}</b><br><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div>`).join("")||"No questions uploaded.";
+if(!await isAdmin())return;
+
+const subject=document.getElementById("questionSubject").value;
+const list=document.getElementById("questionList");
+if(!list)return;
+
+const {data,error}=await qTable().select("*").eq("subject",subject).order("created_at",{ascending:false});
+if(error){list.innerText=error.message;return;}
+
+list.innerHTML=(data||[]).map(q=>`<div class="item"><b>${esc(q.question)}</b><br>
+<button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div>`).join("")||"No questions uploaded.";
 }
+
 async function deleteQuestion(id){
- if(!confirm("Delete this question?"))return;
- const {error}=await qTable().delete().eq("id",id);
- if(error){alert(error.message);return;}
- loadQuestions();
+if(!confirm("Delete this question?"))return;
+const {error}=await qTable().delete().eq("id",id);
+if(error){alert(error.message);return;}
+loadQuestions();
 }
 
 /* MOCK TEST */
 
 async function startTest(){
- if(!await studentSession())return;
- try{
-  const {data,error}=await qTable().select("*").eq("subject",selectedSubject);
-  if(error)throw error;
-  if(!data?.length){alert("No written questions uploaded yet.");return;}
-  testQuestions=[...data].sort(()=>Math.random()-.5).slice(0,15);
-  testIndex=0;answers={};
-  seconds=selectedSubject==="Meteorology"?7200:10800;
-  show("test");renderTest();updateTimer();
-  clearInterval(clock);
-  clock=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)finishTest(true);},1000);
- }catch(e){alert("Test error: "+e.message);}
+if(!await studentSession())return;
+
+try{
+const {data,error}=await qTable().select("*").eq("subject",selectedSubject);
+if(error)throw error;
+
+if(!data?.length){
+alert("No written questions uploaded yet.");
+return;
 }
+
+testQuestions=[...data].sort(()=>Math.random()-.5).slice(0,15);
+testIndex=0;
+answers={};
+seconds=selectedSubject==="Meteorology"?7200:10800;
+
+show("test");
+renderTest();
+updateTimer();
+
+clearInterval(clock);
+clock=setInterval(()=>{
+seconds--;
+updateTimer();
+if(seconds<=0)finishTest(true);
+},1000);
+
+}catch(e){alert("Test error: "+e.message);}
+}
+
 function updateTimer(){
- const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;
- document.getElementById("timer").innerText=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+const h=Math.floor(seconds/3600);
+const m=Math.floor(seconds%3600/60);
+const s=seconds%60;
+document.getElementById("timer").innerText=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
 }
+
 function renderTest(){
- const q=testQuestions[testIndex];
- document.getElementById("testNumber").innerText="Question "+(testIndex+1)+" of "+testQuestions.length;
- document.getElementById("testQuestion").innerHTML=`<h3>${esc(q.question)}</h3><textarea placeholder="Write your answer..." oninput="answers[testIndex]=this.value">${esc(answers[testIndex]||"")}</textarea>`;
+const q=testQuestions[testIndex];
+document.getElementById("testNumber").innerText="Question "+(testIndex+1)+" of "+testQuestions.length;
+document.getElementById("testQuestion").innerHTML=`<h3>${esc(q.question)}</h3><textarea placeholder="Write your answer..." oninput="answers[testIndex]=this.value">${esc(answers[testIndex]||"")}</textarea>`;
 }
-function nextQuestion(){if(testIndex<testQuestions.length-1){testIndex++;renderTest();}}
-function previousQuestion(){if(testIndex>0){testIndex--;renderTest();}}
-function submitTest(){if(confirm("Submit examination?"))finishTest(false);}
+
+function nextQuestion(){
+if(testIndex<testQuestions.length-1){testIndex++;renderTest();}
+}
+
+function previousQuestion(){
+if(testIndex>0){testIndex--;renderTest();}
+}
+
+function submitTest(){
+if(confirm("Submit examination?"))finishTest(false);
+}
+
 function finishTest(auto){
- if(!testQuestions.length)return;
- clearInterval(clock);
- const attempted=Object.values(answers).filter(x=>String(x).trim()).length;
- stats.tests++;stats.last=attempted+"/"+testQuestions.length;
- localStorage.setItem("mepStats",JSON.stringify(stats));
- document.getElementById("score").innerText="Written Examination Submitted";
- document.getElementById("details").innerText="Attempted: "+attempted+" / "+testQuestions.length+(auto?" — Automatically submitted after time expired.":"");
- document.getElementById("reviewArea").innerHTML=testQuestions.map((q,i)=>`
- <div class="result-answer"><h3>Q${i+1}. ${esc(q.question)}</h3>
- <p><b>Your Answer:</b><br>${esc(answers[i]||"Not attempted")}</p>
- <p><b>Correct Answer:</b><br>${esc(q.written_answer)}</p>
- <p><b>Solution:</b><br>${esc(q.solution||"Not provided")}</p></div>`).join("");
- document.getElementById("tests").innerText=stats.tests;
- document.getElementById("last").innerText=stats.last;
- show("result");
-}
+if(!testQuestions.length)return;
+
+clearInterval(clock);
+
+const attempted=Object.values(answers).filter(x=>String(x).trim()).length;
+stats.tests++;
+stats.last=attempted+"/"+testQuestions.length;
+localStorage.setItem("mepStats",JSON.stringify(stats));
+
+document.getElementById("score").innerText="Written Examination Submitted";
+document.getElementById("details").innerText="Attempted: "+attempted+" / "+testQuestions.length+(auto?" — Automatically submitted after time expired.":"");
+
+document.getElementById("reviewArea").innerHTML=testQuestions.map((q,i)=>`
+<div class="result-answer">
+<h3>Q${i+1}. ${esc(q.question)}</h3>
+<p><b>Your Answer:</b><br>${esc(answers[i]||"Not attempted")}</p>
+<p><b>Correct Answer:</b><br>${esc(q.written_answer)}</p>
+<p><b>Solution:</b><br>${esc(q.solution||"Not provided")}</p>
+</div>`).join("");
+
 document.getElementById("tests").innerText=stats.tests;
 document.getElementById("last").innerText=stats.last;
+show("result");
+}
+
+document.getElementById("tests").innerText=stats.tests;
+document.getElementById("last").innerText=stats.last;
+
 sb.auth.onAuthStateChange(()=>updateStudentStatus());
 updateStudentStatus();
 </script>
