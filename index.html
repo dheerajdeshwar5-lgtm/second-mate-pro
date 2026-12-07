@@ -491,6 +491,59 @@ function updateStats(){
 updateStats();
 
 </script>
+ 
+<!-- SECOND MATE PRO ADMIN LOGIN -->
+
+<div id="adminLogin" style="max-width:400px;margin:30px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
+  <h2>Second Mate Pro - Admin Login</h2>
+  <input id="adminEmail" type="email" placeholder="Admin Gmail"
+    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <input id="adminPassword" type="password" placeholder="Password"
+    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <button onclick="adminLoginNow()"
+    style="width:100%;padding:12px;background:#1769e0;color:white;border:0;border-radius:6px;">
+    Login
+  </button>
+  <p id="adminMessage"></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDkQJqtGfb1QfUfkkLHXVeWWUsS_2NnYlE",
+  authDomain: "second-mate-pro.firebaseapp.com",
+  projectId: "second-mate-pro",
+  storageBucket: "second-mate-pro.firebasestorage.app",
+  messagingSenderId: "911886467248",
+  appId: "1:911886467248:web:61359009b485453ea5fb75",
+  measurementId: "G-K166LD58E2"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const adminAuth = firebase.auth();
+
+function adminLoginNow() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  message.textContent = "Logging in...";
+
+  adminAuth.signInWithEmailAndPassword(email, password)
+    .then((result) => {
+      message.textContent = "Login successful: " + result.user.email;
+    })
+    .catch((error) => {
+      message.textContent = "Login failed: " + error.message;
+    });
+}
+</script>
+
 </body>
 </html>
 
