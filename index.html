@@ -582,6 +582,9 @@ function adminLoginNow() {
       message.textContent = "Login successful!";
 document.getElementById("adminLogin").style.display = "none";
 document.getElementById("adminDashboard").style.display = "block";
+     document.querySelector("main").style.display = "none";
+document.querySelector("header").style.display = "none";
+document.querySelector("footer").style.display = "none";
     })
     .catch((error) => {
       message.textContent = "Login failed: " + error.message;
