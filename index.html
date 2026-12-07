@@ -5,103 +5,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Second Mate Pro</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#eef3f8;
- color:#142b45;
-}
-header{
- background:#102b50;
- color:white;
- padding:22px 18px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#142b45}
+header{background:#102b50;color:white;padding:22px 18px}
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0;color:#d5e4f5}
-main{
- max-width:850px;
- margin:auto;
- padding:18px;
-}
-.card{
- background:white;
- padding:18px;
- border-radius:13px;
- margin-bottom:14px;
- box-shadow:0 2px 8px #0000000b;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.subject{
- cursor:pointer;
- border-left:4px solid #1266a5;
-}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;padding:18px;border-radius:13px;margin-bottom:14px;box-shadow:0 2px 8px #0000000b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject{cursor:pointer;border-left:4px solid #1266a5}
 .subject h3{margin:0 0 8px}
 .subject p{margin:0;color:#64748b}
-button{
- background:#1266a5;
- color:white;
- border:0;
- padding:12px 17px;
- border-radius:8px;
- margin:5px 3px;
- font-size:15px;
- cursor:pointer;
-}
-button.secondary{
- background:#e5edf5;
- color:#142b45;
-}
-button:active{opacity:.8}
+button{background:#1266a5;color:white;border:0;padding:12px 17px;border-radius:8px;margin:5px 3px;font-size:15px;cursor:pointer}
+button.secondary{background:#e5edf5;color:#142b45}
+button.danger{background:#c62828}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:85px}
 .hidden{display:none!important}
-.option{
- display:block;
- background:#edf3f8;
- padding:13px;
- margin:9px 0;
- border-radius:8px;
- cursor:pointer;
-}
-.option input{margin-right:9px}
-h2{margin-top:5px}
-.info{
- background:#e5effa;
- padding:15px;
- border-radius:9px;
- line-height:1.6;
-}
-.menu{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-.menu button{
- width:100%;
- margin:0;
- padding:18px 8px;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#64748b;
-}
-#timer{
- color:#1266a5;
- font-size:27px;
-}
-@media(max-width:500px){
- .grid{grid-template-columns:1fr}
- main{padding:13px}
-}
+.option{display:block;background:#edf3f8;padding:13px;margin:9px 0;border-radius:8px;cursor:pointer}
+.option input{width:auto;margin-right:9px}
+.info{background:#e5effa;padding:15px;border-radius:9px;line-height:1.6}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{width:100%;margin:0;padding:18px 8px}
+footer{text-align:center;padding:25px;color:#64748b}
+#timer{color:#1266a5;font-size:27px}
+.admin{max-width:750px;margin:25px auto;padding:20px;background:#101827;color:white;border-radius:14px}
+.admin .card{color:#142b45}
+.admin label{display:block;margin-top:10px}
+.question-item{background:#243449;padding:12px;border-radius:8px;margin:10px 0}
+@media(max-width:500px){.grid{grid-template-columns:1fr}main{padding:13px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -110,14 +45,10 @@ footer{
 </header>
 
 <main>
-
-<!-- DASHBOARD -->
 <section id="home">
 <h2>Dashboard</h2>
 <p>Select your examination subject.</p>
-
 <div class="grid" id="subjects"></div>
-
 <div class="card">
 <h3>My Progress</h3>
 <p>Mock Tests: <b id="tests">0</b></p>
@@ -126,7 +57,6 @@ footer{
 </div>
 </section>
 
-<!-- SUBJECT MENU -->
 <section id="subjectPage" class="hidden">
 <button class="secondary" onclick="show('home')">← Back</button>
 <div class="card">
@@ -141,28 +71,24 @@ footer{
 </div>
 </section>
 
-<!-- MCQ -->
 <section id="mcq" class="hidden">
 <button class="secondary" onclick="backSubject()">← Back</button>
 <h2>MCQ Practice</h2>
 <div class="card" id="mcqArea"></div>
 </section>
 
-<!-- PREVIOUS YEAR -->
 <section id="previous" class="hidden">
 <button class="secondary" onclick="backSubject()">← Back</button>
 <h2>Previous Year Questions</h2>
 <div id="previousArea"></div>
 </section>
 
-<!-- NOTES -->
 <section id="notes" class="hidden">
 <button class="secondary" onclick="backSubject()">← Back</button>
 <h2>Study Notes</h2>
 <div id="notesArea"></div>
 </section>
 
-<!-- MOCK TEST -->
 <section id="mock" class="hidden">
 <button class="secondary" onclick="backSubject()">← Back</button>
 <h2>Mock Examination</h2>
@@ -175,7 +101,6 @@ footer{
 </div>
 </section>
 
-<!-- TEST SCREEN -->
 <section id="test" class="hidden">
 <h2>Mock Test</h2>
 <h3 id="timer">90:00</h3>
@@ -183,12 +108,11 @@ footer{
 <p id="testNumber"></p>
 <div id="testQuestion"></div>
 </div>
-<button class="secondary" onclick="previous()">Previous</button>
-<button onclick="next()">Next</button>
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
 <button onclick="submitTest()">Submit Test</button>
 </section>
 
-<!-- RESULT -->
 <section id="result" class="hidden">
 <h2>Test Result</h2>
 <div class="card">
@@ -198,62 +122,125 @@ footer{
 <button onclick="backSubject()">Back to Subject</button>
 <button onclick="show('home')">Dashboard</button>
 </section>
-
 </main>
 
 <footer>
-Second Mate Pro © 2026
-<br>Merchant Navy Examination Preparation
+Second Mate Pro © 2026<br>Merchant Navy Examination Preparation
 </footer>
 
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="card" style="max-width:400px;margin:25px auto">
+<h2>Admin Login</h2>
+<input id="adminEmail" type="email" placeholder="Admin Gmail">
+<input id="adminPassword" type="password" placeholder="Password">
+<button onclick="adminLoginNow()">Login</button>
+<p id="adminMessage"></p>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" class="admin hidden">
+<h2>⚓ Second Mate Pro</h2>
+<h3>Admin Dashboard</h3>
+<p>Upload and manage MCQs</p>
+
+<label>Select Subject</label>
+<select id="adminSubject" onchange="loadAdminQuestions()">
+<option value="Bridge Equipment">Bridge Equipment</option>
+<option value="Meteorology">Meteorology</option>
+<option value="Cargo Work">Cargo Work</option>
+<option value="TCN">TCN</option>
+<option value="CN">CN</option>
+<option value="Stability">Stability</option>
+</select>
+
+<div class="card">
+<h3 id="formHeading">Add New MCQ</h3>
+<input type="hidden" id="editId">
+<label>Question</label>
+<textarea id="questionInput" placeholder="Write your question"></textarea>
+<label>Option 1</label>
+<input id="option0" placeholder="Option 1">
+<label>Option 2</label>
+<input id="option1" placeholder="Option 2">
+<label>Option 3</label>
+<input id="option2" placeholder="Option 3">
+<label>Option 4</label>
+<input id="option3" placeholder="Option 4">
+<label>Correct Answer</label>
+<select id="correctAnswer">
+<option value="0">Option 1</option>
+<option value="1">Option 2</option>
+<option value="2">Option 3</option>
+<option value="3">Option 4</option>
+</select>
+<label>Explanation (Optional)</label>
+<textarea id="explanationInput" placeholder="Write explanation"></textarea>
+<button onclick="saveMCQ()">Save MCQ</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+<p id="saveMessage"></p>
+</div>
+
+<div class="card">
+<h3>Bulk MCQ Upload (CSV)</h3>
+<p>Each line: Question, Option 1, Option 2, Option 3, Option 4, Correct Answer (1-4), Explanation</p>
+<textarea id="bulkInput" placeholder="Example:
+What is AIS?,Automatic Identification System,Radar,Compass,GPS,1,AIS means Automatic Identification System"></textarea>
+<button onclick="bulkUpload()">Upload Bulk MCQs</button>
+<p id="bulkMessage"></p>
+</div>
+
+<h3>Uploaded MCQs</h3>
+<div id="adminQuestionList">Loading...</div>
+<button class="danger" onclick="adminLogout()">Logout</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
+const firebaseConfig = {
+ apiKey: "AIzaSyDkQJqtGfb1QfUfkkLHXVeWWUsS_2NnYlE",
+ authDomain: "second-mate-pro.firebaseapp.com",
+ projectId: "second-mate-pro",
+ storageBucket: "second-mate-pro.firebasestorage.app",
+ messagingSenderId: "911886467248",
+ appId: "1:911886467248:web:61359009b485453ea5fb75",
+ measurementId: "G-K166LD58E2"
+};
 
-// ALL SIX SUBJECTS
-const subjects=[
-"Bridge Equipment",
-"Meteorology",
-"Cargo Work",
-"TCN",
-"CN",
-"Stability"
-];
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const adminAuth=firebase.auth();
+const db=firebase.firestore();
+const ADMIN_UID="UunzHeOprWXKMS9kaUMimq3dj7T2";
 
-// EMPTY QUESTION BANKS
-// Questions will be uploaded later.
+const subjects=["Bridge Equipment","Meteorology","Cargo Work","TCN","CN","Stability"];
+const slugs={
+ "Bridge Equipment":"bridge_equipment",
+ "Meteorology":"meteorology",
+ "Cargo Work":"cargo_work",
+ "TCN":"tcn",
+ "CN":"cn",
+ "Stability":"stability"
+};
 
-const data={};
-
-subjects.forEach((name,i)=>{
- data[name]={
-  mcq:[],
-  previousYear:[],
-  notes:""
- };
-});
-
-// APPLICATION STATE
 let selectedSubject="";
+let practiceQuestions=[];
 let practiceIndex=0;
 let testQuestions=[];
 let answers={};
 let testIndex=0;
 let seconds=5400;
 let clock=null;
-let practiceQuestions=[];
+let stats=JSON.parse(localStorage.getItem("smpStats")||'{"tests":0,"correct":0,"last":"-"}');
 
-let stats=JSON.parse(
- localStorage.getItem("smpStats") ||
- '{"tests":0,"correct":0,"last":"-"}'
-);
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
-// NAVIGATION
 function show(id){
- document.querySelectorAll("main section")
- .forEach(s=>s.classList.add("hidden"));
-
- document.getElementById(id)
- .classList.remove("hidden");
-
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
  window.scrollTo(0,0);
 }
 
@@ -262,336 +249,276 @@ function backSubject(){
  show("subjectPage");
 }
 
-// DASHBOARD
-document.getElementById("subjects").innerHTML=
-subjects.map((s,i)=>`
+document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`
 <div class="card subject" onclick="selectSubject(${i})">
-<h3>⚓ ${s}</h3>
-<p>Open Subject →</p>
-</div>
-`).join("");
+<h3>⚓ ${s}</h3><p>Open Subject →</p>
+</div>`).join("");
 
-// SUBJECT SELECTION
 function selectSubject(i){
  selectedSubject=subjects[i];
-
- document.getElementById("subjectTitle")
- .innerText=selectedSubject;
-
- document.getElementById("mockSubject")
- .innerText=selectedSubject;
-
+ document.getElementById("subjectTitle").innerText=selectedSubject;
+ document.getElementById("mockSubject").innerText=selectedSubject;
  show("subjectPage");
 }
 
-// MCQ PRACTICE
-function openMCQ(){
- practiceQuestions=data[selectedSubject].mcq;
- practiceIndex=0;
+function mcqCollection(subject){
+ return db.collection("subjects").doc(slugs[subject]).collection("mcqs");
+}
+
+async function loadMCQs(subject){
+ try{
+  const snap=await mcqCollection(subject).get();
+  return snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+ }catch(error){
+  console.error(error);
+  alert("MCQ load nahi ho paye. Internet aur Firestore Rules check karein.");
+  return [];
+ }
+}
+
+async function openMCQ(){
  show("mcq");
+ const area=document.getElementById("mcqArea");
+ area.innerHTML="Loading MCQs...";
+ practiceQuestions=await loadMCQs(selectedSubject);
+ practiceIndex=0;
  renderPractice();
 }
 
 function renderPractice(){
  const area=document.getElementById("mcqArea");
-
  if(!practiceQuestions.length){
-  area.innerHTML=`
-  <div class="info">
-  <h3>Question Bank Coming Soon</h3>
-  <p>MCQ questions for ${selectedSubject}
-  will be uploaded here.</p>
-  </div>`;
+  area.innerHTML=`<div class="info"><h3>Question Bank Coming Soon</h3><p>MCQs for ${esc(selectedSubject)} will appear here after Admin uploads them.</p></div>`;
   return;
  }
-
  const q=practiceQuestions[practiceIndex];
-
  area.innerHTML=`
  <p>Question ${practiceIndex+1} / ${practiceQuestions.length}</p>
- <h3>${q.question}</h3>
- ${q.options.map((a,i)=>`
- <label class="option">
- <input type="radio" name="answer" value="${i}">
- ${a}
- </label>`).join("")}
+ <h3>${esc(q.question)}</h3>
+ ${q.options.map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}">${esc(a)}</label>`).join("")}
  <button onclick="checkAnswer()">Check Answer</button>
  <button onclick="practiceNext()">Next</button>
- <p id="feedback"></p>
- `;
+ <p id="feedback"></p>`;
 }
 
 function checkAnswer(){
  const a=document.querySelector('input[name="answer"]:checked');
- if(!a){
-  alert("Please select an answer.");
-  return;
- }
-
+ if(!a){alert("Please select an answer.");return;}
  const q=practiceQuestions[practiceIndex];
-
- document.getElementById("feedback").innerText=
- Number(a.value)===q.answer
- ?"Correct Answer!"
- :"Incorrect. Correct Answer: "+q.options[q.answer];
+ const correct=Number(a.value)===Number(q.answer);
+ document.getElementById("feedback").innerText=correct
+  ?"Correct Answer! "+(q.explanation||"")
+  :"Incorrect. Correct Answer: "+q.options[q.answer]+(q.explanation?" | "+q.explanation:"");
 }
 
 function practiceNext(){
- if(practiceIndex<practiceQuestions.length-1){
-  practiceIndex++;
-  renderPractice();
- }
+ if(practiceIndex<practiceQuestions.length-1){practiceIndex++;renderPractice();}
 }
 
-// PREVIOUS YEAR
 function openPrevious(){
  show("previous");
- const area=document.getElementById("previousArea");
- const questions=data[selectedSubject].previousYear;
-
- if(!questions.length){
-  area.innerHTML=`
-  <div class="card info">
-  <h3>Previous Year Papers</h3>
-  <p>Previous year questions for
-  ${selectedSubject} will be uploaded here.</p>
-  </div>`;
-  return;
- }
-
- area.innerHTML=questions.map((q,i)=>`
- <div class="card">
- <h3>Question ${i+1}</h3>
- <p>${q}</p>
- </div>`).join("");
+ document.getElementById("previousArea").innerHTML=`<div class="card info"><h3>Previous Year Papers</h3><p>Previous year questions for ${esc(selectedSubject)} will be uploaded here.</p></div>`;
 }
 
-// NOTES
 function openNotes(){
  show("notes");
- const notes=data[selectedSubject].notes;
-
- document.getElementById("notesArea").innerHTML=
- notes
- ? `<div class="card">${notes}</div>`
- : `<div class="card info">
- <h3>${selectedSubject} Notes</h3>
- <p>Study notes will be uploaded here.</p>
- </div>`;
+ document.getElementById("notesArea").innerHTML=`<div class="card info"><h3>${esc(selectedSubject)} Notes</h3><p>Study notes will be uploaded here.</p></div>`;
 }
 
-// MOCK TEST
-function openMock(){
- show("mock");
-}
+function openMock(){show("mock");}
 
-function startTest(){
- const bank=data[selectedSubject].mcq;
-
- if(bank.length<25){
-  alert("25 MCQs are required. Question Bank will be uploaded later.");
-  return;
- }
-
- testQuestions=[...bank]
- .sort(()=>Math.random()-.5)
- .slice(0,25);
-
- answers={};
- testIndex=0;
- seconds=5400;
-
- show("test");
- renderTest();
-
+async function startTest(){
+ const bank=await loadMCQs(selectedSubject);
+ if(bank.length<25){alert("Mock Test ke liye kam se kam 25 MCQs chahiye. Abhi is subject mein "+bank.length+" MCQs hain.");return;}
+ testQuestions=[...bank].sort(()=>Math.random()-.5).slice(0,25);
+ answers={};testIndex=0;seconds=5400;
+ show("test");renderTest();
  clearInterval(clock);
-
  clock=setInterval(()=>{
   seconds--;
-
-  document.getElementById("timer").innerText=
-  Math.floor(seconds/60)+":"+
-  String(seconds%60).padStart(2,"0");
-
+  document.getElementById("timer").innerText=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
   if(seconds<=0)finishTest();
  },1000);
 }
 
 function renderTest(){
  const q=testQuestions[testIndex];
-
- document.getElementById("testNumber").innerText=
- "Question "+(testIndex+1)+" of 25";
-
+ document.getElementById("testNumber").innerText="Question "+(testIndex+1)+" of 25";
  document.getElementById("testQuestion").innerHTML=`
- <h3>${q.question}</h3>
- ${q.options.map((a,i)=>`
- <label class="option">
- <input type="radio" name="testAnswer"
- value="${i}"
- ${answers[testIndex]===i?"checked":""}
- onchange="answers[testIndex]=${i}">
- ${a}
- </label>`).join("")}
- `;
+ <h3>${esc(q.question)}</h3>
+ ${q.options.map((a,i)=>`<label class="option"><input type="radio" name="testAnswer" value="${i}" ${answers[testIndex]===i?"checked":""} onchange="answers[testIndex]=${i}">${esc(a)}</label>`).join("")}`;
 }
-
-function next(){
- if(testIndex<24){
-  testIndex++;
-  renderTest();
- }
-}
-
-function previous(){
- if(testIndex>0){
-  testIndex--;
-  renderTest();
- }
-}
-
-function submitTest(){
- if(confirm("Are you sure you want to submit?")){
-  finishTest();
- }
-}
+function nextQuestion(){if(testIndex<24){testIndex++;renderTest();}}
+function previousQuestion(){if(testIndex>0){testIndex--;renderTest();}}
+function submitTest(){if(confirm("Are you sure you want to submit?"))finishTest();}
 
 function finishTest(){
+ if(!testQuestions.length)return;
  clearInterval(clock);
-
- let result=testQuestions.filter(
- (q,i)=>answers[i]===q.answer
- ).length;
-
- stats.tests++;
- stats.correct+=result;
- stats.last=result+"/25";
-
+ const result=testQuestions.filter((q,i)=>answers[i]===Number(q.answer)).length;
+ stats.tests++;stats.correct+=result;stats.last=result+"/25";
  localStorage.setItem("smpStats",JSON.stringify(stats));
-
- document.getElementById("score").innerText=
- result+"/25";
-
- document.getElementById("details").innerText=
- "Correct: "+result+
- " | Incorrect: "+(25-result)+
- " | No Negative Marking";
-
- updateStats();
- show("result");
+ document.getElementById("score").innerText=result+"/25";
+ document.getElementById("details").innerText="Correct: "+result+" | Incorrect: "+(25-result)+" | No Negative Marking";
+ updateStats();show("result");
 }
 
-// PROGRESS
 function updateStats(){
  document.getElementById("tests").innerText=stats.tests;
  document.getElementById("correct").innerText=stats.correct;
  document.getElementById("last").innerText=stats.last;
 }
-
 updateStats();
 
-</script>
- 
-<!-- SECOND MATE PRO ADMIN LOGIN -->
-
-<div id="adminLogin" style="max-width:400px;margin:30px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
-  <h2>Second Mate Pro - Admin Login</h2>
-  <input id="adminEmail" type="email" placeholder="Admin Gmail"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
-  <input id="adminPassword" type="password" placeholder="Password"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
-  <button onclick="adminLoginNow()"
-    style="width:100%;padding:12px;background:#1769e0;color:white;border:0;border-radius:6px;">
-    Login
-  </button>
-  <p id="adminMessage"></p>
-</div>
-
-<!-- ADMIN DASHBOARD -->
-<div id="adminDashboard" style="display:none;max-width:700px;margin:25px auto;padding:20px;background:#101827;color:white;border-radius:14px;">
-
-  <h2>Second Mate Pro</h2>
-  <h3>Admin Dashboard</h3>
-  <p>Welcome, Admin!</p>
-
-  <label>Select Subject</label>
-  <select id="adminSubject" style="width:100%;padding:12px;margin:10px 0;">
-    <option value="Bridge Equipment">Bridge Equipment</option>
-    <option value="Meteorology">Meteorology</option>
-    <option value="Cargo Work">Cargo Work</option>
-    <option value="TCN">TCN</option>
-    <option value="CN">CN</option>
-    <option value="Stability">Stability</option>
-  </select>
-
-  <label>Select Section</label>
-  <select id="adminSection" style="width:100%;padding:12px;margin:10px 0;">
-    <option value="MCQ">MCQ</option>
-    <option value="Previous Year">Previous Year</option>
-    <option value="Notes">Notes</option>
-    <option value="Mock Test">Mock Test</option>
-  </select>
-
-  <hr>
-
-  <h3>Content Management</h3>
-  <p>Selected Subject: <b id="selectedSubject">Bridge Equipment</b></p>
-  <p>Selected Section: <b id="selectedSection">MCQ</b></p>
-
-  <button onclick="document.getElementById('selectedSubject').textContent=document.getElementById('adminSubject').value;document.getElementById('selectedSection').textContent=document.getElementById('adminSection').value;"
-    style="padding:12px;background:#1769e0;color:white;border:0;border-radius:7px;">
-    Select
-  </button>
-
-  <br><br>
-  <button onclick="adminAuth.signOut().then(()=>location.reload())"
-    style="padding:12px;background:#dc3545;color:white;border:0;border-radius:7px;">
-    Logout
-  </button>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDkQJqtGfb1QfUfkkLHXVeWWUsS_2NnYlE",
-  authDomain: "second-mate-pro.firebaseapp.com",
-  projectId: "second-mate-pro",
-  storageBucket: "second-mate-pro.firebasestorage.app",
-  messagingSenderId: "911886467248",
-  appId: "1:911886467248:web:61359009b485453ea5fb75",
-  measurementId: "G-K166LD58E2"
-};
-
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
+/* ADMIN LOGIN */
+async function adminLoginNow(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const message=document.getElementById("adminMessage");
+ if(!email||!password){message.innerText="Email aur password bharein.";return;}
+ message.innerText="Logging in...";
+ try{
+  const result=await adminAuth.signInWithEmailAndPassword(email,password);
+  if(result.user.uid!==ADMIN_UID){
+   await adminAuth.signOut();
+   message.innerText="Access denied. Admin account nahi hai.";
+   return;
+  }
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.querySelector("main").classList.add("hidden");
+  document.querySelector("header").classList.add("hidden");
+  document.querySelector("footer").classList.add("hidden");
+  document.getElementById("adminDashboard").classList.remove("hidden");
+  loadAdminQuestions();
+ }catch(error){
+  message.innerText="Login failed: "+error.message;
+ }
 }
 
-const adminAuth = firebase.auth();
+function adminLogout(){
+ adminAuth.signOut().then(()=>location.reload());
+}
 
-function adminLoginNow() {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("adminMessage");
+/* ADMIN MCQ FORM */
+function clearForm(){
+ document.getElementById("editId").value="";
+ document.getElementById("questionInput").value="";
+ for(let i=0;i<4;i++)document.getElementById("option"+i).value="";
+ document.getElementById("correctAnswer").value="0";
+ document.getElementById("explanationInput").value="";
+ document.getElementById("formHeading").innerText="Add New MCQ";
+}
 
-  message.textContent = "Logging in...";
+async function saveMCQ(){
+ if(!adminAuth.currentUser||adminAuth.currentUser.uid!==ADMIN_UID){alert("Admin login required.");return;}
+ const question=document.getElementById("questionInput").value.trim();
+ const options=[0,1,2,3].map(i=>document.getElementById("option"+i).value.trim());
+ const answer=Number(document.getElementById("correctAnswer").value);
+ const explanation=document.getElementById("explanationInput").value.trim();
+ const subject=document.getElementById("adminSubject").value;
+ const message=document.getElementById("saveMessage");
+ if(!question||options.some(x=>!x)){message.innerText="Question aur chaaro options bharein.";return;}
+ const payload={question,options,answer,explanation,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ try{
+  const id=document.getElementById("editId").value;
+  if(id)await mcqCollection(subject).doc(id).update(payload);
+  else await mcqCollection(subject).add(payload);
+  message.innerText=id?"MCQ updated successfully!":"MCQ saved successfully!";
+  clearForm();
+  await loadAdminQuestions();
+ }catch(error){
+  message.innerText="Save error: "+error.message;
+ }
+}
 
-  adminAuth.signInWithEmailAndPassword(email, password)
-    .then((result) => {
-      message.textContent = "Login successful!";
-document.getElementById("adminLogin").style.display = "none";
-document.getElementById("adminDashboard").style.display = "block";
-     document.querySelector("main").style.display = "none";
-document.querySelector("header").style.display = "none";
-document.querySelector("footer").style.display = "none";
-    })
-    .catch((error) => {
-      message.textContent = "Login failed: " + error.message;
-    });
+async function loadAdminQuestions(){
+ const subject=document.getElementById("adminSubject").value;
+ const list=document.getElementById("adminQuestionList");
+ list.innerText="Loading...";
+ try{
+  const snap=await mcqCollection(subject).get();
+  if(snap.empty){list.innerHTML="<p>No MCQs uploaded yet.</p>";return;}
+  list.innerHTML=snap.docs.map((doc,i)=>{
+   const q=doc.data();
+   return `<div class="question-item">
+   <b>${i+1}. ${esc(q.question)}</b>
+   <p>Correct Answer: ${esc(q.options?.[q.answer]||"")}</p>
+   <button onclick="editMCQ('${doc.id}')">Edit</button>
+   <button class="danger" onclick="deleteMCQ('${doc.id}')">Delete</button>
+   </div>`;
+  }).join("");
+ }catch(error){list.innerText="Load error: "+error.message;}
+}
+
+async function editMCQ(id){
+ const subject=document.getElementById("adminSubject").value;
+ try{
+  const doc=await mcqCollection(subject).doc(id).get();
+  if(!doc.exists)return;
+  const q=doc.data();
+  document.getElementById("editId").value=id;
+  document.getElementById("questionInput").value=q.question||"";
+  for(let i=0;i<4;i++)document.getElementById("option"+i).value=q.options?.[i]||"";
+  document.getElementById("correctAnswer").value=String(q.answer??0);
+  document.getElementById("explanationInput").value=q.explanation||"";
+  document.getElementById("formHeading").innerText="Edit MCQ";
+  window.scrollTo(0,0);
+ }catch(error){alert(error.message);}
+}
+
+async function deleteMCQ(id){
+ if(!confirm("Delete this MCQ?"))return;
+ try{
+  await mcqCollection(document.getElementById("adminSubject").value).doc(id).delete();
+  loadAdminQuestions();
+ }catch(error){alert("Delete error: "+error.message);}
+}
+
+/* BULK CSV IMPORT */
+function parseCSVLine(line){
+ const out=[];let value="";let quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'&&line[i+1]==='"'&&quoted){value+='"';i++;}
+  else if(c==='"'){quoted=!quoted;}
+  else if(c===","&&!quoted){out.push(value.trim());value="";}
+  else value+=c;
+ }
+ out.push(value.trim());
+ return out;
+}
+
+async function bulkUpload(){
+ if(!adminAuth.currentUser||adminAuth.currentUser.uid!==ADMIN_UID){alert("Admin login required.");return;}
+ const text=document.getElementById("bulkInput").value.trim();
+ const message=document.getElementById("bulkMessage");
+ if(!text){message.innerText="CSV data paste karein.";return;}
+ const lines=text.split(/\r?\n/).filter(x=>x.trim());
+ let count=0,errors=0;
+ const subject=document.getElementById("adminSubject").value;
+ message.innerText="Uploading...";
+ for(const line of lines){
+  const row=parseCSVLine(line);
+  if(row.length<6){errors++;continue;}
+  const answer=Number(row[5])-1;
+  if(!row[0]||!row[1]||!row[2]||!row[3]||!row[4]||answer<0||answer>3){errors++;continue;}
+  try{
+   await mcqCollection(subject).add({
+    question:row[0],
+    options:row.slice(1,5),
+    answer,
+    explanation:row[6]||"",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+   count++;
+  }catch(error){errors++;}
+ }
+ message.innerText="Uploaded: "+count+" | Skipped/Failed: "+errors;
+ document.getElementById("bulkInput").value="";
+ loadAdminQuestions();
 }
 </script>
-
 </body>
 </html>
+
 
