@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Mate Pro - Exam Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5;padding:15px}
+.header{background:linear-gradient(135deg,#6a11cb,#2575fc);color:#fff;padding:20px;border-radius:15px;text-align:center;margin-bottom:15px}
+.header h1{font-size:24px}
+.header p{font-size:13px;opacity:.9;margin-top:5px}
+.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{margin-bottom:8px;color:#222}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:10px;background:#2575fc;color:#fff;font-size:16px;font-weight:bold;margin-top:10px}
+.btn2{background:#00b894}
+.btn3{background:#e17055}
+.subject{display:flex;justify-content:space-between;align-items:center;background:#f8f9ff;padding:13px;border-radius:10px;margin-top:10px;border:1px solid #e0e0ff}
+.subject b{font-size:16px}
+.small{font-size:12px;color:#666;margin-top:4px}
+.opt{background:#f1f2f6;padding:12px;border-radius:10px;margin-top:8px;border:2px solid transparent}
+.opt.sel{border-color:#2575fc;background:#dfe9ff}
+#timer{position:fixed;top:10px;right:10px;background:#e74c3c;color:#fff;padding:8px 12px;border-radius:20px;font-weight:bold;z-index:99;display:none}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="timer">⏰ 00:00</div>
+
+<div id="home">
+<div class="header"><h1>🎓 Second Mate Pro</h1><p>Class 10 • All Subjects • Free Mock Test</p></div>
+
+<div class="card"><h3>📚 Subject Wise Mock Test</h3><p class="small">Har subject me 10 Questions • No Negative Marking • Result + Review</p>
+<div id="subjects"></div>
+</div>
+
+<div class="card"><h3>📄 PDF Notes</h3><p class="small">Neeche apne PDF ka link daal sakte ho</p>
+<div class="subject"><span><b>Hindi Notes</b><div class="small">Important Questions</div></span><button onclick="alert('PDF link baad me yaha dalenge')">OPEN</button></div>
+<div class="subject"><span><b>Science Notes</b><div class="small">Chapter Wise</div></span><button onclick="alert('PDF link baad me yaha dalenge')">OPEN</button></div>
+</div>
+<div class="card"><p style="text-align:center">Made by Dheeraj • Hathras</p></div>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="card"><h3 id="qSub">Subject</h3><p id="qCount"></p><h2 id="qText" style="margin:12px 0;font-size:18px;line-height:1.4"></h2><div id="opts"></div><button class="btn" onclick="nextQ()">Next ➡️</button><button class="btn btn3" onclick="location.reload()">❌ Exit Test</button></div>
+</div>
+
+<div id="result" class="hidden">
+<div class="card" style="text-align:center"><h1>🎉 Result</h1><h2 id="score" style="margin:15px 0;color:#2575fc"></h2><p id="msg"></p><button class="btn btn2" onclick="showReview()">📋 Review Answers Dekho</button><button class="btn" onclick="location.reload()">🏠 Home Jao</button></div>
+<div id="reviewList"></div>
+</div>
+
+<script>
+const data={
+"Hindi":[["'Godaan' ke lekhak kaun hai?","Premchand","Harivansh Rai","Surdas","Tulsidas",0],["'Madhushala' kisne likhi?","Premchand","Harivansh Rai Bachchan","Mahadevi","Nirala",1],["Varnamala me swar kitne hai?","11","13","33","52",0],["Hindi ka pehla upanyas kaun sa hai?","Godaan","Pariksha Guru","Madhushala","Kamayani",1],["'Ramcharitmanas' ke rachayita?","Tulsidas","Valmiki","Surdas","Kabir",0]],
+"English":[["Synonym of Happy?","Sad","Joyful","Angry","Slow",1],["He ___ to school daily.","go","goes","going","gone",1],["Plural of Child?","Childs","Children","Childes","Childrens",1],["Opposite of Big?","Large","Small","Huge","Tall",1],["She is ___ honest girl.","a","an","the","no",1]],
+"Maths":[["5 + 7 = ?","10","12","11","13",1],["10 ka square kitna?","20","100","50","1000",1],["Triangle me kitne kon hote hai?","2","3","4","5",1],["100 / 5 = ?","10","20","25","50",1],["2 x 9 = ?","18","16","20","22",0]],
+"Science":[["Paani ka formula?","CO2","H2O","O2","NaCl",1],["Suraj se hume kya milta hai?","Prakash","Pani","Hawa","Mitti",0],["Insaan ke sharir me kitni haddi hoti hai?","206","106","306","196",0],["Oxygen ka symbol?","O","Ox","Oy","On",0],["Ped kis gas ko lete hai?","Oxygen","Carbon Dioxide","Nitrogen","Hydrogen",1]],
+"SST":[["Bharat ki Rajdhani?","Mumbai","Delhi","Kolkata","Chennai",1],["Taj Mahal kaha hai?","Delhi","Agra","Jaipur","Lucknow",1],["Bharat kab azaad hua?","1947","1950","1945","1952",0],["Ganga nadi kaha se nikalti hai?","Gangotri","Yamunotri","Badrinath","Haridwar",0],["UP ki Rajdhani?","Lucknow","Kanpur","Agra","Prayagraj",0]],
+"Sanskrit":[["'Vidya' ka arth?","Gyan","Dhan","Bal","Paisa",0],["Sanskrit ko kya kehte hai?","Dev Bhasha","Lok Bhasha","Raj Bhasha","Matri Bhasha",0],["'Guru' ka arth?","Shikshak","Mitra","Pita","Bhai",0],["'Pustak' ka arth?","Kitaab","Kalam","Kursi","Daftar",0],["'Jal' ka arth?","Paani","Aag","Hawa","Mitti",0]]
+};
+let curSub="",qs=[],idx=0,score=0,answers=[],timeLeft=600,timerInt;
+let box=document.getElementById("subjects");
+for(let s in data){box.innerHTML+=`<div class="subject"><span><b>${s}</b><div class="small">10 Questions • 10 Min • Free</div></span><button style="padding:8px 14px;background:#2575fc;color:#fff;border:none;border-radius:8px" onclick="startTest('${s}')">START</button></div>`}
+function startTest(s){curSub=s;qs=data[s];idx=0;score=0;answers=[];document.getElementById("home").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");document.getElementById("timer").style.display="block";startTimer();showQ()}
+function startTimer(){clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),sec=timeLeft%60;document.getElementById("timer").innerText=`⏰ ${m}:${sec<10?'0':''}${sec}`;if(timeLeft<=0){finish()}},1000)}
+function showQ(){let q=qs[idx];document.getElementById("qSub").innerText=curSub+" Test";document.getElementById("qCount").innerText=`Question ${idx+1} / ${qs.length}`;document.getElementById("qText").innerText=q[0];let h="";for(let i=1;i<=4;i++){h+=`<div class="opt" onclick="selectOpt(this,${i-1})">${["A","B","C","D"][i-1]}. ${q[i]}</div>`}document.getElementById("opts").innerHTML=h;window.sel=-1}
+function selectOpt(el,v){document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));el.classList.add("sel");window.sel=v}
+function nextQ(){if(window.sel==-1){alert("Pehle ek option select karo!");return}answers.push(window.sel);if(window.sel==qs[idx][5])score++;idx++;if(idx<qs.length)showQ();else finish()}
+function finish(){clearInterval(timerInt);document.getElementById("quiz").classList.add("hidden");document.getElementById("timer").style.display="none";document.getElementById("result").classList.remove("hidden");document.getElementById("score").innerText=`${score} / ${qs.length} Correct`;document.getElementById("msg").innerText=score>=4?"Badhiya! Keep it up 🔥":"Koi baat nahi, fir se try karo 💪"}
+function showReview(){let h="";qs.forEach((q,i)=>{let user=answers[i];let correct=q[5];h+=`<div class="card"><b>Q${i+1}. ${q[0]}</b><p style="margin-top:8px;color:${user==correct?'green':'red'}">Tumhara Jawab: ${user>=0?q[user+1]:"Not Answered"}</p><p style="color:green">Sahi Jawab: ${q[correct+1]}</p></div>`});document.getElementById("reviewList").innerHTML=h;window.scrollTo(0,document.body.scrollHeight)}
+</script>
+</body>
+</html>
