@@ -6,94 +6,531 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Maritime Exam Pro | Merchant Navy Exam Preparation</title>
-<meta name="description" content="Prepare for Merchant Navy examinations with Maritime Exam Pro. Explore Second Mate FG, STCW courses, maritime books, study notes, MCQ practice and PDF mock tests.">
+<meta name="description" content="Merchant Navy exam preparation, Second Mate FG, STCW courses, maritime study materials and mock tests.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Maritime Exam Pro">
 <meta name="theme-color" content="#102b50">
-<meta name="keywords" content="Maritime Exam Pro, Merchant Navy exam preparation, Second Mate FG, STCW MCQ, Meteorology, Bridge Equipment, Cargo Work, Stability, maritime study materials">
+<meta name="keywords" content="Maritime Exam Pro, Merchant Navy, Second Mate FG, STCW, Meteorology, Bridge Equipment, Cargo Work">
+
 <link rel="canonical" href="https://maritimeexampro.github.io/second-mate-pro/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://maritimeexampro.github.io/second-mate-pro/F414C199-FB0E-4D76-9726-E9D36A65C2DD.png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maritime Exam Pro">
-<meta property="og:description" content="Merchant Navy examination preparation, STCW MCQs, study materials and mock tests.">
+<meta property="og:description" content="Merchant Navy examination preparation, study materials and mock tests.">
 <meta property="og:url" content="https://maritimeexampro.github.io/second-mate-pro/">
-<meta property="og:site_name" content="Maritime Exam Pro">
-<meta property="og:image" content="https://raw.githubusercontent.com/maritimeexampro/second-mate-pro/main/92D7FE6E-A9D2-4CAE-9F54-9F2A5B0FC488.png">
-
-<link rel="icon" type="image/png" href="https://maritimeexampro.github.io/second-mate-pro/F414C199-FB0E-4D76-9726-E9D36A65C2DD.png">
-<link rel="apple-touch-icon" href="https://maritimeexampro.github.io/second-mate-pro/F414C199-FB0E-4D76-9726-E9D36A65C2DD.png">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#142b45}
-button{background:#1266a5;color:white;border:0;padding:12px 16px;border-radius:8px;margin:5px 3px;font-size:15px;cursor:pointer}
-button.secondary{background:#e5edf5;color:#142b45}
+
+:root{
+--navy:#071d36;
+--navy2:#102b50;
+--blue:#17649c;
+--gold:#e5b442;
+--bg:#eef3f8;
+--white:#fff;
+--text:#142b45;
+--muted:#64748b;
+--border:#dce5ee;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+padding-bottom:85px;
+}
+
+button{
+background:var(--blue);
+color:white;
+border:0;
+padding:12px 16px;
+border-radius:9px;
+margin:5px 3px;
+font-size:14px;
+cursor:pointer;
+}
+
+button.secondary{
+background:#e5edf5;
+color:var(--text);
+}
+
 button.danger{background:#c62828}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+button:disabled{opacity:.5}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:7px 0;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:15px;
+}
+
 textarea{min-height:90px}
+
 .hidden{display:none!important}
-main{max-width:1100px;margin:auto;padding:18px}
-.card{background:white;padding:18px;border-radius:13px;margin-bottom:14px;box-shadow:0 2px 8px #0000000b}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.menu button{width:100%;margin:0;padding:18px 5px}
-.folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
-.folder-card{background:linear-gradient(145deg,#102b50,#1b4169);border:1px solid #d9aa45;border-radius:14px;padding:22px 15px;min-height:145px;color:white;cursor:pointer}
-.folder-card h3{color:#e5b442;margin:0 0 9px}
-.folder-icon{font-size:36px;margin-bottom:12px}
-.folder-number{color:#e5b442;font-size:11px;letter-spacing:2px;margin-bottom:8px;font-weight:bold}
-.folder-card p{color:#d5e4f5;margin:0;font-size:12px}
-.mep-header{background:linear-gradient(90deg,rgba(3,17,36,.88),rgba(3,24,48,.65),rgba(3,17,36,.25)),url('https://raw.githubusercontent.com/maritimeexampro/second-mate-pro/main/92D7FE6E-A9D2-4CAE-9F54-9F2A5B0FC488.png');background-size:cover;background-position:center;min-height:210px;padding:30px 5%;display:flex;align-items:center;border-bottom:5px solid #d9aa45}
-.mep-brand{display:flex;align-items:center;gap:20px;width:100%;max-width:1250px;margin:auto}
-.mep-logo{width:100px;height:100px;min-width:100px;border:3px solid #e5b442;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#102b50;padding:10px}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:17px;
+border-radius:15px;
+margin-bottom:14px;
+box-shadow:0 3px 12px #0000000b;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.menu button{
+width:100%;
+margin:0;
+padding:18px 5px;
+}
+
+.mep-header{
+background:linear-gradient(90deg,rgba(3,17,36,.9),rgba(3,24,48,.65)),
+url('https://raw.githubusercontent.com/maritimeexampro/second-mate-pro/main/92D7FE6E-A9D2-4CAE-9F54-9F2A5B0FC488.png');
+background-size:cover;
+background-position:center;
+min-height:155px;
+padding:20px 5%;
+display:flex;
+align-items:center;
+border-bottom:4px solid var(--gold);
+}
+
+.mep-brand{
+display:flex;
+align-items:center;
+gap:15px;
+width:100%;
+max-width:1250px;
+margin:auto;
+}
+
+.mep-logo{
+width:75px;
+height:75px;
+min-width:75px;
+border:3px solid var(--gold);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:var(--navy2);
+padding:7px;
+}
+
 .mep-logo svg{width:100%;height:100%}
-.mep-header h1{font-size:clamp(22px,4vw,42px);color:white;margin:0 0 10px;text-shadow:2px 3px 5px #000}
-.mep-header h1 span{color:#e5b442}
-.mep-header p{color:white;font-size:12px;letter-spacing:2px;margin:0}
-.info{background:#e5effa;padding:15px;border-radius:9px;line-height:1.6}
-footer{text-align:center;padding:25px;color:#64748b}
-.admin{max-width:900px;margin:25px auto;padding:20px;background:#101827;color:white;border-radius:14px}
-.admin .card{color:#142b45}
-.admin label{display:block;margin-top:10px}
-.item{background:#f1f5f9;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
-.pdf-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;background:#102b50;padding:12px;border-radius:9px;margin-bottom:12px}
+
+.mep-header h1{
+font-size:clamp(20px,4vw,36px);
+color:white;
+margin:0 0 8px;
+}
+
+.mep-header h1 span{color:var(--gold)}
+
+.mep-header p{
+color:white;
+font-size:10px;
+letter-spacing:1px;
+margin:0;
+}
+
+.mep-appbar{
+background:linear-gradient(135deg,var(--navy),var(--navy2));
+color:white;
+padding:15px;
+position:sticky;
+top:0;
+z-index:500;
+border-bottom:2px solid var(--gold);
+}
+
+.mep-appbar h2{
+margin:0;
+font-size:18px;
+}
+
+.mep-appbar p{
+margin:4px 0 0;
+font-size:10px;
+color:#dce7f4;
+}
+
+.mep-welcome{
+background:linear-gradient(135deg,#102b50,#24517d);
+color:white;
+border-radius:18px;
+padding:21px;
+margin-bottom:20px;
+}
+
+.mep-welcome h2{
+color:var(--gold);
+margin-top:0;
+}
+
+.mep-welcome p{
+line-height:1.6;
+font-size:13px;
+}
+
+.mep-section-title{
+font-size:18px;
+font-weight:bold;
+margin:22px 0 12px;
+color:var(--navy);
+}
+
+.folder-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin:18px 0;
+}
+
+.folder-card{
+background:linear-gradient(145deg,#102b50,#1b4169);
+border:1px solid var(--gold);
+border-radius:16px;
+padding:17px 12px;
+min-height:135px;
+color:white;
+cursor:pointer;
+box-shadow:0 4px 12px #102b5018;
+}
+
+.folder-card h3{
+color:var(--gold);
+margin:8px 0;
+font-size:15px;
+}
+
+.folder-icon{font-size:30px}
+.folder-number{
+color:var(--gold);
+font-size:10px;
+letter-spacing:2px;
+font-weight:bold;
+}
+
+.folder-card p{
+color:#d5e4f5;
+margin:0;
+font-size:11px;
+}
+
+.subject-card{
+border-left:5px solid var(--gold);
+cursor:pointer;
+}
+
+.course-card{
+background:white;
+border-left:5px solid var(--gold);
+padding:17px;
+border-radius:11px;
+margin:12px 0;
+cursor:pointer;
+}
+
+.info{
+background:#e5effa;
+padding:15px;
+border-radius:10px;
+line-height:1.6;
+}
+
+.item{
+background:#f1f5f9;
+padding:13px;
+border-radius:9px;
+margin:10px 0;
+overflow-wrap:anywhere;
+}
+
+.mep-feature-card{
+background:white;
+border-radius:15px;
+padding:17px;
+margin-bottom:12px;
+box-shadow:0 3px 12px #00000009;
+border:1px solid #e4eaf1;
+}
+
+.mep-feature-card h3{
+margin-top:0;
+color:var(--navy);
+}
+
+.mep-bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:1000;
+background:#fff;
+border-top:1px solid var(--border);
+display:grid;
+grid-template-columns:repeat(5,1fr);
+padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+box-shadow:0 -4px 18px #00000012;
+}
+
+.mep-nav-item{
+border:0;
+background:transparent;
+color:var(--muted);
+margin:0;
+padding:7px 2px;
+border-radius:10px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:4px;
+font-size:10px;
+}
+
+.mep-nav-item span{font-size:21px}
+
+.mep-nav-item.active{
+color:var(--navy);
+background:#edf3fa;
+font-weight:bold;
+}
+
+.mep-nav-item.active span{color:#c18a19}
+
+.mep-profile-icon{
+width:65px;
+height:65px;
+border-radius:50%;
+background:var(--navy);
+color:var(--gold);
+display:grid;
+place-items:center;
+font-size:30px;
+margin-bottom:12px;
+}
+
+.mep-chat-box{
+background:white;
+border-radius:14px;
+padding:14px;
+margin-bottom:12px;
+}
+
+.mep-chat-message{
+padding:11px;
+background:#edf3fa;
+border-radius:12px;
+margin:9px 0;
+overflow-wrap:anywhere;
+}
+
+.mep-chat-message small{
+color:var(--muted);
+display:block;
+margin-top:5px;
+}
+
+.mep-chat-compose{
+display:flex;
+gap:7px;
+align-items:center;
+}
+
+.mep-chat-compose input{margin:0}
+.mep-chat-compose button{min-width:65px;margin:0}
+
+.pdf-toolbar{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:center;
+gap:7px;
+background:var(--navy2);
+padding:12px;
+border-radius:9px;
+margin-bottom:12px;
+}
+
 .pdf-toolbar button{margin:2px;padding:10px 13px}
 .pdf-toolbar span{color:white;font-weight:bold;padding:5px}
-#pdfCanvasContainer{background:#dce4ed;padding:10px;border-radius:8px;min-height:300px;overflow:auto;text-align:center}
-#pdfCanvas{display:block;max-width:100%;height:auto;margin:auto;background:white;box-shadow:0 2px 8px #0003}
-.exam-clock{background:linear-gradient(135deg,#071a32,#173c68);border:3px solid #d9aa45;border-radius:15px;padding:20px;text-align:center;color:#f0c65e;font-size:clamp(30px,7vw,48px);font-weight:bold;letter-spacing:3px}
-.exam-clock small{display:block;font-size:11px;letter-spacing:2px;color:#fff;margin-bottom:8px}
-#pdfViewerExamClock{position:sticky;top:0;z-index:100;margin-bottom:12px}
-.subject-card{border-left:5px solid #d9aa45;cursor:pointer}
-.course-card{background:white;border-left:5px solid #d9aa45;padding:18px;border-radius:10px;margin:12px 0;cursor:pointer}
-.search-results .item{background:white}
-.mcq-option{display:block;width:100%;text-align:left;margin:10px 0;padding:15px;border:2px solid #d6dee8;border-radius:9px;background:white;color:#142b45}
-.mcq-option.correct{background:#d9f5df;border-color:#159447;color:#14532d}
-.mcq-option.wrong{background:#ffe0e0;border-color:#d32f2f;color:#8b1111}
-.mcq-option:disabled{opacity:1;cursor:default}
-.mcq-progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:15px 0}
-.mcq-progress div{height:100%;background:#1266a5;width:0}
-.answer-explanation{padding:14px;border-radius:9px;background:#edf5fc;line-height:1.6;margin-top:15px}
-.score-circle{font-size:38px;font-weight:bold;color:#1266a5;text-align:center;padding:20px}
-.small-muted{font-size:12px;color:#64748b}
+
+#pdfCanvasContainer{
+background:#dce4ed;
+padding:10px;
+border-radius:8px;
+min-height:300px;
+overflow:auto;
+text-align:center;
+}
+
+#pdfCanvas{
+display:block;
+max-width:100%;
+height:auto;
+margin:auto;
+background:white;
+box-shadow:0 2px 8px #0003;
+}
+
+.exam-clock{
+background:linear-gradient(135deg,#071a32,#173c68);
+border:3px solid var(--gold);
+border-radius:15px;
+padding:20px;
+text-align:center;
+color:#f0c65e;
+font-size:clamp(30px,7vw,48px);
+font-weight:bold;
+letter-spacing:3px;
+}
+
+.exam-clock small{
+display:block;
+font-size:11px;
+letter-spacing:2px;
+color:#fff;
+margin-bottom:8px;
+}
+
+#pdfViewerExamClock{
+position:sticky;
+top:0;
+z-index:100;
+margin-bottom:12px;
+}
+
+.mcq-option{
+display:block;
+width:100%;
+text-align:left;
+margin:10px 0;
+padding:15px;
+border:2px solid #d6dee8;
+border-radius:9px;
+background:white;
+color:var(--text);
+}
+
+.mcq-option.correct{
+background:#d9f5df;
+border-color:#159447;
+color:#14532d;
+}
+
+.mcq-option.wrong{
+background:#ffe0e0;
+border-color:#d32f2f;
+color:#8b1111;
+}
+
+.mcq-option:disabled{opacity:1}
+
+.mcq-progress{
+height:9px;
+background:#e2e8f0;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.mcq-progress div{
+height:100%;
+background:var(--blue);
+width:0;
+}
+
+.answer-explanation{
+padding:14px;
+border-radius:9px;
+background:#edf5fc;
+line-height:1.6;
+margin-top:15px;
+}
+
+.score-circle{
+font-size:38px;
+font-weight:bold;
+color:var(--blue);
+text-align:center;
+padding:20px;
+}
+
+.admin{
+max-width:900px;
+margin:25px auto;
+padding:20px;
+background:#101827;
+color:white;
+border-radius:14px;
+}
+
+.admin .card{color:var(--text)}
+.admin label{display:block;margin-top:10px}
+
+.small-muted{
+font-size:12px;
+color:var(--muted);
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+}
+
 @media(max-width:550px){
-.mep-header{min-height:150px;padding:20px 12px}
-.mep-brand{gap:12px}
-.mep-logo{width:65px;height:65px;min-width:65px;padding:6px}
-.mep-header h1{font-size:20px}
-.mep-header p{font-size:8px;letter-spacing:.5px}
+.mep-header{min-height:115px;padding:15px 12px}
+.mep-brand{gap:10px}
+.mep-logo{width:58px;height:58px;min-width:58px;padding:5px}
+.mep-header h1{font-size:19px}
+.mep-header p{font-size:8px;letter-spacing:.3px}
 main{padding:12px}
 .folder-grid{gap:10px}
-.folder-card{padding:16px 10px;min-height:120px}
-.folder-card h3{font-size:14px}
-.folder-icon{font-size:29px}
+.folder-card{padding:14px 10px;min-height:120px}
+.folder-card h3{font-size:13px}
+.folder-icon{font-size:27px}
 .menu{grid-template-columns:1fr 1fr}
 .grid{grid-template-columns:1fr}
 .pdf-toolbar button{font-size:12px;padding:9px}
+}
+
+@media(min-width:700px){
+.mep-bottom-nav{
+max-width:600px;
+left:50%;
+transform:translateX(-50%);
+border-radius:18px 18px 0 0;
+}
 }
 </style>
 </head>
@@ -121,33 +558,45 @@ main{padding:12px}
 </div>
 </header>
 
+<div class="mep-appbar">
+<h2>⚓ MARITIME EXAM PRO</h2>
+<p>YOUR MERCHANT NAVY LEARNING PLATFORM</p>
+</div>
+
 <main>
 
+<!-- HOME DASHBOARD -->
 <section id="home">
-<h2>Merchant Navy Exam Preparation in India</h2>
-<p>Welcome to Maritime Exam Pro, an online learning platform for Merchant Navy students, deck cadets and maritime professionals. Explore subject-wise study materials, STCW courses, MCQ practice, books, notes and PDF mock tests.</p>
+
+<div class="mep-welcome">
+<h2>Welcome Aboard! ⚓</h2>
+<p>Your Merchant Navy Examination Preparation Platform.</p>
+<p>Study smarter. Practise regularly. Prepare for success.</p>
+</div>
 
 <div class="card">
-<h3>Search Maritime Study Resources</h3>
+<h3>🔎 Search Study Resources</h3>
 <input id="globalSearch" placeholder="Search Books, Notes, PDFs, STCW questions..." oninput="globalSearchNow()">
 <div id="globalSearchResults" class="search-results"></div>
 </div>
 
-<h2>Merchant Navy Examination Study Materials</h2>
+<h2 class="mep-section-title">Examination Categories</h2>
 <div class="folder-grid" id="folders"></div>
 
-<h2>Second Mate FG Examination Preparation</h2>
-<p>Prepare with subject-wise Books, Notes and PDF mock tests covering Bridge Equipment, Meteorology, Cargo Work, TCN, CN and Stability.</p>
+<h2 class="mep-section-title">Second Mate FG Preparation</h2>
+<p>Subject-wise books, notes, previous papers and mock examinations.</p>
 
-<h2>STCW Courses and MCQ Practice</h2>
-<p>Explore course-wise STCW learning resources and most asked MCQ practice questions.</p>
+<h2 class="mep-section-title">STCW Courses</h2>
+<p>Explore course-wise learning resources and MCQ practice.</p>
 
-<h2>Online Maritime Mock Tests</h2>
-<p>Practice available PDF mock examination papers and revise important maritime subjects.</p>
+<h2 class="mep-section-title">Online Mock Tests</h2>
+<p>Practise PDF examination papers with a countdown timer.</p>
+
 </section>
 
+<!-- SECOND MATE -->
 <section id="secondMatePage" class="hidden">
-<button class="secondary" onclick="show('home')">← Dashboard</button>
+<button class="secondary" onclick="appNavigate('home')">← Dashboard</button>
 <div class="card">
 <h2>Second Mate FG</h2>
 <p>Select subject.</p>
@@ -155,8 +604,9 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- OTHER EXAM FOLDERS -->
 <section id="folderPage" class="hidden">
-<button class="secondary" onclick="show('home')">← Dashboard</button>
+<button class="secondary" onclick="appNavigate('home')">← Dashboard</button>
 <div class="card">
 <h2 id="folderTitle"></h2>
 <p id="folderDescription"></p>
@@ -164,8 +614,9 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- STCW COURSES -->
 <section id="stcwCoursePage" class="hidden">
-<button class="secondary" onclick="show('home')">← Dashboard</button>
+<button class="secondary" onclick="appNavigate('home')">← Dashboard</button>
 <div class="card">
 <h2>STCW Courses</h2>
 <p>Select a course to practise its MCQs.</p>
@@ -179,10 +630,10 @@ main{padding:12px}
 <h2 id="stcwIntroTitle">STCW Course</h2>
 <p id="stcwIntroDescription"></p>
 <div class="info">
-<h3>Click Here To Start Most Asked Questions</h3>
-<p>Practise course-wise questions, check explanations and review your score.</p>
+<h3>Most Asked Questions</h3>
+<p>Practise course-wise questions, explanations and review your score.</p>
 </div>
-<button onclick="startSTCWMcq()">START NOW &gt;</button>
+<button onclick="startSTCWMcq()">START NOW →</button>
 </div>
 </section>
 
@@ -195,10 +646,8 @@ main{padding:12px}
 <h3 id="mcqQuestion"></h3>
 <div id="mcqOptions"></div>
 <div id="mcqExplanation" class="answer-explanation hidden"></div>
-<div>
 <button class="secondary" onclick="previousMCQ()">← Previous</button>
 <button onclick="nextMCQ()">Next →</button>
-</div>
 <button class="secondary" onclick="finishMCQ()">Finish Test</button>
 <button class="secondary" onclick="reportCurrentQuestion()">Report Question</button>
 </div>
@@ -214,6 +663,7 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- SUBJECT STUDY -->
 <section id="subjectPage" class="hidden">
 <button class="secondary" onclick="show('secondMatePage')">← Back</button>
 <div class="card">
@@ -233,6 +683,7 @@ main{padding:12px}
 <div id="materialList"></div>
 </section>
 
+<!-- PDF VIEWER -->
 <section id="pdfPage" class="hidden">
 <button class="secondary" onclick="closePDFViewer()">← Back</button>
 <h2 id="pdfTitle"></h2>
@@ -256,6 +707,7 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- PDF MOCK TEST -->
 <section id="pdfMockList" class="hidden">
 <button class="secondary" onclick="show('subjectPage')">← Back</button>
 <div class="card">
@@ -273,7 +725,7 @@ main{padding:12px}
 <span id="pdfExamTimer">00:00:00</span>
 </div>
 <p id="examDurationText" class="info"></p>
-<p>Open the question paper and write your answers in your own notebook. The timer continues while viewing the paper.</p>
+<p>The timer continues while viewing the question paper.</p>
 <button onclick="openExamQuestionPDF()">📄 Open Question Paper</button>
 <button class="danger" onclick="submitPDFExam(false)">Submit Examination</button>
 <p id="pdfExamMessage"></p>
@@ -289,6 +741,7 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- QUESTION REPORT -->
 <section id="reportPage" class="hidden">
 <button class="secondary" onclick="show('stcwMcqPage')">← Back to Question</button>
 <div class="card">
@@ -308,14 +761,87 @@ main{padding:12px}
 </div>
 </section>
 
+<!-- STUDY TAB -->
+<section id="studyAppPage" class="hidden">
+<h2 class="mep-section-title">📚 Study Materials</h2>
+
+<div class="mep-feature-card">
+<h3>Second Mate FG</h3>
+<p>Books, Notes and Previous Papers.</p>
+<button onclick="show('secondMatePage')">Open Subjects</button>
+</div>
+
+<div class="mep-feature-card">
+<h3>STCW Courses</h3>
+<p>Course-wise learning and MCQ practice.</p>
+<button onclick="loadSTCWCourses();show('stcwCoursePage')">Open Courses</button>
+</div>
+</section>
+
+<!-- TESTS TAB -->
+<section id="testsAppPage" class="hidden">
+<h2 class="mep-section-title">📝 Examination Centre</h2>
+
+<div class="mep-feature-card">
+<h3>PDF Mock Tests</h3>
+<p>Subject-wise timed examinations.</p>
+<button onclick="show('secondMatePage')">Select Subject</button>
+</div>
+
+<div class="mep-feature-card">
+<h3>STCW MCQ Practice</h3>
+<p>Practise course-wise questions.</p>
+<button onclick="loadSTCWCourses();show('stcwCoursePage')">Start Practice</button>
+</div>
+</section>
+
+<!-- COMMUNITY TAB -->
+<section id="communityAppPage" class="hidden">
+<h2 class="mep-section-title">👥 Student Community</h2>
+
+<div class="mep-feature-card">
+<h3>24-Hour Group Chat</h3>
+<p>Messages are designed to expire 24 hours after being sent.</p>
+<p id="chatStatus" class="small-muted">Preparing chat...</p>
+
+<div class="mep-chat-box">
+<div id="chatMessages">
+<p class="small-muted">Group messages will appear here.</p>
+</div>
+
+<input id="chatName" maxlength="30" placeholder="Your display name">
+
+<div class="mep-chat-compose">
+<input id="chatMessage" maxlength="1000" placeholder="Write a message...">
+<button onclick="sendChatMessage()">Send</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROFILE TAB -->
+<section id="profileAppPage" class="hidden">
+<h2 class="mep-section-title">👤 Student Profile</h2>
+
+<div class="mep-feature-card">
+<div class="mep-profile-icon">⚓</div>
+<h3>Maritime Exam Pro Student</h3>
+<p>Merchant Navy Examination Preparation</p>
+<p>Study • Practice • Improve</p>
+</div>
+</section>
+
 </main>
 
+<!-- FOOTER -->
 <footer id="siteFooter">
 Maritime Exam Pro © 2026<br>
 Merchant Navy Examination Preparation
-<br><button class="secondary" onclick="showAdminLogin()">Admin Login</button>
+<br>
+<button class="secondary" onclick="showAdminLogin()">Admin Login</button>
 </footer>
 
+<!-- ADMIN LOGIN -->
 <div id="adminLogin" class="card hidden" style="max-width:430px;margin:25px auto">
 <button class="secondary" onclick="show('home')">← Back</button>
 <h2>Admin Login</h2>
@@ -325,20 +851,29 @@ Merchant Navy Examination Preparation
 <p id="adminMessage"></p>
 </div>
 
+<!-- ADMIN DASHBOARD -->
 <div id="adminDashboard" class="admin hidden">
+
 <h2>⚓ Maritime Exam Pro</h2>
 <h3>Admin Dashboard</h3>
 
 <div class="card">
 <h3>Upload Books / Notes PDF</h3>
 <label>Type</label>
-<select id="uploadType"><option>Books</option><option>Notes</option></select>
+<select id="uploadType">
+<option>Books</option>
+<option>Notes</option>
+</select>
+
 <label>Subject</label>
 <select id="uploadSubject"></select>
+
 <label>PDF Title</label>
 <input id="uploadTitle" placeholder="PDF Title">
+
 <label>Select PDF (maximum 20 MB)</label>
 <input id="uploadFile" type="file" accept="application/pdf">
+
 <button onclick="uploadPDF()">Upload PDF</button>
 <p id="uploadMessage"></p>
 </div>
@@ -346,7 +881,11 @@ Merchant Navy Examination Preparation
 <div class="card">
 <h3>Manage PDFs</h3>
 <label>Type</label>
-<select id="manageType" onchange="loadAdminPDFs()"><option>Books</option><option>Notes</option></select>
+<select id="manageType" onchange="loadAdminPDFs()">
+<option>Books</option>
+<option>Notes</option>
+</select>
+
 <label>Subject</label>
 <select id="manageSubject" onchange="loadAdminPDFs()"></select>
 <div id="adminPDFList"></div>
@@ -354,14 +893,19 @@ Merchant Navy Examination Preparation
 
 <div class="card">
 <h3>📄 PDF Mock Test Upload</h3>
+
 <label>Subject</label>
 <select id="mockUploadSubject" onchange="showMockDuration()"></select>
+
 <label>Paper Title</label>
 <input id="mockUploadTitle" placeholder="Example: Meteorology Paper 1">
+
 <label>Question Paper PDF (max 20 MB)</label>
 <input id="mockQuestionFile" type="file" accept="application/pdf">
+
 <label>Answer Solution PDF (max 20 MB)</label>
 <input id="mockSolutionFile" type="file" accept="application/pdf">
+
 <p id="mockDurationInfo" class="info"></p>
 <button onclick="uploadMockPaper()">Upload Mock Paper</button>
 <p id="mockUploadMessage"></p>
@@ -378,10 +922,13 @@ Merchant Navy Examination Preparation
 <h3>STCW Course Management</h3>
 <label>Course Name</label>
 <input id="newCourseName" placeholder="Example: Advanced Fire Fighting">
+
 <label>Course Slug</label>
 <input id="newCourseSlug" placeholder="advanced-fire-fighting">
+
 <label>Description</label>
 <textarea id="newCourseDescription"></textarea>
+
 <button onclick="addSTCWCourse()">Add STCW Course</button>
 <div id="adminCourseList"></div>
 </div>
@@ -390,12 +937,22 @@ Merchant Navy Examination Preparation
 <h3>STCW MCQ Management</h3>
 <label>Course</label>
 <select id="mcqAdminCourse"></select>
+
 <label>Question</label>
 <textarea id="newMCQQuestion"></textarea>
-<label>Option A</label><input id="mcqA">
-<label>Option B</label><input id="mcqB">
-<label>Option C</label><input id="mcqC">
-<label>Option D</label><input id="mcqD">
+
+<label>Option A</label>
+<input id="mcqA">
+
+<label>Option B</label>
+<input id="mcqB">
+
+<label>Option C</label>
+<input id="mcqC">
+
+<label>Option D</label>
+<input id="mcqD">
+
 <label>Correct Answer</label>
 <select id="mcqCorrect">
 <option value="0">Option A</option>
@@ -403,8 +960,10 @@ Merchant Navy Examination Preparation
 <option value="2">Option C</option>
 <option value="3">Option D</option>
 </select>
+
 <label>Explanation</label>
 <textarea id="mcqExplanationAdmin"></textarea>
+
 <button onclick="addSTWCMcq()">Add MCQ</button>
 <div id="adminMCQList"></div>
 </div>
@@ -419,6 +978,7 @@ Merchant Navy Examination Preparation
 <h3>Study Notes Management</h3>
 <label>Subject</label>
 <input id="noteSubject" placeholder="Meteorology">
+
 <label>Category</label>
 <select id="noteCategory">
 <option>Definitions</option>
@@ -427,27 +987,65 @@ Merchant Navy Examination Preparation
 <option>Practical Shipboard Knowledge</option>
 <option>Exam Answers</option>
 </select>
+
 <label>Title</label>
 <input id="noteTitle">
+
 <label>Content</label>
 <textarea id="noteContent"></textarea>
+
 <button onclick="addStudyNote()">Publish Study Note</button>
 <div id="adminStudyNoteList"></div>
+</div>
+
+<div class="card">
+<h3>Group Chat Moderation</h3>
+<p>Review and moderate student messages.</p>
+<div id="adminChatModeration">Chat moderation will be connected in Part 2.</div>
 </div>
 
 <button class="danger" onclick="adminLogout()">Logout</button>
 </div>
 
-<script>
+<!-- BOTTOM NAVIGATION -->
+<nav class="mep-bottom-nav" id="bottomNavigation">
+
+<button class="mep-nav-item active" onclick="appNavigate('home',this)">
+<span>⌂</span>Home
+</button>
+
+<button class="mep-nav-item" onclick="appNavigate('studyAppPage',this)">
+<span>📚</span>Study
+</button>
+
+<button class="mep-nav-item" onclick="appNavigate('testsAppPage',this)">
+<span>📝</span>Tests
+</button>
+
+<button class="mep-nav-item" onclick="appNavigate('communityAppPage',this)">
+<span>👥</span>Community
+</button>
+
+<button class="mep-nav-item" onclick="appNavigate('profileAppPage',this)">
+<span>👤</span>Profile
+</button>
+
+</nav>
+
+<!-- PART 2 CONTINUES HERE -->
+   
 const SUPABASE_URL="https://fptcmlmsbdhkgiojcnwq.supabase.co";
 const SUPABASE_KEY="sb_publishable_i3cT_eW3H90PJYlZze2d4Q_P5CaIxGD";
 const BUCKET="study-notes";
 const ADMIN_EMAIL="dheerajdeshwar5@gmail.com";
+
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const subjects=["Bridge Equipment","Meteorology","Cargo Work","TCN","CN","Stability"];
+
 const slugs={
 "Bridge Equipment":"bridge_equipment",
 "Meteorology":"meteorology",
@@ -487,6 +1085,11 @@ let pdfExamClock=null;
 let isSubmittingPDFExam=false;
 let currentReportQuestion=null;
 let stcwCourses=[];
+let searchTimer=null;
+let chatChannel=null;
+let chatRefreshTimer=null;
+
+/* HELPERS */
 
 function esc(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
@@ -496,21 +1099,39 @@ return String(v??"").replace(/[&<>"']/g,c=>({
 
 function show(id){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+const page=document.getElementById(id);
+if(page)page.classList.remove("hidden");
 window.scrollTo(0,0);
+}
+
+function appNavigate(id,button){
+show(id);
+document.querySelectorAll(".mep-nav-item").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+else{
+const nav=document.querySelector(`.mep-nav-item[onclick*="'${id}'"]`);
+if(nav)nav.classList.add("active");
+}
+if(id==="communityAppPage")loadChat();
+if(id==="home")window.scrollTo(0,0);
 }
 
 function showAdminLogin(){
 document.getElementById("adminLogin").classList.remove("hidden");
 document.getElementById("adminDashboard").classList.add("hidden");
 document.getElementById("siteHeader").classList.add("hidden");
+document.querySelector(".mep-appbar").classList.add("hidden");
+document.getElementById("bottomNavigation").classList.add("hidden");
 document.querySelector("main").classList.add("hidden");
 document.getElementById("siteFooter").classList.add("hidden");
 window.scrollTo(0,0);
 }
 
 function backSubject(){
-if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
+if(currentPDFRender){
+currentPDFRender.cancel();
+currentPDFRender=null;
+}
 show("subjectPage");
 }
 
@@ -519,7 +1140,9 @@ return type.toLowerCase()+"/"+slugs[subject];
 }
 
 function safeFilePart(s){
-return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,65)||"paper";
+return String(s).toLowerCase()
+.replace(/[^a-z0-9]+/g,"_")
+.replace(/^_+|_+$/g,"").slice(0,65)||"paper";
 }
 
 async function ensureStudentSession(){
@@ -527,41 +1150,58 @@ const {data,error}=await sb.auth.getSession();
 if(error)throw error;
 if(data.session)return true;
 const {error:loginError}=await sb.auth.signInAnonymously();
-if(loginError){
-throw new Error("Anonymous access is not enabled in Supabase. Enable Anonymous Sign-ins in Authentication settings. "+loginError.message);
-}
+if(loginError)throw new Error(
+"Anonymous access is not enabled in Supabase. "+loginError.message
+);
 return true;
 }
 
 async function isAdmin(){
 const {data}=await sb.auth.getSession();
-if(!data.session||data.session.user.email?.toLowerCase()!==ADMIN_EMAIL)return false;
+if(!data.session||
+data.session.user.email?.toLowerCase()!==ADMIN_EMAIL)return false;
+
 const {data:role,error}=await sb.from("user_roles")
 .select("role").eq("user_id",data.session.user.id).maybeSingle();
+
 return !error&&role?.role==="admin";
 }
+
+/* INITIAL DASHBOARD */
 
 document.getElementById("folders").innerHTML=folders.map((f,i)=>`
 <div class="folder-card" onclick="openFolder(${i})">
 <div class="folder-number">FOLDER 0${i+1}</div>
 <div class="folder-icon">${f.icon}</div>
-<h3>${esc(f.name)}</h3><p>Open Folder →</p>
+<h3>${esc(f.name)}</h3>
+<p>Open Folder →</p>
 </div>`).join("");
 
 document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`
 <div class="card subject-card" onclick="selectSubject(${i})">
-<h3>⚓ ${esc(s)}</h3><p>Open Subject →</p>
+<h3>⚓ ${esc(s)}</h3>
+<p>Open Subject →</p>
 </div>`).join("");
 
 ["uploadSubject","manageSubject","mockUploadSubject"].forEach(id=>{
-document.getElementById(id).innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");
+document.getElementById(id).innerHTML=
+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 });
+
 document.getElementById("mockManageSubject").innerHTML=
-'<option value="All">All Subjects</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
+'<option value="All">All Subjects</option>'+
+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 
 function openFolder(i){
-if(i===0){show("secondMatePage");return;}
-if(i===3){loadSTCWCourses();show("stcwCoursePage");return;}
+if(i===0){
+show("secondMatePage");
+return;
+}
+if(i===3){
+loadSTCWCourses();
+show("stcwCoursePage");
+return;
+}
 document.getElementById("folderTitle").innerText=folders[i].name;
 document.getElementById("folderDescription").innerText=folders[i].description;
 document.getElementById("folderContent").innerHTML=
@@ -588,6 +1228,7 @@ await ensureStudentSession();
 const {data,error}=await sb.from("study_materials")
 .select("*").eq("category",type).eq("subject",selectedSubject)
 .order("created_at",{ascending:false});
+
 if(error)throw error;
 
 if(!data?.length){
@@ -600,13 +1241,18 @@ list.innerHTML=data.map(f=>`
 <b>${esc(f.title)}</b><br>
 <button onclick="viewPDF('${encodeURIComponent(f.storage_path)}','${encodeURIComponent(f.title)}')">View PDF</button>
 </div>`).join("");
-}catch(e){list.innerText="Unable to load materials: "+e.message;}
+
+}catch(e){
+list.innerText="Unable to load materials: "+e.message;
+}
 }
 
 async function viewPDF(p,n){
-const path=decodeURIComponent(p),name=decodeURIComponent(n);
-pdfReturnPage="materialsPage";
-await loadPDFViewer(path,name,"materialsPage");
+await loadPDFViewer(
+decodeURIComponent(p),
+decodeURIComponent(n),
+"materialsPage"
+);
 }
 
 /* PDF VIEWER */
@@ -615,130 +1261,199 @@ async function loadPDFViewer(path,name,returnPage){
 try{
 await ensureStudentSession();
 pdfReturnPage=returnPage;
+
 const examClock=document.getElementById("pdfViewerExamClock");
-if(returnPage==="pdfExam"&&activePDFSessionId)examClock.classList.remove("hidden");
+if(returnPage==="pdfExam"&&activePDFSessionId)
+examClock.classList.remove("hidden");
 else examClock.classList.add("hidden");
 
 document.getElementById("pdfTitle").innerText=name;
 document.getElementById("pdfLoading").innerText="Loading PDF...";
 document.getElementById("pdfLoading").style.display="block";
 document.getElementById("pdfCanvas").style.display="none";
-currentPDF=null;currentPDFPage=1;currentPDFScale=1.2;
+
+currentPDF=null;
+currentPDFPage=1;
+currentPDFScale=1.2;
 show("pdfPage");
 
-const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,14400);
+const {data,error}=await sb.storage.from(BUCKET)
+.createSignedUrl(path,14400);
+
 if(error)throw error;
+
 const loadingTask=pdfjsLib.getDocument({url:data.signedUrl});
 currentPDF=await loadingTask.promise;
+
 document.getElementById("pdfLoading").style.display="none";
 document.getElementById("pdfCanvas").style.display="block";
+
 await renderPDFPage();
+
 if(returnPage==="pdfExam")updatePDFExamTimer();
+
 }catch(e){
 document.getElementById("pdfLoading").style.display="block";
-document.getElementById("pdfLoading").innerText="Unable to open PDF: "+e.message;
+document.getElementById("pdfLoading").innerText=
+"Unable to open PDF: "+e.message;
 }
 }
 
 function closePDFViewer(){
-if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
-currentPDF=null;show(pdfReturnPage);
+if(currentPDFRender){
+currentPDFRender.cancel();
+currentPDFRender=null;
+}
+currentPDF=null;
+show(pdfReturnPage);
 }
 
 async function renderPDFPage(){
 if(!currentPDF)return;
-if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
+if(currentPDFRender){
+currentPDFRender.cancel();
+currentPDFRender=null;
+}
 
 const page=await currentPDF.getPage(currentPDFPage);
 const container=document.getElementById("pdfCanvasContainer");
 const canvas=document.getElementById("pdfCanvas");
 const context=canvas.getContext("2d");
+
 const availableWidth=Math.max(250,container.clientWidth-20);
 const baseViewport=page.getViewport({scale:1});
 const fitScale=Math.min(availableWidth/baseViewport.width,1.5);
 const viewport=page.getViewport({scale:fitScale*currentPDFScale});
 const outputScale=window.devicePixelRatio||1;
+
 canvas.width=Math.floor(viewport.width*outputScale);
 canvas.height=Math.floor(viewport.height*outputScale);
 canvas.style.width=viewport.width+"px";
 canvas.style.height=viewport.height+"px";
-document.getElementById("pdfPageInfo").innerText="Page "+currentPDFPage+" / "+currentPDF.numPages;
+
+document.getElementById("pdfPageInfo").innerText=
+"Page "+currentPDFPage+" / "+currentPDF.numPages;
+
 currentPDFRender=page.render({
-canvasContext:context,viewport,
-transform:outputScale!==1?[outputScale,0,0,outputScale,0,0]:null
+canvasContext:context,
+viewport,
+transform:outputScale!==1?
+[outputScale,0,0,outputScale,0,0]:null
 });
-try{await currentPDFRender.promise;}
-catch(e){if(e.name!=="RenderingCancelledException")throw e;}
+
+try{
+await currentPDFRender.promise;
+}catch(e){
+if(e.name!=="RenderingCancelledException")throw e;
+}
 currentPDFRender=null;
 }
 
-function nextPDFPage(){if(currentPDF&&currentPDFPage<currentPDF.numPages){currentPDFPage++;renderPDFPage();}}
-function previousPDFPage(){if(currentPDF&&currentPDFPage>1){currentPDFPage--;renderPDFPage();}}
-function zoomPDF(change){if(!currentPDF)return;currentPDFScale=Math.max(.5,Math.min(3,currentPDFScale+change));renderPDFPage();}
+function nextPDFPage(){
+if(currentPDF&&currentPDFPage<currentPDF.numPages){
+currentPDFPage++;
+renderPDFPage();
+}
+}
+
+function previousPDFPage(){
+if(currentPDF&&currentPDFPage>1){
+currentPDFPage--;
+renderPDFPage();
+}
+}
+
+function zoomPDF(change){
+if(!currentPDF)return;
+currentPDFScale=Math.max(.5,Math.min(3,currentPDFScale+change));
+renderPDFPage();
+}
 
 /* STCW COURSES */
 
 async function loadSTCWCourses(){
 const list=document.getElementById("stcwCourseList");
 list.innerText="Loading courses...";
+
 try{
 await ensureStudentSession();
 const {data,error}=await sb.from("stcw_courses")
-.select("*").eq("is_published",true).order("sort_order",{ascending:true});
+.select("*").eq("is_published",true)
+.order("sort_order",{ascending:true});
+
 if(error)throw error;
 stcwCourses=data||[];
+
 if(!stcwCourses.length){
 list.innerHTML="<div class='info'>No STCW courses published yet.</div>";
 return;
 }
+
 list.innerHTML=stcwCourses.map((c,i)=>`
 <div class="course-card" onclick="openSTCWCourse(${i})">
 <h3>📘 ${esc(c.course_name)}</h3>
 <p>${esc(c.description||"Course-wise MCQ practice")}</p>
 <b>Open Course →</b>
 </div>`).join("");
-}catch(e){list.innerText="Unable to load courses: "+e.message;}
+
+}catch(e){
+list.innerText="Unable to load courses: "+e.message;
+}
 }
 
 function openSTCWCourse(i){
 currentCourse=stcwCourses[i];
 document.getElementById("stcwIntroTitle").innerText=currentCourse.course_name;
-document.getElementById("stcwIntroDescription").innerText=currentCourse.description||"Practise the most asked questions for this STCW course.";
+document.getElementById("stcwIntroDescription").innerText=
+currentCourse.description||"Practise the most asked questions for this STCW course.";
 show("stcwIntroPage");
 }
 
 async function startSTCWMcq(){
-if(!currentCourse){alert("Select a course first.");return;}
-const title=currentCourse.course_name;
-document.getElementById("mcqCourseTitle").innerText=title;
+if(!currentCourse){
+alert("Select a course first.");
+return;
+}
+
+document.getElementById("mcqCourseTitle").innerText=currentCourse.course_name;
 document.getElementById("mcqQuestion").innerText="Loading questions...";
 document.getElementById("mcqOptions").innerHTML="";
 show("stcwMcqPage");
+
 try{
 await ensureStudentSession();
 const {data,error}=await sb.from("stcw_mcqs")
 .select("*").eq("course_id",currentCourse.id)
 .eq("is_published",true);
+
 if(error)throw error;
 currentMCQs=data||[];
+
 if(!currentMCQs.length){
-document.getElementById("mcqQuestion").innerText="No published questions are available for this course yet.";
+document.getElementById("mcqQuestion").innerText=
+"No published questions are available for this course yet.";
 document.getElementById("mcqCounter").innerText="0 questions";
 return;
 }
-mcqIndex=0;mcqAnswers={};
+
+mcqIndex=0;
+mcqAnswers={};
 renderMCQ();
+
 }catch(e){
-document.getElementById("mcqQuestion").innerText="Unable to load questions: "+e.message;
+document.getElementById("mcqQuestion").innerText=
+"Unable to load questions: "+e.message;
 }
 }
 
 function getMCQOptions(q){
-return [q.option_a,q.option_b,q.option_c,q.option_d].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="");
+return [q.option_a,q.option_b,q.option_c,q.option_d]
+.filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="");
 }
 
 function getCorrectIndex(q){
 let v=q.correct_option??q.correct_answer??q.answer??q.correct??q.correct_option_index;
+
 if(typeof v==="string"){
 const s=v.trim().toUpperCase();
 if(["A","B","C","D"].includes(s))return s.charCodeAt(0)-65;
@@ -750,29 +1465,38 @@ return Number(v);
 function renderMCQ(){
 const q=currentMCQs[mcqIndex];
 if(!q)return;
+
 const options=getMCQOptions(q);
 const chosen=mcqAnswers[q.id];
 const correct=getCorrectIndex(q);
+
 document.getElementById("mcqCounter").innerText=
 "Question "+(mcqIndex+1)+" of "+currentMCQs.length;
+
 document.getElementById("mcqProgressBar").style.width=
 ((mcqIndex+1)/currentMCQs.length*100)+"%";
+
 document.getElementById("mcqQuestion").innerText=q.question;
+
 document.getElementById("mcqOptions").innerHTML=options.map((op,i)=>{
 let cls="";
 if(chosen!==undefined){
 if(i===correct)cls="correct";
 else if(i===chosen)cls="wrong";
 }
-return `<button class="mcq-option ${cls}" ${chosen!==undefined?"disabled":""} onclick="chooseMCQ(${i})">
+return `<button class="mcq-option ${cls}"
+${chosen!==undefined?"disabled":""}
+onclick="chooseMCQ(${i})">
 <b>${"ABCD"[i]}.</b> ${esc(op)}
 </button>`;
 }).join("");
 
 const explanation=document.getElementById("mcqExplanation");
+
 if(chosen!==undefined){
 explanation.classList.remove("hidden");
-explanation.innerHTML="<b>Explanation:</b><br>"+esc(q.explanation||"No explanation has been added.");
+explanation.innerHTML=
+"<b>Explanation:</b><br>"+esc(q.explanation||"No explanation has been added.");
 }else{
 explanation.classList.add("hidden");
 explanation.innerHTML="";
@@ -786,22 +1510,40 @@ mcqAnswers[q.id]=i;
 renderMCQ();
 }
 
-function previousMCQ(){if(mcqIndex>0){mcqIndex--;renderMCQ();}}
-function nextMCQ(){if(mcqIndex<currentMCQs.length-1){mcqIndex++;renderMCQ();}else finishMCQ();}
+function previousMCQ(){
+if(mcqIndex>0){
+mcqIndex--;
+renderMCQ();
+}
+}
+
+function nextMCQ(){
+if(mcqIndex<currentMCQs.length-1){
+mcqIndex++;
+renderMCQ();
+}else finishMCQ();
+}
 
 function finishMCQ(){
-if(!currentMCQs.length){show("stcwCoursePage");return;}
+if(!currentMCQs.length){
+show("stcwCoursePage");
+return;
+}
+
 let correct=0,attempted=0;
+
 currentMCQs.forEach(q=>{
 if(mcqAnswers[q.id]!==undefined){
 attempted++;
 if(mcqAnswers[q.id]===getCorrectIndex(q))correct++;
 }
 });
+
 const percent=Math.round(correct/currentMCQs.length*100);
 document.getElementById("mcqScore").innerText=percent+"%";
 document.getElementById("mcqScoreDetails").innerText=
 "Correct: "+correct+" | Attempted: "+attempted+" | Total: "+currentMCQs.length;
+
 show("stcwResultPage");
 }
 
@@ -810,7 +1552,8 @@ show("stcwResultPage");
 function reportCurrentQuestion(){
 if(!currentMCQs.length)return;
 currentReportQuestion=currentMCQs[mcqIndex];
-document.getElementById("reportQuestionText").innerText=currentReportQuestion.question;
+document.getElementById("reportQuestionText").innerText=
+currentReportQuestion.question;
 document.getElementById("reportReason").value="";
 document.getElementById("reportMessage").innerText="";
 show("reportPage");
@@ -819,27 +1562,35 @@ show("reportPage");
 async function submitQuestionReport(){
 const q=currentReportQuestion;
 if(!q)return;
+
 const msg=document.getElementById("reportMessage");
 msg.innerText="Submitting...";
+
 try{
 await ensureStudentSession();
+
 const report={
 mcq_id:q.id,
 course_id:q.course_id,
 question_text:q.question,
 report_type:document.getElementById("reportType").value
 };
+
 const reason=document.getElementById("reportReason").value.trim();
 if(reason)report.report_details=reason;
+
 const {error}=await sb.from("question_reports").insert(report);
 if(error)throw error;
+
 msg.innerText="Report submitted successfully. Thank you.";
-}catch(e){msg.innerText="Report error: "+e.message;}
+
+}catch(e){
+msg.innerText="Report error: "+e.message;
+}
 }
 
 /* GLOBAL SEARCH */
 
-let searchTimer=null;
 function globalSearchNow(){
 clearTimeout(searchTimer);
 searchTimer=setTimeout(runGlobalSearch,400);
@@ -848,36 +1599,65 @@ searchTimer=setTimeout(runGlobalSearch,400);
 async function runGlobalSearch(){
 const term=document.getElementById("globalSearch").value.trim();
 const out=document.getElementById("globalSearchResults");
-if(term.length<2){out.innerHTML="";return;}
+
+if(term.length<2){
+out.innerHTML="";
+return;
+}
+
 out.innerText="Searching...";
+
 try{
 await ensureStudentSession();
+
 const pattern="%"+term.replace(/[%_]/g,"\\$&")+"%";
+
 const [materials,notes,courses,questions]=await Promise.all([
 sb.from("study_materials").select("id,title,subject,category,storage_path").ilike("title",pattern).limit(8),
 sb.from("study_notes").select("id,title,subject,category").eq("is_published",true).ilike("title",pattern).limit(8),
 sb.from("stcw_courses").select("id,course_name,description").eq("is_published",true).ilike("course_name",pattern).limit(8),
 sb.from("stcw_mcqs").select("id,question,course_id").eq("is_published",true).ilike("question",pattern).limit(8)
 ]);
+
 let html="";
+
 if(!materials.error)(materials.data||[]).forEach(m=>{
-html+=`<div class="item"><b>📄 ${esc(m.title)}</b><p>${esc(m.subject)} — ${esc(m.category)}</p>
-<button onclick="searchOpenMaterial('${encodeURIComponent(m.storage_path)}','${encodeURIComponent(m.title)}')">Open PDF</button></div>`;
+html+=`<div class="item">
+<b>📄 ${esc(m.title)}</b>
+<p>${esc(m.subject)} — ${esc(m.category)}</p>
+<button onclick="searchOpenMaterial('${encodeURIComponent(m.storage_path)}','${encodeURIComponent(m.title)}')">Open PDF</button>
+</div>`;
 });
+
 if(!notes.error)(notes.data||[]).forEach(n=>{
-html+=`<div class="item"><b>📖 ${esc(n.title)}</b><p>${esc(n.subject)} — ${esc(n.category)}</p>
-<button onclick="openStudyNote('${n.id}')">Read Note</button></div>`;
+html+=`<div class="item">
+<b>📖 ${esc(n.title)}</b>
+<p>${esc(n.subject)} — ${esc(n.category)}</p>
+<button onclick="openStudyNote('${n.id}')">Read Note</button>
+</div>`;
 });
+
 if(!courses.error)(courses.data||[]).forEach(c=>{
-html+=`<div class="item"><b>📘 ${esc(c.course_name)}</b><p>${esc(c.description||"STCW Course")}</p>
-<button onclick="searchOpenCourse('${c.id}')">Open Course</button></div>`;
+html+=`<div class="item">
+<b>📘 ${esc(c.course_name)}</b>
+<p>${esc(c.description||"STCW Course")}</p>
+<button onclick="searchOpenCourse('${c.id}')">Open Course</button>
+</div>`;
 });
+
 if(!questions.error)(questions.data||[]).forEach(q=>{
-html+=`<div class="item"><b>❓ ${esc(q.question)}</b><p>STCW MCQ</p>
-<button onclick="searchOpenQuestionCourse('${q.course_id}')">Open Course Questions</button></div>`;
+html+=`<div class="item">
+<b>❓ ${esc(q.question)}</b>
+<p>STCW MCQ</p>
+<button onclick="searchOpenQuestionCourse('${q.course_id}')">Open Course Questions</button>
+</div>`;
 });
+
 out.innerHTML=html||"<div class='info'>No matching results found.</div>";
-}catch(e){out.innerText="Search error: "+e.message;}
+
+}catch(e){
+out.innerText="Search error: "+e.message;
+}
 }
 
 async function searchOpenMaterial(path,name){
@@ -890,18 +1670,29 @@ const index=stcwCourses.findIndex(c=>c.id===id);
 if(index>=0)openSTCWCourse(index);
 }
 
-async function searchOpenQuestionCourse(id){await searchOpenCourse(id);}
+async function searchOpenQuestionCourse(id){
+await searchOpenCourse(id);
+}
 
 async function openStudyNote(id){
 try{
-const {data,error}=await sb.from("study_notes").select("*").eq("id",id).single();
+const {data,error}=await sb.from("study_notes")
+.select("*").eq("id",id).single();
+
 if(error)throw error;
+
 document.getElementById("folderTitle").innerText=data.title;
-document.getElementById("folderDescription").innerText=data.subject+" — "+data.category;
+document.getElementById("folderDescription").innerText=
+data.subject+" — "+data.category;
+
 document.getElementById("folderContent").innerHTML=
 `<div class="card" style="white-space:pre-wrap;line-height:1.7">${esc(data.content)}</div>`;
+
 show("folderPage");
-}catch(e){alert("Unable to open note: "+e.message);}
+
+}catch(e){
+alert("Unable to open note: "+e.message);
+}
 }
 
 /* ADMIN LOGIN */
@@ -910,103 +1701,200 @@ async function adminLogin(){
 const email=document.getElementById("adminEmail").value.trim();
 const password=document.getElementById("adminPassword").value;
 const msg=document.getElementById("adminMessage");
-if(email.toLowerCase()!==ADMIN_EMAIL){msg.innerText="Unauthorized Admin email.";return;}
+
+if(email.toLowerCase()!==ADMIN_EMAIL){
+msg.innerText="Unauthorized Admin email.";
+return;
+}
+
 try{
 const {data,error}=await sb.auth.signInWithPassword({email,password});
 if(error)throw error;
+
 const {data:role,error:re}=await sb.from("user_roles")
 .select("role").eq("user_id",data.user.id).maybeSingle();
+
 if(re)throw re;
-if(role?.role!=="admin"){await sb.auth.signOut();throw new Error("Admin role not found.");}
+
+if(role?.role!=="admin"){
+await sb.auth.signOut();
+throw new Error("Admin role not found.");
+}
+
 document.getElementById("adminLogin").classList.add("hidden");
 document.getElementById("siteHeader").classList.add("hidden");
+document.querySelector(".mep-appbar").classList.add("hidden");
 document.getElementById("siteFooter").classList.add("hidden");
+document.getElementById("bottomNavigation").classList.add("hidden");
 document.querySelector("main").classList.add("hidden");
 document.getElementById("adminDashboard").classList.remove("hidden");
+
 await loadAdminPDFs();
 await loadMockAdminPapers();
 await loadAdminCourses();
 await loadQuestionReports();
 await loadAdminStudyNotes();
-}catch(e){msg.innerText="Login failed: "+e.message;}
+
+}catch(e){
+msg.innerText="Login failed: "+e.message;
+}
 }
 
-async function adminLogout(){await sb.auth.signOut();location.reload();}
+async function adminLogout(){
+await sb.auth.signOut();
+location.reload();
+}
 
 /* BOOKS / NOTES PDF ADMIN */
 
 async function uploadPDF(){
 const msg=document.getElementById("uploadMessage");
-if(!await isAdmin()){msg.innerText="Admin login required.";return;}
+if(!await isAdmin()){
+msg.innerText="Admin login required.";
+return;
+}
+
 const type=document.getElementById("uploadType").value;
 const subject=document.getElementById("uploadSubject").value;
 const title=document.getElementById("uploadTitle").value.trim();
 const file=document.getElementById("uploadFile").files[0];
-if(!title||!file){msg.innerText="Enter title and choose PDF.";return;}
-if(file.type!=="application/pdf"||file.size>20*1024*1024){msg.innerText="PDF only, maximum 20 MB.";return;}
+
+if(!title||!file){
+msg.innerText="Enter title and choose PDF.";
+return;
+}
+
+if(file.type!=="application/pdf"||file.size>20*1024*1024){
+msg.innerText="PDF only, maximum 20 MB.";
+return;
+}
+
 const safe=title.replace(/[^\w.-]+/g,"_")+".pdf";
 const path=folderPath(type,subject)+"/"+safe;
+
 msg.innerText="Uploading...";
+
 try{
-const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:true});
+const {error}=await sb.storage.from(BUCKET).upload(path,file,{
+contentType:"application/pdf",upsert:true
+});
+
 if(error)throw error;
+
 const {error:dbError}=await sb.from("study_materials").upsert({
 subject,title,category:type,storage_path:path
 },{onConflict:"storage_path"});
+
 if(dbError)throw dbError;
+
 msg.innerText="PDF uploaded successfully.";
 document.getElementById("uploadTitle").value="";
 document.getElementById("uploadFile").value="";
 loadAdminPDFs();
-}catch(e){msg.innerText="Upload error: "+e.message;}
+
+}catch(e){
+msg.innerText="Upload error: "+e.message;
+}
 }
 
 async function loadAdminPDFs(){
 if(!await isAdmin())return;
+
 const type=document.getElementById("manageType").value;
 const subject=document.getElementById("manageSubject").value;
 const list=document.getElementById("adminPDFList");
+
 list.innerText="Loading...";
+
 try{
 const {data,error}=await sb.from("study_materials").select("*")
-.eq("category",type).eq("subject",subject).order("created_at",{ascending:false});
+.eq("category",type).eq("subject",subject)
+.order("created_at",{ascending:false});
+
 if(error)throw error;
-if(!data?.length){list.innerHTML="<p>No PDFs found.</p>";return;}
+
+if(!data?.length){
+list.innerHTML="<p>No PDFs found.</p>";
+return;
+}
+
 list.innerHTML=data.map(f=>`
-<div class="item"><b>${esc(f.title)}</b><p>${esc(f.category)} — ${esc(f.subject)}</p>
+<div class="item">
+<b>${esc(f.title)}</b>
+<p>${esc(f.category)} — ${esc(f.subject)}</p>
 <button onclick="replacePDF('${f.id}')">Replace PDF</button>
-<button class="danger" onclick="deletePDF('${f.id}')">Delete</button></div>`).join("");
-}catch(e){list.innerText="Error: "+e.message;}
+<button class="danger" onclick="deletePDF('${f.id}')">Delete</button>
+</div>`).join("");
+
+}catch(e){
+list.innerText="Error: "+e.message;
+}
 }
 
 async function replacePDF(id){
-const picker=document.createElement("input");picker.type="file";picker.accept="application/pdf";
+if(!await isAdmin())return;
+
+const picker=document.createElement("input");
+picker.type="file";
+picker.accept="application/pdf";
+
 picker.onchange=async()=>{
-const file=picker.files[0];if(!file)return;
-if(file.type!=="application/pdf"||file.size>20*1024*1024){alert("PDF only, max 20 MB.");return;}
-const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
+const file=picker.files[0];
+if(!file)return;
+
+if(file.type!=="application/pdf"||file.size>20*1024*1024){
+alert("PDF only, max 20 MB.");
+return;
+}
+
+const {data,error}=await sb.from("study_materials")
+.select("*").eq("id",id).single();
+
 if(error){alert(error.message);return;}
-const {error:upError}=await sb.storage.from(BUCKET).update(data.storage_path,file,{contentType:"application/pdf",upsert:true});
+
+const {error:upError}=await sb.storage.from(BUCKET)
+.update(data.storage_path,file,{
+contentType:"application/pdf",upsert:true
+});
+
 if(upError){alert(upError.message);return;}
-alert("PDF replaced.");loadAdminPDFs();
+
+alert("PDF replaced.");
+loadAdminPDFs();
 };
+
 picker.click();
 }
 
 async function deletePDF(id){
+if(!await isAdmin())return;
 if(!confirm("Delete this PDF?"))return;
-const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
+
+const {data,error}=await sb.from("study_materials")
+.select("*").eq("id",id).single();
+
 if(error){alert(error.message);return;}
-const {error:storageError}=await sb.storage.from(BUCKET).remove([data.storage_path]);
+
+const {error:storageError}=await sb.storage.from(BUCKET)
+.remove([data.storage_path]);
+
 if(storageError){alert(storageError.message);return;}
-const {error:dbError}=await sb.from("study_materials").delete().eq("id",id);
+
+const {error:dbError}=await sb.from("study_materials")
+.delete().eq("id",id);
+
 if(dbError){alert(dbError.message);return;}
-alert("PDF deleted.");loadAdminPDFs();
+
+alert("PDF deleted.");
+loadAdminPDFs();
 }
 
 /* PDF MOCK TEST ADMIN */
 
-function mockDuration(subject){return subject==="Meteorology"?120:180;}
+function mockDuration(subject){
+return subject==="Meteorology"?120:180;
+}
+
 function showMockDuration(){
 const s=document.getElementById("mockUploadSubject").value;
 document.getElementById("mockDurationInfo").innerText=
@@ -1015,224 +1903,437 @@ document.getElementById("mockDurationInfo").innerText=
 
 async function uploadMockPaper(){
 const msg=document.getElementById("mockUploadMessage");
-if(!await isAdmin()){msg.innerText="Admin login required.";return;}
+
+if(!await isAdmin()){
+msg.innerText="Admin login required.";
+return;
+}
+
 const subject=document.getElementById("mockUploadSubject").value;
 const title=document.getElementById("mockUploadTitle").value.trim();
 const q=document.getElementById("mockQuestionFile").files[0];
 const a=document.getElementById("mockSolutionFile").files[0];
-if(!title||!q||!a){msg.innerText="Enter paper title and select both PDF files.";return;}
-for(const f of [q,a])if(f.type!=="application/pdf"||f.size>20*1024*1024){msg.innerText="Both files must be PDF and maximum 20 MB each.";return;}
+
+if(!title||!q||!a){
+msg.innerText="Enter paper title and select both PDF files.";
+return;
+}
+
+for(const f of [q,a]){
+if(f.type!=="application/pdf"||f.size>20*1024*1024){
+msg.innerText="Both files must be PDF and maximum 20 MB each.";
+return;
+}
+}
+
 const base="mock-papers/"+slugs[subject]+"/"+Date.now()+"_"+safeFilePart(title);
-const questionPath=base+"_question.pdf",solutionPath=base+"_solution.pdf";
+const questionPath=base+"_question.pdf";
+const solutionPath=base+"_solution.pdf";
+
 msg.innerText="Uploading Question Paper...";
+
 try{
-let {error}=await sb.storage.from(BUCKET).upload(questionPath,q,{contentType:"application/pdf",upsert:false});
-if(error)throw error;
-({error}=await sb.storage.from(BUCKET).upload(solutionPath,a,{contentType:"application/pdf",upsert:false}));
-if(error){await sb.storage.from(BUCKET).remove([questionPath]);throw error;}
-const {error:dbError}=await sb.from("mock_papers").insert({
-subject,title,question_path:questionPath,solution_path:solutionPath,
-duration_minutes:mockDuration(subject),is_published:true
+let {error}=await sb.storage.from(BUCKET).upload(questionPath,q,{
+contentType:"application/pdf",upsert:false
 });
-if(dbError){await sb.storage.from(BUCKET).remove([questionPath,solutionPath]);throw dbError;}
+
+if(error)throw error;
+
+({error}=await sb.storage.from(BUCKET).upload(solutionPath,a,{
+contentType:"application/pdf",upsert:false
+}));
+
+if(error){
+await sb.storage.from(BUCKET).remove([questionPath]);
+throw error;
+}
+
+const {error:dbError}=await sb.from("mock_papers").insert({
+subject,title,
+question_path:questionPath,
+solution_path:solutionPath,
+duration_minutes:mockDuration(subject),
+is_published:true
+});
+
+if(dbError){
+await sb.storage.from(BUCKET).remove([questionPath,solutionPath]);
+throw dbError;
+}
+
 msg.innerText="Mock paper uploaded and published successfully.";
 document.getElementById("mockUploadTitle").value="";
 document.getElementById("mockQuestionFile").value="";
 document.getElementById("mockSolutionFile").value="";
 loadMockAdminPapers();
-}catch(e){msg.innerText="Upload error: "+e.message;}
+
+}catch(e){
+msg.innerText="Upload error: "+e.message;
+}
 }
 
 async function loadMockAdminPapers(){
 if(!await isAdmin())return;
+
 const subject=document.getElementById("mockManageSubject").value;
-const list=document.getElementById("mockAdminPaperList");list.innerText="Loading...";
+const list=document.getElementById("mockAdminPaperList");
+list.innerText="Loading...";
+
 try{
-let query=sb.from("mock_papers").select("*").order("created_at",{ascending:false});
+let query=sb.from("mock_papers").select("*")
+.order("created_at",{ascending:false});
+
 if(subject!=="All")query=query.eq("subject",subject);
-const {data,error}=await query;if(error)throw error;
-if(!data?.length){list.innerText="No mock papers found.";return;}
+
+const {data,error}=await query;
+if(error)throw error;
+
+if(!data?.length){
+list.innerText="No mock papers found.";
+return;
+}
+
 list.innerHTML=data.map(p=>`
-<div class="item"><b>${esc(p.subject)} — ${esc(p.title)}</b>
+<div class="item">
+<b>${esc(p.subject)} — ${esc(p.title)}</b>
 <p>Duration: ${Number(p.duration_minutes)} minutes | Status: ${p.is_published?"Published":"Unpublished"}</p>
 <button onclick="toggleMockPublish('${p.id}',${!p.is_published})">${p.is_published?"Unpublish":"Publish"}</button>
 <button onclick="replaceMockFile('${p.id}','question')">Replace Question PDF</button>
 <button onclick="replaceMockFile('${p.id}','solution')">Replace Solution PDF</button>
-<button class="danger" onclick="deleteMockPaper('${p.id}')">Delete</button></div>`).join("");
-}catch(e){list.innerText="Error: "+e.message;}
+<button class="danger" onclick="deleteMockPaper('${p.id}')">Delete</button>
+</div>`).join("");
+
+}catch(e){
+list.innerText="Error: "+e.message;
+}
 }
 
 async function toggleMockPublish(id,value){
 if(!await isAdmin())return;
-const {error}=await sb.from("mock_papers").update({is_published:value}).eq("id",id);
-if(error){alert(error.message);return;}loadMockAdminPapers();
+
+const {error}=await sb.from("mock_papers")
+.update({is_published:value}).eq("id",id);
+
+if(error){alert(error.message);return;}
+loadMockAdminPapers();
 }
 
 async function replaceMockFile(id,kind){
 if(!await isAdmin())return;
-const picker=document.createElement("input");picker.type="file";picker.accept="application/pdf";
+
+const picker=document.createElement("input");
+picker.type="file";
+picker.accept="application/pdf";
+
 picker.onchange=async()=>{
-const file=picker.files[0];if(!file)return;
-if(file.type!=="application/pdf"||file.size>20*1024*1024){alert("PDF only, maximum 20 MB.");return;}
-const {data,error}=await sb.from("mock_papers").select("*").eq("id",id).single();
+const file=picker.files[0];
+if(!file)return;
+
+if(file.type!=="application/pdf"||file.size>20*1024*1024){
+alert("PDF only, maximum 20 MB.");
+return;
+}
+
+const {data,error}=await sb.from("mock_papers")
+.select("*").eq("id",id).single();
+
 if(error){alert(error.message);return;}
+
 const path=kind==="question"?data.question_path:data.solution_path;
-const {error:upError}=await sb.storage.from(BUCKET).update(path,file,{contentType:"application/pdf",upsert:true});
+
+const {error:upError}=await sb.storage.from(BUCKET)
+.update(path,file,{contentType:"application/pdf",upsert:true});
+
 if(upError){alert("Replace error: "+upError.message);return;}
-alert("PDF replaced.");loadMockAdminPapers();
+
+alert("PDF replaced.");
+loadMockAdminPapers();
 };
+
 picker.click();
 }
 
 async function deleteMockPaper(id){
 if(!await isAdmin())return;
 if(!confirm("Delete this mock paper?"))return;
-const {data,error}=await sb.from("mock_papers").select("*").eq("id",id).single();
+
+const {data,error}=await sb.from("mock_papers")
+.select("*").eq("id",id).single();
+
 if(error){alert(error.message);return;}
-const {error:delError}=await sb.from("mock_papers").delete().eq("id",id);
+
+const {error:delError}=await sb.from("mock_papers")
+.delete().eq("id",id);
+
 if(delError){alert(delError.message);return;}
-const {error:storageError}=await sb.storage.from(BUCKET).remove([data.question_path,data.solution_path]);
-if(storageError)alert("Paper deleted, but storage cleanup failed: "+storageError.message);
+
+const {error:storageError}=await sb.storage.from(BUCKET)
+.remove([data.question_path,data.solution_path]);
+
+if(storageError)alert("Storage cleanup failed: "+storageError.message);
+
 loadMockAdminPapers();
 }
 
 /* STUDENT PDF MOCK TEST */
 
 function openPDFMock(){
-if(!selectedSubject){alert("Select a subject first.");return;}
+if(!selectedSubject){
+alert("Select a subject first.");
+return;
+}
+
 document.getElementById("pdfMockSubject").innerText=selectedSubject;
-show("pdfMockList");loadPublishedMockPapers();
+show("pdfMockList");
+loadPublishedMockPapers();
 }
 
 async function loadPublishedMockPapers(){
-const list=document.getElementById("publishedPaperList");list.innerText="Loading published papers...";
+const list=document.getElementById("publishedPaperList");
+list.innerText="Loading published papers...";
+
 try{
 await ensureStudentSession();
+
 const {data,error}=await sb.from("mock_papers")
 .select("id,subject,title,duration_minutes,created_at")
 .eq("subject",selectedSubject).eq("is_published",true)
 .order("created_at",{ascending:false});
+
 if(error)throw error;
-if(!data?.length){list.innerText="No published mock papers for this subject yet.";return;}
+
+if(!data?.length){
+list.innerText="No published mock papers for this subject yet.";
+return;
+}
+
 list.innerHTML=data.map(p=>`
-<div class="item"><b>${esc(p.title)}</b>
+<div class="item">
+<b>${esc(p.title)}</b>
 <p>${esc(p.subject)} | Duration: ${Number(p.duration_minutes)/60} hours</p>
-<button onclick="beginPDFExam('${p.id}')">Start Mock Test</button></div>`).join("");
-}catch(e){list.innerText="Unable to load papers: "+e.message;}
+<button onclick="beginPDFExam('${p.id}')">Start Mock Test</button>
+</div>`).join("");
+
+}catch(e){
+list.innerText="Unable to load papers: "+e.message;
+}
 }
 
 async function beginPDFExam(paperId){
 try{
 await ensureStudentSession();
 isSubmittingPDFExam=false;
-const {data,error}=await sb.rpc("start_mock_exam",{p_paper_id:paperId});
+
+const {data,error}=await sb.rpc("start_mock_exam",{
+p_paper_id:paperId
+});
+
 if(error)throw error;
+
 const result=Array.isArray(data)?data[0]:data;
-if(!result?.session_id)throw new Error("The start exam function did not return a session ID.");
+if(!result?.session_id)throw new Error("No session ID returned.");
+
 activePDFSessionId=result.session_id;
 activePDFStartedAt=result.started_at;
 activePDFDuration=Number(result.duration_minutes)*60;
+
 const {data:paper,error:paperError}=await sb.from("mock_papers")
-.select("id,subject,title,question_path,duration_minutes").eq("id",paperId).single();
+.select("id,subject,title,question_path,duration_minutes")
+.eq("id",paperId).single();
+
 if(paperError)throw paperError;
-activePDFPaper=paper;activePDFSolutionPath=null;
-document.getElementById("activeExamTitle").innerText=paper.subject+" — "+paper.title;
+
+activePDFPaper=paper;
+activePDFSolutionPath=null;
+
+document.getElementById("activeExamTitle").innerText=
+paper.subject+" — "+paper.title;
+
 document.getElementById("examDurationText").innerText=
-"Duration: "+(Number(paper.duration_minutes)/60)+" hours. Timer is based on server start time.";
+"Duration: "+(Number(paper.duration_minutes)/60)+
+" hours. Timer is based on server start time.";
+
 document.getElementById("pdfExamMessage").innerText="";
-show("pdfExam");startPDFExamClock();
-}catch(e){alert("Could not start examination: "+e.message);}
+show("pdfExam");
+startPDFExamClock();
+
+}catch(e){
+alert("Could not start examination: "+e.message);
+}
 }
 
-function startPDFExamClock(){clearInterval(pdfExamClock);updatePDFExamTimer();pdfExamClock=setInterval(updatePDFExamTimer,1000);}
+function startPDFExamClock(){
+clearInterval(pdfExamClock);
+updatePDFExamTimer();
+pdfExamClock=setInterval(updatePDFExamTimer,1000);
+}
+
 function updatePDFExamTimer(){
 if(!activePDFStartedAt||!activePDFDuration)return;
-const elapsed=Math.floor((Date.now()-new Date(activePDFStartedAt).getTime())/1000);
+
+const elapsed=Math.floor(
+(Date.now()-new Date(activePDFStartedAt).getTime())/1000
+);
+
 const left=Math.max(0,activePDFDuration-elapsed);
-const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+
+const h=Math.floor(left/3600);
+const m=Math.floor(left%3600/60);
+const s=left%60;
+
 const time=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+
 document.getElementById("pdfExamTimer").innerText=time;
 document.getElementById("pdfViewerExamTimer").innerText=time;
-if(left<=0&&!isSubmittingPDFExam){clearInterval(pdfExamClock);submitPDFExam(true);}
+
+if(left<=0&&!isSubmittingPDFExam){
+clearInterval(pdfExamClock);
+submitPDFExam(true);
+}
 }
 
 async function openExamQuestionPDF(){
 if(!activePDFPaper)return;
-await loadPDFViewer(activePDFPaper.question_path,"Question Paper — "+activePDFPaper.title,"pdfExam");
+
+await loadPDFViewer(
+activePDFPaper.question_path,
+"Question Paper — "+activePDFPaper.title,
+"pdfExam"
+);
 }
 
 async function submitPDFExam(auto){
 if(!activePDFSessionId||isSubmittingPDFExam)return;
 if(!auto&&!confirm("Are you sure you want to submit this examination?"))return;
-isSubmittingPDFExam=true;clearInterval(pdfExamClock);
+
+isSubmittingPDFExam=true;
+clearInterval(pdfExamClock);
+
 document.getElementById("pdfExamMessage").innerText="Submitting examination...";
+
 try{
-const {data,error}=await sb.rpc("submit_mock_exam",{p_session_id:activePDFSessionId});
+const {data,error}=await sb.rpc("submit_mock_exam",{
+p_session_id:activePDFSessionId
+});
+
 if(error)throw error;
+
 const result=Array.isArray(data)?data[0]:data;
 activePDFSolutionPath=result?.solution_path;
-if(!activePDFSolutionPath)throw new Error("Solution path was not returned. Contact admin.");
+
+if(!activePDFSolutionPath){
+throw new Error("Solution path was not returned. Contact admin.");
+}
+
 document.getElementById("pdfExamMessage").innerText=
 auto?"Time expired. Examination auto-submitted.":"Examination submitted successfully.";
+
 show("pdfExamSubmitted");
+
 }catch(e){
 isSubmittingPDFExam=false;
-document.getElementById("pdfExamMessage").innerText="Submission error: "+e.message;
+document.getElementById("pdfExamMessage").innerText=
+"Submission error: "+e.message;
 alert("Submission error: "+e.message);
 }
 }
 
 async function openExamSolutionPDF(){
-if(!activePDFSolutionPath){alert("Solution is available only after successful submission.");return;}
-await loadPDFViewer(activePDFSolutionPath,"Answer Solution — "+(activePDFPaper?.title||""),"pdfExamSubmitted");
+if(!activePDFSolutionPath){
+alert("Solution is available only after successful submission.");
+return;
 }
 
-/* STCW ADMIN: COURSE MANAGEMENT */
+await loadPDFViewer(
+activePDFSolutionPath,
+"Answer Solution — "+(activePDFPaper?.title||""),
+"pdfExamSubmitted"
+);
+}
+
+/* STCW ADMIN COURSE MANAGEMENT */
 
 async function loadAdminCourses(){
 if(!await isAdmin())return;
+
 const list=document.getElementById("adminCourseList");
 const select=document.getElementById("mcqAdminCourse");
+
 try{
-const {data,error}=await sb.from("stcw_courses").select("*").order("sort_order");
+const {data,error}=await sb.from("stcw_courses")
+.select("*").order("sort_order");
+
 if(error)throw error;
+
 const rows=data||[];
-select.innerHTML=rows.map(c=>`<option value="${c.id}">${esc(c.course_name)}</option>`).join("");
+
+select.innerHTML=rows.map(c=>
+`<option value="${c.id}">${esc(c.course_name)}</option>`
+).join("");
+
 list.innerHTML=rows.map(c=>`
-<div class="item"><b>${esc(c.course_name)}</b>
+<div class="item">
+<b>${esc(c.course_name)}</b>
 <p>${esc(c.description||"")}</p>
 <p>Status: ${c.is_published?"Published":"Unpublished"}</p>
 <button onclick="toggleCourse('${c.id}',${!c.is_published})">${c.is_published?"Unpublish":"Publish"}</button>
 </div>`).join("")||"No courses yet.";
-}catch(e){list.innerText="Course error: "+e.message;}
+
+}catch(e){
+list.innerText="Course error: "+e.message;
+}
 }
 
 async function addSTCWCourse(){
 if(!await isAdmin())return;
+
 const name=document.getElementById("newCourseName").value.trim();
+
 const slug=document.getElementById("newCourseSlug").value.trim()||
 name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
 const description=document.getElementById("newCourseDescription").value.trim();
-if(!name){alert("Enter course name.");return;}
+
+if(!name){
+alert("Enter course name.");
+return;
+}
+
 const {error}=await sb.from("stcw_courses").insert({
-course_name:name,course_slug:slug,description,sort_order:stcwCourses.length,is_published:true
+course_name:name,
+course_slug:slug,
+description,
+sort_order:stcwCourses.length,
+is_published:true
 });
-if(error){alert("Add course error: "+error.message);return;}
+
+if(error){
+alert("Add course error: "+error.message);
+return;
+}
+
 document.getElementById("newCourseName").value="";
 document.getElementById("newCourseSlug").value="";
 document.getElementById("newCourseDescription").value="";
+
 loadAdminCourses();
 }
 
 async function toggleCourse(id,value){
-const {error}=await sb.from("stcw_courses").update({is_published:value}).eq("id",id);
-if(error){alert(error.message);return;}loadAdminCourses();
+if(!await isAdmin())return;
+
+const {error}=await sb.from("stcw_courses")
+.update({is_published:value}).eq("id",id);
+
+if(error){alert(error.message);return;}
+loadAdminCourses();
 }
 
-/* STCW ADMIN: MCQ MANAGEMENT */
+/* STCW MCQ ADMIN */
 
 async function addSTWCMcq(){
 if(!await isAdmin())return;
+
 const course_id=document.getElementById("mcqAdminCourse").value;
 const question=document.getElementById("newMCQQuestion").value.trim();
 const a=document.getElementById("mcqA").value.trim();
@@ -1241,102 +2342,398 @@ const c=document.getElementById("mcqC").value.trim();
 const d=document.getElementById("mcqD").value.trim();
 const correct=Number(document.getElementById("mcqCorrect").value);
 const explanation=document.getElementById("mcqExplanationAdmin").value.trim();
-if(!course_id||!question||!a||!b||!c||!d){alert("Fill course, question and all four options.");return;}
 
-/* Existing MCQ table uses option_a, option_b, option_c and related fields.
-   The answer column is detected from an existing row where possible. */
+if(!course_id||!question||!a||!b||!c||!d){
+alert("Fill course, question and all four options.");
+return;
+}
+
 try{
-const {data:sample,error:sampleError}=await sb.from("stcw_mcqs").select("*").limit(1);
+const {data:sample,error:sampleError}=await sb.from("stcw_mcqs")
+.select("*").limit(1);
+
 if(sampleError)throw sampleError;
-const sampleRow=sample?.[0]||{};
-const keys=Object.keys(sampleRow);
+
+const keys=Object.keys(sample?.[0]||{});
+
 const answerKey=["correct_option","correct_answer","answer","correct","correct_option_index"]
 .find(k=>keys.includes(k))||"correct_option";
+
 const explanationKey=["explanation","answer_explanation","solution","reason"]
 .find(k=>keys.includes(k))||"explanation";
+
 const payload={
-course_id,question,option_a:a,option_b:b,option_c:c,option_d:d,
+course_id,question,
+option_a:a,option_b:b,option_c:c,option_d:d,
 is_published:true
 };
+
 payload[answerKey]=correct;
 payload[explanationKey]=explanation;
+
 const {error}=await sb.from("stcw_mcqs").insert(payload);
 if(error)throw error;
+
 alert("MCQ added successfully.");
-["newMCQQuestion","mcqA","mcqB","mcqC","mcqD","mcqExplanationAdmin"].forEach(id=>document.getElementById(id).value="");
+
+["newMCQQuestion","mcqA","mcqB","mcqC","mcqD","mcqExplanationAdmin"]
+.forEach(id=>document.getElementById(id).value="");
+
 loadAdminCourses();
-}catch(e){alert("MCQ upload error: "+e.message);}
+
+}catch(e){
+alert("MCQ upload error: "+e.message);
+}
 }
 
 /* REPORTS ADMIN */
 
 async function loadQuestionReports(){
 if(!await isAdmin())return;
-const list=document.getElementById("adminReportList");list.innerText="Loading reports...";
+
+const list=document.getElementById("adminReportList");
+list.innerText="Loading reports...";
+
 try{
-const {data,error}=await sb.from("question_reports").select("*").order("created_at",{ascending:false});
+const {data,error}=await sb.from("question_reports")
+.select("*").order("created_at",{ascending:false});
+
 if(error)throw error;
-if(!data?.length){list.innerText="No question reports.";return;}
+
+if(!data?.length){
+list.innerText="No question reports.";
+return;
+}
+
 list.innerHTML=data.map(r=>`
-<div class="item"><b>${esc(r.question_text||"Reported question")}</b>
+<div class="item">
+<b>${esc(r.question_text||"Reported question")}</b>
 <p>Report type: ${esc(r.report_type||"Not specified")}</p>
 <p>${esc(r.report_details||r.reason||"")}</p>
 <p>Status: ${esc(r.status||"Open")}</p>
-<button onclick="resolveReport('${r.id}')">Mark Resolved</button></div>`).join("");
-}catch(e){list.innerText="Report error: "+e.message;}
+<button onclick="resolveReport('${r.id}')">Mark Resolved</button>
+</div>`).join("");
+
+}catch(e){
+list.innerText="Report error: "+e.message;
+}
 }
 
 async function resolveReport(id){
 if(!await isAdmin())return;
+
 try{
-const {data,error}=await sb.from("question_reports").select("*").eq("id",id).single();
+const {data,error}=await sb.from("question_reports")
+.select("*").eq("id",id).single();
+
 if(error)throw error;
+
 const keys=Object.keys(data);
-const statusKey=["status","report_status","resolution_status"].find(k=>keys.includes(k));
-if(!statusKey){alert("This report table has no status column. Report can be reviewed, but cannot be marked resolved yet.");return;}
-const {error:updateError}=await sb.from("question_reports").update({[statusKey]:"resolved"}).eq("id",id);
+const statusKey=["status","report_status","resolution_status"]
+.find(k=>keys.includes(k));
+
+if(!statusKey){
+alert("This report table has no status column.");
+return;
+}
+
+const {error:updateError}=await sb.from("question_reports")
+.update({[statusKey]:"resolved"}).eq("id",id);
+
 if(updateError)throw updateError;
+
 loadQuestionReports();
-}catch(e){alert("Could not update report: "+e.message);}
+
+}catch(e){
+alert("Could not update report: "+e.message);
+}
 }
 
 /* STUDY NOTES ADMIN */
 
 async function addStudyNote(){
 if(!await isAdmin())return;
+
 const subject=document.getElementById("noteSubject").value.trim();
 const category=document.getElementById("noteCategory").value;
 const title=document.getElementById("noteTitle").value.trim();
 const content=document.getElementById("noteContent").value.trim();
-if(!subject||!title||!content){alert("Enter subject, title and content.");return;}
-const {error}=await sb.from("study_notes").insert({subject,category,title,content,is_published:true});
-if(error){alert("Study note error: "+error.message);return;}
+
+if(!subject||!title||!content){
+alert("Enter subject, title and content.");
+return;
+}
+
+const {error}=await sb.from("study_notes").insert({
+subject,category,title,content,is_published:true
+});
+
+if(error){
+alert("Study note error: "+error.message);
+return;
+}
+
 alert("Study note published.");
-["noteSubject","noteTitle","noteContent"].forEach(id=>document.getElementById(id).value="");
+
+["noteSubject","noteTitle","noteContent"].forEach(id=>
+document.getElementById(id).value=""
+);
+
 loadAdminStudyNotes();
 }
 
 async function loadAdminStudyNotes(){
 if(!await isAdmin())return;
+
 const list=document.getElementById("adminStudyNoteList");
+
 try{
-const {data,error}=await sb.from("study_notes").select("*").order("created_at",{ascending:false});
+const {data,error}=await sb.from("study_notes")
+.select("*").order("created_at",{ascending:false});
+
 if(error)throw error;
+
 list.innerHTML=(data||[]).map(n=>`
-<div class="item"><b>${esc(n.title)}</b><p>${esc(n.subject)} — ${esc(n.category)}</p>
-<button onclick="deleteStudyNote('${n.id}')">Delete</button></div>`).join("")||"No study notes yet.";
-}catch(e){list.innerText="Study notes error: "+e.message;}
+<div class="item">
+<b>${esc(n.title)}</b>
+<p>${esc(n.subject)} — ${esc(n.category)}</p>
+<button onclick="deleteStudyNote('${n.id}')">Delete</button>
+</div>`).join("")||"No study notes yet.";
+
+}catch(e){
+list.innerText="Study notes error: "+e.message;
+}
 }
 
 async function deleteStudyNote(id){
+if(!await isAdmin())return;
 if(!confirm("Delete this study note?"))return;
+
 const {error}=await sb.from("study_notes").delete().eq("id",id);
-if(error){alert(error.message);return;}loadAdminStudyNotes();
+
+if(error){alert(error.message);return;}
+loadAdminStudyNotes();
+}
+
+/* 24-HOUR GROUP CHAT */
+
+const CHAT_TABLE="chat_messages";
+const CHAT_EXPIRY_HOURS=24;
+
+function getChatName(){
+return document.getElementById("chatName").value.trim().slice(0,30);
+}
+
+async function loadChat(){
+const status=document.getElementById("chatStatus");
+const output=document.getElementById("chatMessages");
+
+status.innerText="Connecting to student group...";
+
+try{
+await ensureStudentSession();
+
+const cutoff=new Date(Date.now()-CHAT_EXPIRY_HOURS*60*60*1000).toISOString();
+
+const {data,error}=await sb.from(CHAT_TABLE)
+.select("id,display_name,message,created_at")
+.gt("created_at",cutoff)
+.order("created_at",{ascending:true})
+.limit(100);
+
+if(error)throw error;
+
+renderChatMessages(data||[]);
+status.innerText="Connected to group. Messages expire after 24 hours.";
+
+if(chatChannel){
+await sb.removeChannel(chatChannel);
+}
+
+chatChannel=sb.channel("maritime-chat-room")
+.on("postgres_changes",{
+event:"*",
+schema:"public",
+table:CHAT_TABLE
+},()=>refreshChat())
+.subscribe();
+
+clearInterval(chatRefreshTimer);
+chatRefreshTimer=setInterval(refreshChat,60000);
+
+}catch(e){
+status.innerText="Chat setup required: "+e.message;
+output.innerHTML=
+"<p class='small-muted'>The chat database table and access policies must be configured in Supabase before messages can be sent.</p>";
+}
+}
+
+function renderChatMessages(messages){
+const output=document.getElementById("chatMessages");
+
+if(!messages.length){
+output.innerHTML="<p class='small-muted'>No messages yet. Start the conversation.</p>";
+return;
+}
+
+output.innerHTML=messages.map(m=>{
+const created=new Date(m.created_at);
+const expiry=new Date(created.getTime()+24*60*60*1000);
+const remaining=Math.max(0,expiry-Date.now());
+const hours=Math.floor(remaining/3600000);
+const minutes=Math.floor((remaining%3600000)/60000);
+
+return `<div class="mep-chat-message">
+<b>${esc(m.display_name)}</b>
+<div>${esc(m.message)}</div>
+<small>${created.toLocaleString()} · Expires in ${hours}h ${minutes}m</small>
+</div>`;
+}).join("");
+
+output.scrollTop=output.scrollHeight;
+}
+
+async function refreshChat(){
+try{
+const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();
+
+const {data,error}=await sb.from(CHAT_TABLE)
+.select("id,display_name,message,created_at")
+.gt("created_at",cutoff)
+.order("created_at",{ascending:true})
+.limit(100);
+
+if(error)throw error;
+renderChatMessages(data||[]);
+
+}catch(e){
+console.error("Chat refresh:",e.message);
+}
+}
+
+async function sendChatMessage(){
+const name=getChatName();
+const input=document.getElementById("chatMessage");
+const message=input.value.trim();
+const status=document.getElementById("chatStatus");
+
+if(!name){
+alert("Please enter your display name.");
+document.getElementById("chatName").focus();
+return;
+}
+
+if(!message)return;
+
+if(message.length>1000){
+alert("Message must be under 1000 characters.");
+return;
+}
+
+status.innerText="Sending...";
+
+try{
+await ensureStudentSession();
+
+const {error}=await sb.from(CHAT_TABLE).insert({
+display_name:name,
+message:message
+});
+
+if(error)throw error;
+
+input.value="";
+status.innerText="Message sent.";
+await refreshChat();
+
+}catch(e){
+status.innerText="Message could not be sent: "+e.message;
+}
+}
+
+document.getElementById("chatMessage").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendChatMessage();
+}
+});
+
+/* ADMIN CHAT MODERATION */
+
+async function loadAdminChat(){
+const list=document.getElementById("adminChatModeration");
+
+if(!await isAdmin()){
+list.innerText="Admin login required.";
+return;
+}
+
+try{
+const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();
+
+const {data,error}=await sb.from(CHAT_TABLE)
+.select("*").gt("created_at",cutoff)
+.order("created_at",{ascending:false}).limit(100);
+
+if(error)throw error;
+
+list.innerHTML=(data||[]).map(m=>`
+<div class="item">
+<b>${esc(m.display_name)}</b>
+<p>${esc(m.message)}</p>
+<button class="danger" onclick="adminDeleteChat('${m.id}')">Delete Message</button>
+</div>`).join("")||"No recent messages.";
+
+}catch(e){
+list.innerText="Chat moderation error: "+e.message;
+}
+}
+
+async function adminDeleteChat(id){
+if(!await isAdmin())return;
+if(!confirm("Delete this message?"))return;
+
+const {error}=await sb.from(CHAT_TABLE).delete().eq("id",id);
+
+if(error){
+alert(error.message);
+return;
+}
+
+loadAdminChat();
+}
+
+function stopChat(){
+clearInterval(chatRefreshTimer);
+if(chatChannel){
+sb.removeChannel(chatChannel);
+chatChannel=null;
+}
 }
 
 /* INITIAL */
+
 showMockDuration();
 loadSTCWCourses();
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden)stopChat();
+else if(!document.getElementById("communityAppPage").classList.contains("hidden"))
+loadChat();
+});
+
+/* Load admin chat when admin dashboard opens */
+const adminChatObserver=new MutationObserver(()=>{
+const dashboard=document.getElementById("adminDashboard");
+if(dashboard&&!dashboard.classList.contains("hidden"))loadAdminChat();
+});
+adminChatObserver.observe(document.getElementById("adminDashboard"),{
+attributes:true,
+attributeFilter:["class"]
+});
+
+<script>
 </script>
+
 </body>
 </html>
