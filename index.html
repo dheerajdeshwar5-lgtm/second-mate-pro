@@ -648,6 +648,7 @@ currentPDF=null;show(pdfReturnPage);
 async function renderPDFPage(){
 if(!currentPDF)return;
 if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
+
 const page=await currentPDF.getPage(currentPDFPage);
 const container=document.getElementById("pdfCanvasContainer");
 const canvas=document.getElementById("pdfCanvas");
@@ -988,7 +989,8 @@ if(error){alert(error.message);return;}
 const {error:upError}=await sb.storage.from(BUCKET).update(data.storage_path,file,{contentType:"application/pdf",upsert:true});
 if(upError){alert(upError.message);return;}
 alert("PDF replaced.");loadAdminPDFs();
-};picker.click();
+};
+picker.click();
 }
 
 async function deletePDF(id){
@@ -1078,7 +1080,8 @@ const path=kind==="question"?data.question_path:data.solution_path;
 const {error:upError}=await sb.storage.from(BUCKET).update(path,file,{contentType:"application/pdf",upsert:true});
 if(upError){alert("Replace error: "+upError.message);return;}
 alert("PDF replaced.");loadMockAdminPapers();
-};picker.click();
+};
+picker.click();
 }
 
 async function deleteMockPaper(id){
