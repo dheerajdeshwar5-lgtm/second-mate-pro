@@ -80,6 +80,164 @@ footer{text-align:center;padding:25px;color:#64748b}
 .answer-explanation{padding:14px;border-radius:9px;background:#edf5fc;line-height:1.6;margin-top:15px}
 .score-circle{font-size:38px;font-weight:bold;color:#1266a5;text-align:center;padding:20px}
 .small-muted{font-size:12px;color:#64748b}
+   
+/* MARITIME EXAM PRO APP DASHBOARD */
+
+body {
+  background: #f1f3f7;
+}
+
+.app-dashboard {
+  max-width: 780px;
+  margin: 18px auto;
+  padding: 25px;
+  background: #111d36;
+  color: #fff;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px #07152b25;
+}
+
+.app-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.app-brand h1 {
+  color: white;
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.app-brand p {
+  color: #c2cee1;
+  margin: 0;
+}
+
+.app-ship-icon {
+  background: #263b60;
+  color: #f0c568;
+  border-radius: 20px;
+  padding: 17px;
+  font-size: 30px;
+}
+
+.app-welcome {
+  background: #203351;
+  padding: 25px;
+  border-radius: 24px;
+  margin-bottom: 22px;
+}
+
+.app-welcome small {
+  color: #c8d4e7;
+  letter-spacing: 1px;
+}
+
+.app-welcome h2 {
+  font-size: 29px;
+  margin: 12px 0;
+  color: white;
+}
+
+.app-welcome p {
+  color: #c8d4e7;
+  margin-bottom: 0;
+}
+
+.app-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.app-shortcut {
+  background: #263954;
+  border-radius: 21px;
+  padding: 22px;
+  min-height: 125px;
+  cursor: pointer;
+  border: 1px solid #344965;
+}
+
+.app-shortcut .app-icon {
+  color: #f0c568;
+  font-size: 29px;
+  margin-bottom: 17px;
+}
+
+.app-shortcut h3 {
+  color: white;
+  font-size: 17px;
+  margin: 0;
+}
+
+.app-shortcut:active {
+  transform: scale(.98);
+}
+
+.app-section-title {
+  color: white;
+  margin: 28px 0 15px;
+}
+
+.app-dashboard .folder-card {
+  background: #263954;
+  border: 1px solid #405575;
+  border-radius: 20px;
+}
+
+.app-dashboard .folder-card h3 {
+  color: #f0c568;
+}
+
+.app-dashboard .folder-card p {
+  color: #d1dbea;
+}
+
+.app-dashboard .folder-number {
+  color: #f0c568;
+}
+
+.app-dashboard .card {
+  color: #142b45;
+}
+
+@media(max-width:550px) {
+  .app-dashboard {
+    margin: 10px;
+    padding: 20px 15px;
+    border-radius: 27px;
+  }
+
+  .app-brand h1 {
+    font-size: 20px;
+  }
+
+  .app-welcome {
+    padding: 22px;
+  }
+
+  .app-welcome h2 {
+    font-size: 25px;
+  }
+
+  .app-shortcuts {
+    gap: 10px;
+  }
+
+  .app-shortcut {
+    padding: 17px 14px;
+    min-height: 115px;
+  }
+
+  .app-shortcut h3 {
+    font-size: 15px;
+  }
+}
+
 @media(max-width:550px){
 .mep-header{min-height:150px;padding:20px 12px}
 .mep-brand{gap:12px}
