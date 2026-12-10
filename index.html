@@ -19,10 +19,8 @@
 <meta property="og:description" content="Merchant Navy examination preparation, STCW MCQs, study materials and mock tests.">
 <meta property="og:url" content="https://maritimeexampro.github.io/second-mate-pro/">
 <meta property="og:site_name" content="Maritime Exam Pro">
-<meta property="og:image" content="https://raw.githubusercontent.com/maritimeexampro/second-mate-pro/main/92D7FE6E-A9D2-4CAE-9F54-9F2A5B0FC488.png">
 
 <link rel="icon" type="image/png" href="https://maritimeexampro.github.io/second-mate-pro/F414C199-FB0E-4D76-9726-E9D36A65C2DD.png">
-<link rel="apple-touch-icon" href="https://maritimeexampro.github.io/second-mate-pro/F414C199-FB0E-4D76-9726-E9D36A65C2DD.png">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -233,29 +231,10 @@ footer{
  color:#64748b;
 }
 
-footer a{color:#1266a5}
-
 .subject-card{
- background:linear-gradient(145deg,#102b50,#1b4169);
- border:1px solid #d9aa45;
- border-left:5px solid #e5b442;
- border-radius:13px;
- color:white;
+ border-left:5px solid #d9aa45;
  cursor:pointer;
- transition:transform .2s,box-shadow .2s;
 }
-
-.subject-card h3{
- color:#e5b442;
- margin-top:5px;
-}
-
-.subject-card p{
- color:#d5e4f5;
- font-size:12px;
-}
-
-.subject-card:active{transform:scale(.98)}
 
 .course-card{
  background:white;
@@ -298,15 +277,6 @@ footer a{color:#1266a5}
  text-align:center;
 }
 
-.pdf-rendered-page{
- display:block;
- max-width:100%;
- height:auto;
- margin:0 auto 14px;
- background:white;
- box-shadow:0 2px 8px #0002;
-}
-
 .exam-clock{
  background:linear-gradient(135deg,#071a32,#173c68);
  border:3px solid #d9aa45;
@@ -347,7 +317,7 @@ footer a{color:#1266a5}
 
 .mcq-option.correct{background:#d9f5df;border-color:#159447;color:#14532d}
 .mcq-option.wrong{background:#ffe0e0;border-color:#d32f2f;color:#8b1111}
-.mcq-option:disabled{opacity:1;cursor:default}
+.mcq-option:disabled{opacity:1}
 
 .mcq-progress{
  height:9px;
@@ -474,6 +444,7 @@ footer a{color:#1266a5}
 <main>
 
 <section id="home">
+
  <div class="home-intro">
   <h2>Merchant Navy Exam Preparation</h2>
   <p>Study materials, STCW courses, MCQs and PDF mock tests for maritime students.</p>
@@ -490,8 +461,10 @@ footer a{color:#1266a5}
 
  <h2>Online Maritime Mock Tests</h2>
  <p>Practise available PDF mock examination papers and revise important maritime subjects.</p>
+
 </section>
 
+<!-- SECOND MATE PAGE -->
 <section id="secondMatePage" class="hidden">
  <button class="secondary" onclick="show('home')">← Home</button>
  <div class="card">
@@ -499,9 +472,9 @@ footer a{color:#1266a5}
   <p>Select a subject to access study materials and mock tests.</p>
  </div>
  <div id="subjectGrid" class="grid"></div>
- <div id="secondMateChatArea"></div>
 </section>
 
+<!-- OTHER EXAM FOLDERS -->
 <section id="folderPage" class="hidden">
  <button class="secondary" onclick="show('home')">← Home</button>
  <div class="card">
@@ -512,6 +485,7 @@ footer a{color:#1266a5}
  <div id="folderChatArea"></div>
 </section>
 
+<!-- STCW COURSES -->
 <section id="stcwCoursePage" class="hidden">
  <button class="secondary" onclick="show('home')">← Home</button>
  <div class="card">
@@ -526,24 +500,23 @@ footer a{color:#1266a5}
  <div class="card">
   <h2 id="stcwIntroTitle">Course Details</h2>
   <div id="stcwIntroContent"></div>
-  <button onclick="startSTCWMcq()">Start MCQ Practice</button>
+  <button onclick="startSTWCMcq()">Start MCQ Practice</button>
  </div>
 </section>
 
 <section id="stcwMcqPage" class="hidden">
- <button class="secondary" onclick="show('stcwIntroPage')">← Course Details</button>
+ <button class="secondary" onclick="show('stcwCoursePage')">← Courses</button>
  <div class="card">
   <div id="mcqProgressText"></div>
   <div class="mcq-progress"><div id="mcqProgressBar"></div></div>
   <h3 id="mcqQuestion"></h3>
   <div id="mcqOptions"></div>
-  <div id="mcqExplanation" class="answer-explanation hidden"></div>
+  <div id="mcqExplanation"></div>
   <div>
    <button class="secondary" onclick="previousMCQ()">Previous</button>
    <button onclick="nextMCQ()">Next</button>
    <button class="danger" onclick="finishMCQ()">Finish Test</button>
   </div>
-  <button class="secondary" onclick="reportCurrentQuestion()">Report Question</button>
  </div>
 </section>
 
@@ -553,10 +526,10 @@ footer a{color:#1266a5}
   <div id="mcqResult" class="score-circle"></div>
   <div id="mcqResultDetails"></div>
   <button onclick="show('stcwCoursePage')">Back to Courses</button>
-  <button class="secondary" onclick="startSTCWMcq()">Try Again</button>
  </div>
 </section>
 
+<!-- SUBJECT PAGE -->
 <section id="subjectPage" class="hidden">
  <button class="secondary" onclick="backSubject()">← Back</button>
  <div class="card">
@@ -565,28 +538,26 @@ footer a{color:#1266a5}
   <div class="menu">
    <button onclick="openMaterials('Books')">📚 Books</button>
    <button onclick="openMaterials('Notes')">📝 Notes</button>
-   <button onclick="openPDFMock()">📄 PDF Mock Tests</button>
+   <button onclick="openPDFMockList()">📄 PDF Mock Tests</button>
   </div>
  </div>
 </section>
 
+<!-- BOOKS AND NOTES -->
 <section id="materialsPage" class="hidden">
- <button class="secondary" onclick="backSubject()">← Back</button>
+ <button class="secondary" onclick="show('subjectPage')">← Back</button>
  <div class="card">
   <h2 id="materialsTitle">Study Materials</h2>
   <div id="materialsList"></div>
  </div>
 </section>
 
+<!-- PDF VIEWER -->
 <section id="pdfPage" class="hidden">
  <button class="secondary" onclick="closePDFViewer()">← Back</button>
+
  <div class="card">
   <h2 id="pdfTitle">PDF Viewer</h2>
-
-  <div id="pdfViewerExamClock" class="exam-clock hidden">
-   <small>EXAMINATION COUNTDOWN</small>
-   <span id="pdfViewerExamTimer">00:00:00</span>
-  </div>
 
   <div class="pdf-toolbar">
    <button onclick="previousPDFPage()">Previous</button>
@@ -598,30 +569,30 @@ footer a{color:#1266a5}
 
   <div id="pdfLoading" class="small-muted">Loading PDF...</div>
   <div id="pdfCanvasContainer"></div>
-  <p class="info">PDF viewing only. Browser or device capture cannot be completely prevented.</p>
  </div>
 </section>
 
+<!-- PDF MOCK TEST LIST -->
 <section id="pdfMockList" class="hidden">
  <button class="secondary" onclick="show('subjectPage')">← Back</button>
  <div class="card">
   <h2>PDF Mock Tests</h2>
-  <p>Subject: <b id="pdfMockSubject"></b></p>
   <div id="pdfMockListContent"></div>
  </div>
 </section>
 
+<!-- PDF EXAM -->
 <section id="pdfExam" class="hidden">
+ <button class="secondary" onclick="show('pdfMockList')">← Back</button>
  <div class="card">
-  <h2 id="pdfExamTitle">PDF Examination</h2>
   <div class="exam-clock">
    <small>EXAM TIME REMAINING</small>
    <span id="pdfExamTimer">00:00:00</span>
   </div>
+  <h2 id="pdfExamTitle">PDF Examination</h2>
   <p id="pdfExamInstructions"></p>
-  <p id="pdfExamMessage"></p>
   <button onclick="openPDFExamPaper()">Open Question Paper</button>
-  <button class="danger" onclick="submitPDFExam(false)">Submit Examination</button>
+  <button class="danger" onclick="submitPDFExam()">Submit Examination</button>
  </div>
 </section>
 
@@ -630,30 +601,23 @@ footer a{color:#1266a5}
   <h2>Examination Submitted</h2>
   <p>Your PDF mock examination has been submitted.</p>
   <div id="pdfExamSubmitDetails"></div>
-  <button onclick="openExamSolutionPDF()">View Answer Solution</button>
-  <button class="secondary" onclick="show('subjectPage')">Back to Subject</button>
+  <button onclick="show('pdfMockList')">Back to Mock Tests</button>
  </div>
 </section>
 
+<!-- QUESTION REPORT -->
 <section id="reportPage" class="hidden">
- <button class="secondary" onclick="show('stcwMcqPage')">← Back to Question</button>
+ <button class="secondary" onclick="show('stcwMcqPage')">← Back</button>
  <div class="card">
   <h2>Report a Question</h2>
   <p id="reportQuestionText"></p>
-  <label>What is wrong with this question?</label>
-  <select id="reportType">
-   <option value="Incorrect answer">Incorrect answer</option>
-   <option value="Incorrect question">Incorrect question</option>
-   <option value="Wrong options">Wrong options</option>
-   <option value="Explanation issue">Explanation issue</option>
-   <option value="Other">Other</option>
-  </select>
-  <textarea id="reportReason" placeholder="Explain the issue (optional)"></textarea>
+  <label>Describe the issue</label>
+  <textarea id="reportMessage" placeholder="Write the correction or issue..."></textarea>
   <button onclick="submitQuestionReport()">Submit Report</button>
-  <p id="reportMessage"></p>
  </div>
 </section>
 
+<!-- ABOUT -->
 <section id="aboutPage" class="hidden">
  <button class="secondary" onclick="show('home')">← Home</button>
  <div class="card">
@@ -666,6 +630,7 @@ footer a{color:#1266a5}
  </div>
 </section>
 
+<!-- ADMIN LOGIN -->
 <section id="adminLogin" class="hidden">
  <div class="card">
   <h2>Admin Login</h2>
@@ -677,2028 +642,1613 @@ footer a{color:#1266a5}
  </div>
 </section>
 
+<!-- ADMIN DASHBOARD -->
 <section id="adminDashboard" class="hidden">
  <div class="admin">
   <h2>Maritime Exam Pro — Admin Dashboard</h2>
   <button onclick="adminLogout()">Logout</button>
 
   <div class="card">
-   <h3>Upload Books / Notes PDF</h3>
-   <label>Type</label>
-   <select id="uploadType">
+   <h3>Upload Books / Notes</h3>
+   <label>Exam Category</label>
+   <select id="uploadFolder"></select>
+   <label>Subject</label>
+   <select id="uploadSubject"></select>
+   <label>Material Type</label>
+   <select id="uploadMaterialType">
     <option value="Books">Books</option>
     <option value="Notes">Notes</option>
    </select>
-   <label>Subject</label>
-   <select id="uploadSubject"></select>
-   <label>PDF Title</label>
-   <input id="uploadTitle" placeholder="PDF Title">
-   <label>Select PDF (maximum 20 MB)</label>
-   <input id="uploadFile" type="file" accept="application/pdf">
-   <button onclick="uploadPDF()">Upload PDF</button>
+   <label>Title</label>
+   <input id="uploadTitle" placeholder="Material title">
+   <label>PDF File</label>
+   <input id="uploadPDF" type="file" accept="application/pdf">
+   <button onclick="uploadMaterial()">Upload Material</button>
    <p id="uploadMessage"></p>
   </div>
 
   <div class="card">
-   <h3>Manage Books / Notes PDFs</h3>
-   <label>Type</label>
-   <select id="manageType" onchange="loadAdminPDFs()">
-    <option>Books</option>
-    <option>Notes</option>
-   </select>
-   <label>Subject</label>
-   <select id="manageSubject" onchange="loadAdminPDFs()"></select>
-   <div id="adminPDFList"></div>
+   <h3>Manage Books / Notes</h3>
+   <button onclick="adminLoadMaterials()">Refresh Materials</button>
+   <div id="adminMaterialsList"></div>
   </div>
 
   <div class="card">
-   <h3>PDF Mock Test Upload</h3>
+   <h3>Upload PDF Mock Test</h3>
+   <label>Exam Category</label>
+   <select id="mockFolder"></select>
    <label>Subject</label>
-   <select id="mockUploadSubject" onchange="showMockDuration()"></select>
-   <label>Paper Title</label>
-   <input id="mockUploadTitle" placeholder="Example: Meteorology Paper 1">
-   <label>Question Paper PDF (max 20 MB)</label>
-   <input id="mockQuestionFile" type="file" accept="application/pdf">
-   <label>Answer Solution PDF (max 20 MB)</label>
-   <input id="mockSolutionFile" type="file" accept="application/pdf">
-   <p id="mockDurationInfo" class="info"></p>
-   <button onclick="uploadMockPaper()">Upload Mock Paper</button>
+   <select id="mockSubject"></select>
+   <label>Mock Test Title</label>
+   <input id="mockTitle" placeholder="Mock test title">
+   <label>Duration (minutes)</label>
+   <input id="mockDuration" type="number" value="120">
+   <label>Question Paper PDF</label>
+   <input id="mockQuestionPDF" type="file" accept="application/pdf">
+   <label>Solution PDF (optional)</label>
+   <input id="mockSolutionPDF" type="file" accept="application/pdf">
+   <button onclick="uploadMockPaper()">Upload Mock Test</button>
    <p id="mockUploadMessage"></p>
   </div>
 
   <div class="card">
-   <h3>Manage PDF Mock Papers</h3>
-   <label>Subject Filter</label>
-   <select id="mockManageSubject" onchange="loadMockAdminPapers()"></select>
-   <div id="mockAdminPaperList"></div>
+   <h3>Manage PDF Mock Tests</h3>
+   <button onclick="adminLoadMockPapers()">Refresh Mock Tests</button>
+   <div id="adminMockList"></div>
   </div>
 
   <div class="card">
-   <h3>STCW Course Management</h3>
-   <label>Course Name</label>
-   <input id="newCourseName" placeholder="Example: Advanced Fire Fighting">
-   <label>Course Slug</label>
-   <input id="newCourseSlug" placeholder="advanced-fire-fighting">
-   <label>Description</label>
-   <textarea id="newCourseDescription"></textarea>
-   <button onclick="addSTCWCourse()">Add STCW Course</button>
+   <h3>Manage STCW Courses</h3>
+   <input id="newCourseTitle" placeholder="Course name">
+   <textarea id="newCourseDescription" placeholder="Course description"></textarea>
+   <button onclick="adminAddCourse()">Add Course</button>
    <div id="adminCourseList"></div>
   </div>
 
   <div class="card">
-   <h3>STCW MCQ Management</h3>
-   <label>Course</label>
-   <select id="mcqAdminCourse"></select>
-   <label>Question</label>
-   <textarea id="newMCQQuestion"></textarea>
-   <label>Option A</label><input id="mcqA">
-   <label>Option B</label><input id="mcqB">
-   <label>Option C</label><input id="mcqC">
-   <label>Option D</label><input id="mcqD">
-   <label>Correct Answer</label>
-   <select id="mcqCorrect">
-    <option value="0">Option A</option>
-    <option value="1">Option B</option>
-    <option value="2">Option C</option>
-    <option value="3">Option D</option>
+   <h3>Add STCW MCQ</h3>
+   <select id="mcqCourseSelect"></select>
+   <textarea id="newMCQQuestion" placeholder="Question"></textarea>
+   <input id="newMCQOptionA" placeholder="Option A">
+   <input id="newMCQOptionB" placeholder="Option B">
+   <input id="newMCQOptionC" placeholder="Option C">
+   <input id="newMCQOptionD" placeholder="Option D">
+   <select id="newMCQAnswer">
+    <option value="0">Correct Answer A</option>
+    <option value="1">Correct Answer B</option>
+    <option value="2">Correct Answer C</option>
+    <option value="3">Correct Answer D</option>
    </select>
-   <label>Explanation</label>
-   <textarea id="mcqExplanationAdmin"></textarea>
-   <button onclick="addSTWCMcq()">Add MCQ</button>
+   <textarea id="newMCQExplanation" placeholder="Explanation (optional)"></textarea>
+   <button onclick="adminAddMCQ()">Add MCQ</button>
+   <p id="mcqAdminMessage"></p>
   </div>
 
   <div class="card">
    <h3>Question Reports</h3>
-   <button onclick="loadQuestionReports()">Refresh Reports</button>
-   <div id="adminReportList">Press Refresh Reports.</div>
+   <button onclick="adminLoadReports()">Refresh Reports</button>
+   <div id="adminReportsList"></div>
   </div>
 
   <div class="card">
    <h3>Study Notes Management</h3>
-   <label>Subject</label>
-   <input id="noteSubject" placeholder="Meteorology">
-   <label>Category</label>
-   <select id="noteCategory">
-    <option>Definitions</option>
-    <option>Short Notes</option>
-    <option>Diagrams</option>
-    <option>Practical Shipboard Knowledge</option>
-    <option>Exam Answers</option>
-   </select>
-   <label>Title</label>
-   <input id="noteTitle">
-   <label>Content</label>
-   <textarea id="noteContent"></textarea>
-   <button onclick="addStudyNote()">Publish Study Note</button>
-   <div id="adminStudyNoteList"></div>
+   <input id="studyNoteTitle" placeholder="Study note title">
+   <input id="studyNoteLink" placeholder="Study note URL">
+   <button onclick="adminAddStudyNote()">Add Study Note</button>
+   <div id="adminStudyNotesList"></div>
   </div>
+
  </div>
 </section>
 
 </main>
 
-<footer id="siteFooter">
- <p>© <span id="footerYear">2026</span> Maritime Exam Pro</p>
+<footer>
+ <p>© <span id="footerYear"></span> Maritime Exam Pro</p>
  <p><a href="#" onclick="show('aboutPage');return false;">About Us</a></p>
- <p>Founder: <strong>D S DESWAL</strong></p>
+ <p>Founder: D S DESWAL</p>
  <button class="secondary" onclick="showAdminLogin()">Admin Login</button>
 </footer>
 
 <script>
+/* =========================================
+   MARITIME EXAM PRO - MAIN CONFIGURATION
+========================================= */
 
-// ==========================================
-// PART 2 OF 4 — CORE JAVASCRIPT
-// ==========================================
+const SUPABASE_URL = "https://fptcmlmsbdhkgiojcnwq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_i3cT_eW3H90PJYlZze2d4Q_P5CaIxGD";
+const BUCKET = "study-notes";
+const ADMIN_EMAIL = "dheerajdeshwar5@gmail.com";
 
-// IMPORTANT:
-// Apne original code ka existing Supabase URL aur ANON KEY
-// yahan set karo. Apni service_role key kabhi website mein mat lagana.
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const SUPABASE_URL = window.SUPABASE_URL || "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "YOUR_SUPABASE_ANON_KEY";
-
-const supabaseClient = window.supabaseClient || window.supabase?.createClient?.(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-if (!supabaseClient) {
-  console.error("Supabase client initialize nahi hua. URL aur ANON KEY check karo.");
-}
-
-const db = supabaseClient;
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const subjects = [
-  { name: "Bridge Equipment", slug: "bridge_equipment", icon: "⚓" },
-  { name: "Meteorology", slug: "meteorology", icon: "🌦️" },
-  { name: "Cargo Work", slug: "cargo_work", icon: "🚢" },
-  { name: "TCN", slug: "tcn", icon: "🧭" },
-  { name: "CN", slug: "cn", icon: "📡" },
-  { name: "Stability", slug: "stability", icon: "⚖️" }
+ "Bridge Equipment",
+ "Meteorology",
+ "Cargo Work",
+ "TCN",
+ "CN",
+ "Stability"
 ];
+
+const slugs = {
+ "Bridge Equipment":"bridge-equipment",
+ "Meteorology":"meteorology",
+ "Cargo Work":"cargo-work",
+ "TCN":"tcn",
+ "CN":"cn",
+ "Stability":"stability"
+};
 
 const folders = [
-  "Second Mate FG",
-  "Chief Mate",
-  "Master FG",
-  "STCW Courses",
-  "DNS / B.Sc Nautical",
-  "GP Rating",
-  "MEO Class Exams",
-  "GMDSS & ECDIS"
+ {name:"Second Mate FG",icon:"⚓",description:"Second Mate FG Examination"},
+ {name:"Chief Mate",icon:"🚢",description:"Chief Mate Examination"},
+ {name:"Master FG",icon:"🧭",description:"Master FG Examination"},
+ {name:"STCW Courses",icon:"📘",description:"STCW Training and Courses"},
+ {name:"DNS / B.Sc Nautical",icon:"🎓",description:"Nautical Science Education"},
+ {name:"GP Rating",icon:"🛳️",description:"GP Rating Examination"},
+ {name:"MEO Class Exams",icon:"⚙️",description:"Marine Engineer Officer Exams"},
+ {name:"GMDSS & ECDIS",icon:"📡",description:"GMDSS and ECDIS Courses"}
 ];
 
-let currentFolder = "";
-let currentSubject = "";
-let currentMaterialType = "";
-let currentUser = null;
-let currentPDFUrl = "";
-let currentPDFDocument = null;
-let pdfRenderTask = null;
-let pdfExamInterval = null;
-let chatInterval = null;
-let pdfExamEndTime = null;
-let currentMockSession = null;
+let selectedSubject = "";
+let selectedFolder = "Second Mate FG";
+let currentMaterialType = "Books";
+let currentCourse = null;
+let currentMCQs = [];
+let mcqIndex = 0;
+let mcqAnswers = [];
+let currentPDF = null;
+let currentPDFPage = 1;
+let currentPDFScale = 1.2;
+let currentPDFRender = null;
+let pdfReturnPage = "materialsPage";
+let activePDFPaper = null;
+let activePDFSessionId = null;
+let activePDFStartedAt = null;
+let activePDFDuration = 0;
+let activePDFSolutionPath = null;
+let pdfExamClock = null;
+let isSubmittingPDFExam = false;
+let currentReportQuestion = null;
+let stcwCourses = [];
+let currentFolderIndex = 0;
 
-const $ = id => document.getElementById(id);
+/* =========================================
+   COMMON FUNCTIONS
+========================================= */
 
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[ch]));
 }
 
-function notify(message) {
-  alert(message);
+function show(id){
+ document.getElementById("siteHeader").classList.remove("hidden");
+ document.querySelector("main").classList.remove("hidden");
+ document.querySelector("footer").classList.remove("hidden");
+
+ document.querySelectorAll("main section").forEach(section=>{
+  section.classList.add("hidden");
+ });
+
+ const page = document.getElementById(id);
+ if(page) page.classList.remove("hidden");
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function setText(id, value) {
-  const element = $(id);
-  if (element) element.textContent = value;
+function showAdminLogin(){
+ document.getElementById("siteHeader").classList.add("hidden");
+ document.querySelector("main").classList.add("hidden");
+ document.querySelector("footer").classList.add("hidden");
+ document.getElementById("adminLogin").classList.remove("hidden");
 }
 
-function stopChatPolling() {
-  if (chatInterval) {
-    clearInterval(chatInterval);
-    chatInterval = null;
-  }
+function backSubject(){
+ show("secondMatePage");
 }
 
-function stopPDFExamTimer() {
-  if (pdfExamInterval) {
-    clearInterval(pdfExamInterval);
-    pdfExamInterval = null;
-  }
+function folderPath(folder,subject,type,fileName){
+ return [
+  safeFilePart(folder),
+  safeFilePart(subject),
+  safeFilePart(type),
+  fileName
+ ].join("/");
 }
 
-function show(pageId) {
-  stopChatPolling();
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.style.display = "none";
-  });
-
-  const page = $(pageId);
-  if (page) page.style.display = "block";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function safeFilePart(value){
+ return String(value || "")
+  .trim()
+  .replace(/[\/\\]/g,"-")
+  .replace(/\s+/g,"-")
+  .replace(/[^a-zA-Z0-9_-]/g,"");
 }
 
-function goHome() {
-  show("homePage");
+async function ensureStudentSession(){
+ const {data:{session},error} = await sb.auth.getSession();
+ if(error) throw error;
+ if(session) return session;
+
+ const {data,error:signError} = await sb.auth.signInAnonymously();
+ if(signError) throw signError;
+ return data.session;
 }
 
-function goSecondMate() {
-  currentFolder = "Second Mate FG";
-  renderSubjects();
+async function isAdmin(){
+ const {data:{user}} = await sb.auth.getUser();
+ return !!user && user.email === ADMIN_EMAIL;
+}
+
+function setMessage(id,message){
+ const el=document.getElementById(id);
+ if(el) el.textContent=message;
+}
+
+/* =========================================
+   INITIAL PAGE SETUP
+========================================= */
+
+function renderFolders(){
+ const container=document.getElementById("folders");
+ if(!container) return;
+
+ container.innerHTML=folders.map((folder,index)=>`
+  <div class="folder-card" onclick="openFolder(${index})">
+   <div class="folder-number">CATEGORY 0${index+1}</div>
+   <div class="folder-icon">${folder.icon}</div>
+   <h3>${esc(folder.name)}</h3>
+   <p>${esc(folder.description)}</p>
+  </div>
+ `).join("");
+}
+
+function renderSubjects(){
+ const container=document.getElementById("subjectGrid");
+ if(!container) return;
+
+ container.innerHTML=subjects.map(subject=>`
+  <div class="card subject-card" onclick="selectSubject('${esc(subject)}')">
+   <h3>${esc(subject)}</h3>
+   <p>Books • Notes • PDF Mock Tests</p>
+  </div>
+ `).join("");
+}
+
+function fillSelect(id,items){
+ const el=document.getElementById(id);
+ if(!el) return;
+
+ el.innerHTML=items.map(item=>{
+  const value=typeof item==="string"?item:item.name;
+  return `<option value="${esc(value)}">${esc(value)}</option>`;
+ }).join("");
+}
+
+function initializePage(){
+ renderFolders();
+ renderSubjects();
+
+ fillSelect("uploadFolder",folders);
+ fillSelect("mockFolder",folders);
+ fillSelect("uploadSubject",subjects);
+ fillSelect("mockSubject",subjects);
+
+ const year=document.getElementById("footerYear");
+ if(year) year.textContent=new Date().getFullYear();
+
+ loadSTCWCourses();
+}
+
+function openFolder(index){
+ currentFolderIndex=index;
+ selectedFolder=folders[index].name;
+
+ if(index===0){
   show("secondMatePage");
-  mountFolderChat("Second Mate FG", "secondMateChatArea");
+  return;
+ }
+
+ if(index===3){
+  loadSTCWCourses();
+  show("stcwCoursePage");
+  return;
+ }
+
+ document.getElementById("folderTitle").textContent=selectedFolder;
+ document.getElementById("folderDescription").textContent=folders[index].description;
+
+ document.getElementById("folderContent").innerHTML=`
+  <h3>Study Resources</h3>
+  <p>Choose a resource category.</p>
+  <button onclick="openFolderMaterials('Books')">📚 Books</button>
+  <button onclick="openFolderMaterials('Notes')">📝 Notes</button>
+  <button onclick="openFolderMaterials('PDF Mock Tests')">📄 PDF Mock Tests</button>
+ `;
+
+ show("folderPage");
+ if(typeof mountFolderChat==="function") mountFolderChat(selectedFolder);
 }
 
-function goAbout() {
-  show("aboutPage");
+function selectSubject(subject){
+ selectedSubject=subject;
+ selectedFolder="Second Mate FG";
+ document.getElementById("subjectTitle").textContent=subject;
+ show("subjectPage");
 }
 
-function openFolder(index) {
-  const folder = folders[index];
-  if (!folder) return;
+/* =========================================
+   SEARCH PANEL
+========================================= */
 
-  currentFolder = folder;
-
-  if (index === 0) {
-    goSecondMate();
-    return;
-  }
-
-  if (index === 3) {
-    loadSTWCCourses();
-    show("stcwPage");
-    return;
-  }
-
-  setText("folderTitle", folder);
-  show("folderPage");
-
-  const chatTarget = $("folderChatArea");
-  if (chatTarget) {
-    chatTarget.innerHTML = "";
-    mountFolderChat(folder, "folderChatArea");
-  }
+function toggleSearch(){
+ document.getElementById("searchPanel").classList.toggle("hidden");
+ if(!document.getElementById("searchPanel").classList.contains("hidden")){
+  document.getElementById("globalSearch").focus();
+ }
 }
 
-function renderSubjects() {
-  const grid = $("subjectGrid");
-  if (!grid) return;
+function globalSearchNow(){
+ const query=document.getElementById("globalSearch").value.trim().toLowerCase();
+ const result=document.getElementById("globalSearchResults");
 
-  grid.innerHTML = subjects.map(subject => `
-    <div class="subject-card" onclick="openSubject('${subject.slug}')">
-      <div class="subject-icon">${subject.icon}</div>
-      <h3>${esc(subject.name)}</h3>
-      <p>Study material, books, notes and mock tests</p>
-    </div>
+ if(!query){
+  result.innerHTML="";
+  return;
+ }
+
+ const matches=[];
+
+ folders.forEach((folder,index)=>{
+  if(folder.name.toLowerCase().includes(query)){
+   matches.push({
+    title:folder.name,
+    detail:folder.description,
+    action:`openFolder(${index})`
+   });
+  }
+ });
+
+ subjects.forEach(subject=>{
+  if(subject.toLowerCase().includes(query)){
+   matches.push({
+    title:subject,
+    detail:"Second Mate FG subject",
+    action:`selectSubject('${subject}')`
+   });
+  }
+ });
+
+ result.innerHTML=matches.length
+  ?matches.map(item=>`
+   <div class="item" onclick="${item.action};toggleSearch()">
+    <strong>${esc(item.title)}</strong>
+    <div class="small-muted">${esc(item.detail)}</div>
+   </div>
+  `).join("")
+  :`<p class="small-muted">No matching category found.</p>`;
+}
+
+/* =========================================
+   BOOKS AND NOTES
+========================================= */
+
+function openMaterials(type){
+ currentMaterialType=type;
+ selectedFolder="Second Mate FG";
+ document.getElementById("materialsTitle").textContent=
+  selectedSubject+" — "+type;
+ show("materialsPage");
+ loadMaterials(selectedFolder,selectedSubject,type);
+}
+
+function openFolderMaterials(type){
+ if(type==="PDF Mock Tests"){
+  openPDFMockList();
+  return;
+ }
+
+ currentMaterialType=type;
+ document.getElementById("materialsTitle").textContent=
+  selectedFolder+" — "+type;
+ show("materialsPage");
+ loadMaterials(selectedFolder,"All",type);
+}
+
+async function loadMaterials(folder,subject,type){
+ const container=document.getElementById("materialsList");
+ container.innerHTML="<p>Loading materials...</p>";
+
+ try{
+  let query=sb.from("study_materials")
+   .select("*")
+   .eq("folder",folder)
+   .eq("type",type)
+   .order("created_at",{ascending:false});
+
+  if(subject!=="All") query=query.eq("subject",subject);
+
+  const {data,error}=await query;
+  if(error) throw error;
+
+  if(!data || !data.length){
+   container.innerHTML="<p>No materials uploaded yet.</p>";
+   return;
+  }
+
+  container.innerHTML=data.map(item=>`
+   <div class="item">
+    <strong>${esc(item.title)}</strong>
+    <p class="small-muted">${esc(item.subject || "")} • ${esc(item.type || "")}</p>
+    <button onclick="viewPDF('${esc(item.file_path)}','${esc(item.title)}')">
+     View PDF
+    </button>
+   </div>
   `).join("");
+
+ }catch(error){
+  container.innerHTML=
+   `<p>Unable to load materials: ${esc(error.message)}</p>`;
+ }
 }
 
-async function ensureStudentSession() {
-  if (!db) throw new Error("Supabase connection available nahi hai.");
+async function viewPDF(path,title){
+ pdfReturnPage=document.getElementById("materialsPage").classList.contains("hidden")
+  ?"folderPage":"materialsPage";
 
-  const { data: { session }, error: sessionError } =
-    await db.auth.getSession();
+ document.getElementById("pdfTitle").textContent=title || "PDF Viewer";
+ document.getElementById("pdfCanvasContainer").innerHTML="";
+ document.getElementById("pdfLoading").textContent="Loading PDF...";
+ show("pdfPage");
 
-  if (sessionError) throw sessionError;
-  if (session?.user) {
-    currentUser = session.user;
-    return currentUser;
-  }
+ try{
+  await ensureStudentSession();
 
-  const { data, error } = await db.auth.signInAnonymously();
-  if (error) throw error;
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);
+  if(error) throw error;
 
-  currentUser = data.user;
-  return currentUser;
+  await loadPDFViewer(data.signedUrl);
+ }catch(error){
+  document.getElementById("pdfLoading").textContent=
+   "Unable to open PDF: "+error.message;
+ }
 }
 
-async function getCurrentUser() {
-  if (!db) return null;
+/* =========================================
+   CONTINUOUS PDF VIEWER
+========================================= */
 
-  const { data: { user } } = await db.auth.getUser();
-  currentUser = user || null;
-  return currentUser;
+async function loadPDFViewer(url){
+ try{
+  const loadingTask=pdfjsLib.getDocument(url);
+  currentPDF=await loadingTask.promise;
+  currentPDFPage=1;
+  currentPDFScale=1.2;
+
+  document.getElementById("pdfLoading").textContent="";
+  document.getElementById("pdfCanvasContainer").innerHTML="";
+
+  await renderAllPDFPages();
+ }catch(error){
+  document.getElementById("pdfLoading").textContent=
+   "PDF loading failed: "+error.message;
+ }
 }
 
-async function isAdmin() {
-  const user = await getCurrentUser();
-  if (!user) return false;
+async function renderAllPDFPages(){
+ if(!currentPDF) return;
 
-  const { data, error } = await db
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", user.id)
-    .maybeSingle();
+ const container=document.getElementById("pdfCanvasContainer");
+ container.innerHTML="";
 
-  if (error) {
-    console.error("Admin role check:", error);
-    return false;
-  }
+ for(let pageNumber=1;pageNumber<=currentPDF.numPages;pageNumber++){
+  const page=await currentPDF.getPage(pageNumber);
+  const viewport=page.getViewport({scale:currentPDFScale});
 
-  return data?.role === "admin";
+  const canvas=document.createElement("canvas");
+  canvas.className="pdf-rendered-page";
+  canvas.dataset.page=pageNumber;
+  canvas.style.display="block";
+  canvas.style.maxWidth="100%";
+  canvas.style.height="auto";
+  canvas.style.margin="0 auto 14px";
+  canvas.style.background="white";
+  canvas.style.boxShadow="0 2px 8px #0002";
+
+  const context=canvas.getContext("2d");
+  const ratio=window.devicePixelRatio || 1;
+
+  canvas.width=Math.floor(viewport.width*ratio);
+  canvas.height=Math.floor(viewport.height*ratio);
+  canvas.style.width=Math.floor(viewport.width)+"px";
+  canvas.style.maxWidth="100%";
+
+  context.setTransform(ratio,0,0,ratio,0,0);
+
+  container.appendChild(canvas);
+
+  await page.render({
+   canvasContext:context,
+   viewport:viewport
+  }).promise;
+ }
+
+ updatePDFPageInfo();
 }
 
-// ==========================================
-// SUBJECT AND STUDY MATERIALS
-// ==========================================
-
-function openSubject(slug) {
-  const subject = subjects.find(item => item.slug === slug);
-  if (!subject) return;
-
-  currentSubject = subject.name;
-  currentMaterialType = "Books";
-
-  setText("materialsTitle", subject.name + " — Study Materials");
-
-  show("materialsPage");
-  loadMaterials("Books");
+function updatePDFPageInfo(){
+ const info=document.getElementById("pdfPageInfo");
+ if(info && currentPDF){
+  info.textContent="Page "+currentPDFPage+" / "+currentPDF.numPages;
+ }
 }
 
-async function loadMaterials(type) {
-  if (!db) return;
+function goToPDFPage(pageNumber){
+ if(!currentPDF) return;
 
-  currentMaterialType = type;
+ currentPDFPage=Math.max(1,Math.min(currentPDF.numPages,pageNumber));
 
-  const list = $("materialsList");
-  if (!list) return;
+ const canvas=document.querySelector(
+  `#pdfCanvasContainer canvas[data-page="${currentPDFPage}"]`
+ );
 
-  list.innerHTML = "<p>Loading materials...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("study_materials")
-      .select("id,subject,title,category,storage_path,created_at")
-      .eq("category", type)
-      .eq("subject", currentSubject)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      list.innerHTML = "<p>No " + esc(type) + " available yet.</p>";
-      return;
-    }
-
-    list.innerHTML = data.map(item => `
-      <div class="material-card">
-        <div class="material-info">
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.subject)} · ${esc(item.category)}</p>
-        </div>
-        <button onclick="openMaterial('${encodeURIComponent(item.storage_path)}')">
-          View PDF
-        </button>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    list.innerHTML = "<p>Materials load nahi ho paye. Please try again.</p>";
-  }
+ if(canvas) canvas.scrollIntoView({behavior:"smooth",block:"start"});
+ updatePDFPageInfo();
 }
 
-async function openMaterial(encodedPath) {
-  const path = decodeURIComponent(encodedPath);
-
-  try {
-    const { data, error } = await db.storage
-      .from("study-notes")
-      .createSignedUrl(path, 3600);
-
-    if (error) throw error;
-
-    currentPDFUrl = data.signedUrl;
-    await openPDFViewer(currentPDFUrl, false);
-
-  } catch (error) {
-    console.error(error);
-    notify("PDF open nahi ho payi. Storage path aur permissions check karo.");
-  }
+function nextPDFPage(){
+ goToPDFPage(currentPDFPage+1);
 }
 
-function showBooks() {
-  loadMaterials("Books");
+function previousPDFPage(){
+ goToPDFPage(currentPDFPage-1);
 }
 
-function showNotes() {
-  loadMaterials("Notes");
+async function zoomPDF(change){
+ if(!currentPDF) return;
+
+ const newScale=Math.max(0.6,Math.min(2.5,currentPDFScale+change));
+ if(newScale===currentPDFScale) return;
+
+ currentPDFScale=newScale;
+ document.getElementById("pdfLoading").textContent="Updating PDF...";
+ await renderAllPDFPages();
+ document.getElementById("pdfLoading").textContent="";
+ goToPDFPage(currentPDFPage);
 }
 
-// ==========================================
-// CONTINUOUS PDF VIEWER
-// ==========================================
-
-async function openPDFViewer(url, examMode = false) {
-  if (!window.pdfjsLib) {
-    notify("PDF viewer library load nahi hui.");
-    return;
-  }
-
-  stopPDFExamTimer();
-
-  currentPDFUrl = url;
-  currentPDFDocument = null;
-
-  const container = $("pdfCanvasContainer");
-  if (!container) return;
-
-  container.innerHTML = '<p id="pdfLoading">Loading PDF...</p>';
-
-  show("pdfViewerPage");
-
-  try {
-    const loadingTask = pdfjsLib.getDocument({
-      url,
-      withCredentials: false
-    });
-
-    const pdf = await loadingTask.promise;
-    currentPDFDocument = pdf;
-
-    container.innerHTML = "";
-
-    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-      const page = await pdf.getPage(pageNumber);
-
-      const viewport = page.getViewport({ scale: 1.35 });
-
-      const canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d");
-
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      canvas.className = "pdf-page-canvas";
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "pdf-page-wrapper";
-
-      const pageLabel = document.createElement("div");
-      pageLabel.className = "pdf-page-number";
-      pageLabel.textContent = "Page " + pageNumber + " of " + pdf.numPages;
-
-      wrapper.appendChild(pageLabel);
-      wrapper.appendChild(canvas);
-      container.appendChild(wrapper);
-
-      await page.render({
-        canvasContext: context,
-        viewport
-      }).promise;
-    }
-
-    if (examMode) {
-      startPDFExamClock();
-    }
-
-  } catch (error) {
-    console.error("PDF error:", error);
-    container.innerHTML = "<p>PDF load nahi ho payi. Link ya file check karo.</p>";
-  }
+function closePDFViewer(){
+ currentPDF=null;
+ document.getElementById("pdfCanvasContainer").innerHTML="";
+ show(pdfReturnPage);
 }
 
-// ==========================================
-// PDF EXAM CLOCK
-// ==========================================
-
-function startPDFExamClock() {
-  stopPDFExamTimer();
-
-  const timerElement = $("pdfExamTimer");
-  if (!timerElement) return;
-
-  if (!pdfExamEndTime) {
-    const duration = currentSubject === "Meteorology" ? 120 : 180;
-    pdfExamEndTime = Date.now() + duration * 60 * 1000;
-  }
-
-  function updateClock() {
-    const remaining = Math.max(0, pdfExamEndTime - Date.now());
-
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    timerElement.textContent =
-      String(minutes).padStart(2, "0") + ":" +
-      String(seconds).padStart(2, "0");
-
-    if (remaining <= 0) {
-      stopPDFExamTimer();
-      notify("Exam time completed.");
-    }
-  }
-
-  updateClock();
-  pdfExamInterval = setInterval(updateClock, 1000);
-}
-
-function closePDFViewer() {
-  stopPDFExamTimer();
-  pdfExamEndTime = null;
-  currentPDFDocument = null;
-  show("materialsPage");
-}
-
-// ==========================================
-// STCW COURSES
-// ==========================================
-
-async function loadSTWCCourses() {
-  if (!db) return;
-
-  const container = $("stcwCourseList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading courses...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("stcw_courses")
-      .select("*")
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No STCW courses available.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(course => `
-      <div class="course-card">
-        <h3>${esc(course.course_name)}</h3>
-        <p>${esc(course.description || "")}</p>
-        <button onclick="openSTWCCourse('${course.id}')">
-          Open Course
-        </button>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Courses load nahi ho paye.</p>";
-  }
-}
-
-async function openSTWCCourse(courseId) {
-  if (!db) return;
-
-  currentSTWCCourseId = courseId;
-
-  const container = $("stcwMCQList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading questions...</p>";
-  show("stcwMCQPage");
-
-  try {
-    const { data, error } = await db
-      .from("stcw_mcqs")
-      .select("*")
-      .eq("course_id", courseId)
-      .eq("is_published", true);
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No questions available.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map((q, index) => `
-      <div class="mcq-card">
-        <h3>Q${index + 1}. ${esc(q.question)}</h3>
-
-        ${["a", "b", "c", "d"].map(option => `
-          <label class="mcq-option">
-            <input type="radio" name="mcq_${q.id}" value="${option}">
-            ${esc(q["option_" + option])}
-          </label>
-        `).join("")}
-
-        <button onclick="checkSTWCMCQ('${q.id}')">Check Answer</button>
-
-        <div id="answer_${q.id}" class="mcq-answer"></div>
-      </div>
-    `).join("");
-
-    window.stcwQuestionCache = data;
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Questions load nahi ho paye.</p>";
-  }
-}
-
-let currentSTWCCourseId = null;
-
-function checkSTWCMCQ(questionId) {
-  const question = window.stcwQuestionCache?.find(
-    item => item.id === questionId
-  );
-
-  if (!question) return;
-
-  const selected = document.querySelector(
-    `input[name="mcq_${questionId}"]:checked`
-  );
-
-  const result = $("answer_" + questionId);
-  if (!result) return;
-
-  if (!selected) {
-    result.textContent = "Please select an answer.";
-    return;
-  }
-
-  const correct = String(question.correct_option).toLowerCase();
-  const chosen = selected.value.toLowerCase();
-
-  result.innerHTML = chosen === correct
-    ? "<strong>Correct answer!</strong>"
-    : "<strong>Incorrect.</strong> Correct option: " +
-      esc(question.correct_option);
-
-  if (question.explanation) {
-    result.innerHTML += "<p>" + esc(question.explanation) + "</p>";
-  }
-}
-
-// ==========================================
-// DATABASE SEARCH
-// ==========================================
-
-async function searchStudyContent() {
-  if (!db) return;
-
-  const input = $("globalSearchInput");
-  const results = $("searchResults");
-
-  if (!input || !results) return;
-
-  const query = input.value.trim();
-
-  if (query.length < 2) {
-    results.innerHTML = "";
-    return;
-  }
-
-  results.innerHTML = "<p>Searching...</p>";
-
-  try {
-    const [materials, notes, courses] = await Promise.all([
-      db.from("study_materials")
-        .select("id,title,subject,category,storage_path")
-        .ilike("title", "%" + query + "%")
-        .limit(10),
-
-      db.from("study_notes")
-        .select("id,title,subject,category")
-        .eq("is_published", true)
-        .ilike("title", "%" + query + "%")
-        .limit(10),
-
-      db.from("stcw_courses")
-        .select("id,course_name,course_slug")
-        .eq("is_published", true)
-        .ilike("course_name", "%" + query + "%")
-        .limit(10)
-    ]);
-
-    const errors = [materials.error, notes.error, courses.error].filter(Boolean);
-    if (errors.length) throw errors[0];
-
-    const html = [];
-
-    (materials.data || []).forEach(item => {
-      html.push(`
-        <div class="search-result">
-          <strong>${esc(item.title)}</strong>
-          <p>${esc(item.subject)} · ${esc(item.category)}</p>
-          <button onclick="openMaterial('${encodeURIComponent(item.storage_path)}')">
-            View
-          </button>
-        </div>
-      `);
-    });
-
-    (notes.data || []).forEach(item => {
-      html.push(`
-        <div class="search-result">
-          <strong>${esc(item.title)}</strong>
-          <p>${esc(item.subject)} · ${esc(item.category)}</p>
-        </div>
-      `);
-    });
-
-    (courses.data || []).forEach(item => {
-      html.push(`
-        <div class="search-result">
-          <strong>${esc(item.course_name)}</strong>
-          <button onclick="openSTWCCourse('${item.id}')">Open</button>
-        </div>
-      `);
-    });
-
-    results.innerHTML = html.length
-      ? html.join("")
-      : "<p>No results found.</p>";
-
-  } catch (error) {
-    console.error(error);
-    results.innerHTML = "<p>Search failed. Please try again.</p>";
-  }
-}
-
-// ==========================================
-// END OF PART 2
-// PART 3 WILL CONTINUE IN THE SAME SCRIPT
-// ==========================================
-
-// ==========================================
-// PART 3 OF 4 — ADMIN + MOCK EXAM
-// ==========================================
-
-// ==========================================
-// ADMIN LOGIN AND ACCESS
-// ==========================================
-
-async function showAdminLogin() {
-  show("adminLogin");
-
-  const message = $("adminLoginMessage");
-  if (message) message.textContent = "";
-}
-
-async function adminLogin() {
-  if (!db) return notify("Supabase connection available nahi hai.");
-
-  const emailInput =
-    $("adminEmail") ||
-    document.querySelector('#adminLogin input[type="email"]');
-
-  const passwordInput =
-    $("adminPassword") ||
-    document.querySelector('#adminLogin input[type="password"]');
-
-  const message = $("adminLoginMessage");
-
-  const email = emailInput?.value.trim();
-  const password = passwordInput?.value;
-
-  if (!email || !password) {
-    if (message) message.textContent = "Email aur password enter karo.";
-    return;
-  }
-
-  try {
-    if (message) message.textContent = "Signing in...";
-
-    const { error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    const admin = await isAdmin();
-
-    if (!admin) {
-      await db.auth.signOut();
-      if (message) {
-        message.textContent = "Access denied. Admin account required.";
-      }
-      return;
-    }
-
-    await loadAdminDashboard();
-    show("adminPage");
-
-  } catch (error) {
-    console.error(error);
-    if (message) message.textContent = error.message || "Login failed.";
-  }
-}
-
-async function loadAdminDashboard() {
-  if (!(await isAdmin())) {
-    notify("Admin access required.");
-    return;
-  }
-
-  await Promise.allSettled([
-    loadAdminMaterials(),
-    loadAdminMockPapers(),
-    loadAdminCourses(),
-    loadAdminReports(),
-    loadAdminStudyNotes()
-  ]);
-}
-
-async function adminLogout() {
-  if (!db) return;
-
-  stopChatPolling();
-  await db.auth.signOut();
-  currentUser = null;
-  show("homePage");
-}
-
-// ==========================================
-// BOOKS AND NOTES — ADMIN UPLOAD
-// ==========================================
-
-function getSubjectSlug(subject) {
-  const item = subjects.find(
-    s => s.name.toLowerCase() === String(subject).toLowerCase()
-  );
-
-  return item ? item.slug : String(subject)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
-
-function safeFileName(name) {
-  return String(name)
-    .replace(/\.[^/.]+$/, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
-
-async function uploadStudyMaterial() {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const type = $("uploadType")?.value;
-  const subject = $("uploadSubject")?.value;
-  const title = $("uploadTitle")?.value.trim();
-  const file = $("uploadFile")?.files?.[0];
-
-  if (!type || !subject || !title || !file) {
-    return notify("Type, subject, title aur PDF select karo.");
-  }
-
-  if (file.type !== "application/pdf") {
-    return notify("Sirf PDF files upload kar sakte ho.");
-  }
-
-  const button = document.querySelector(
-    '[onclick="uploadStudyMaterial()"]'
-  );
-
-  if (button) button.disabled = true;
-
-  try {
-    const safe = safeFileName(title);
-    const slug = getSubjectSlug(subject);
-
-    // Existing storage convention preserve kiya gaya hai.
-    const path = type.toLowerCase() + "/" + slug + "/" + safe + ".pdf";
-
-    const { error: uploadError } = await db.storage
-      .from("study-notes")
-      .upload(path, file, {
-        contentType: "application/pdf",
-        upsert: false
-      });
-
-    if (uploadError) throw uploadError;
-
-    const { error: insertError } = await db
-      .from("study_materials")
-      .insert({
-        subject,
-        title,
-        category: type,
-        storage_path: path
-      });
-
-    if (insertError) {
-      // Storage upload hua, DB insert fail hua.
-      // Uploaded file ko automatically delete nahi kar rahe.
-      throw insertError;
-    }
-
-    notify("Study material uploaded successfully.");
-
-    if ($("uploadTitle")) $("uploadTitle").value = "";
-    if ($("uploadFile")) $("uploadFile").value = "";
-
-    await loadAdminMaterials();
-
-  } catch (error) {
-    console.error(error);
-    notify("Upload failed: " + (error.message || "Unknown error"));
-  } finally {
-    if (button) button.disabled = false;
-  }
-}
-
-// ==========================================
-// ADMIN MATERIAL LIST
-// ==========================================
-
-async function loadAdminMaterials() {
-  if (!(await isAdmin())) return;
-
-  const container = $("adminPDFList");
-  if (!container) return;
-
-  const type = $("manageType")?.value || "Books";
-  const subject = $("manageSubject")?.value || subjects[0].name;
-
-  container.innerHTML = "<p>Loading...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("study_materials")
-      .select("id,title,subject,category,storage_path,created_at")
-      .eq("category", type)
-      .eq("subject", subject)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No materials found.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(item => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${esc(item.title)}</strong>
-          <p>${esc(item.category)} · ${esc(item.subject)}</p>
-        </div>
-        <div class="admin-actions">
-          <button onclick="replaceStudyMaterial('${item.id}')">Replace</button>
-          <button onclick="deleteStudyMaterial('${item.id}')">Delete</button>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Materials load nahi ho paye.</p>";
-  }
-}
-
-async function replaceStudyMaterial(id) {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const { data: item, error } = await db
-    .from("study_materials")
-    .select("id,title,storage_path")
-    .eq("id", id)
-    .single();
-
-  if (error || !item) {
-    return notify("Material nahi mila.");
-  }
-
-  const picker = document.createElement("input");
-  picker.type = "file";
-  picker.accept = "application/pdf";
-
-  picker.onchange = async () => {
-    const file = picker.files?.[0];
-    if (!file) return;
-
-    if (file.type !== "application/pdf") {
-      return notify("Sirf PDF file select karo.");
-    }
-
-    try {
-      const { error: uploadError } = await db.storage
-        .from("study-notes")
-        .upload(item.storage_path, file, {
-          contentType: "application/pdf",
-          upsert: true
-        });
-
-      if (uploadError) throw uploadError;
-
-      notify("PDF replaced successfully. Existing path preserved.");
-      await loadAdminMaterials();
-
-    } catch (error) {
-      console.error(error);
-      notify("Replace failed: " + error.message);
-    }
-  };
-
-  picker.click();
-}
-
-async function deleteStudyMaterial(id) {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  if (!confirm("Kya aap is material ko permanently delete karna chahte hain?")) {
-    return;
-  }
-
-  try {
-    const { data: item, error: fetchError } = await db
-      .from("study_materials")
-      .select("id,storage_path")
-      .eq("id", id)
-      .single();
-
-    if (fetchError) throw fetchError;
-
-    const { error: deleteRowError } = await db
-      .from("study_materials")
-      .delete()
-      .eq("id", id);
-
-    if (deleteRowError) throw deleteRowError;
-
-    // Storage file ko tabhi remove karenge jab DB row delete ho chuki ho.
-    const { error: storageError } = await db.storage
-      .from("study-notes")
-      .remove([item.storage_path]);
-
-    if (storageError) {
-      console.error("Storage cleanup failed:", storageError);
-      notify("Database entry deleted, lekin Storage file delete nahi hui.");
-    } else {
-      notify("Material deleted successfully.");
-    }
-
-    await loadAdminMaterials();
-
-  } catch (error) {
-    console.error(error);
-    notify("Delete failed: " + error.message);
-  }
-}
-
-// ==========================================
-// MOCK PAPER ADMIN UPLOAD
-// ==========================================
-
-async function uploadMockPaper() {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const subject = $("mockUploadSubject")?.value;
-  const title = $("mockUploadTitle")?.value.trim();
-  const questionFile = $("mockQuestionFile")?.files?.[0];
-  const solutionFile = $("mockSolutionFile")?.files?.[0];
-
-  const duration = subject === "Meteorology" ? 120 : 180;
-
-  if (!subject || !title || !questionFile || !solutionFile) {
-    return notify("Subject, title, question PDF aur solution PDF select karo.");
-  }
-
-  if (
-    questionFile.type !== "application/pdf" ||
-    solutionFile.type !== "application/pdf"
-  ) {
-    return notify("Dono files PDF honi chahiye.");
-  }
-
-  try {
-    const slug = getSubjectSlug(subject);
-    const safe = safeFileName(title);
-    const base = "mock-papers/" + slug + "/" + safe;
-
-    const questionPath = base + "_question.pdf";
-    const solutionPath = base + "_solution.pdf";
-
-    const { error: qError } = await db.storage
-      .from("study-notes")
-      .upload(questionPath, questionFile, {
-        contentType: "application/pdf",
-        upsert: false
-      });
-
-    if (qError) throw qError;
-
-    const { error: sError } = await db.storage
-      .from("study-notes")
-      .upload(solutionPath, solutionFile, {
-        contentType: "application/pdf",
-        upsert: false
-      });
-
-    if (sError) {
-      console.error("Solution upload failed:", sError);
-      throw sError;
-    }
-
-    const { error: insertError } = await db
-      .from("mock_papers")
-      .insert({
-        subject,
-        title,
-        question_path: questionPath,
-        solution_path: solutionPath,
-        duration_minutes: duration,
-        is_published: true
-      });
-
-    if (insertError) throw insertError;
-
-    notify("Mock paper uploaded successfully.");
-
-    if ($("mockUploadTitle")) $("mockUploadTitle").value = "";
-    if ($("mockQuestionFile")) $("mockQuestionFile").value = "";
-    if ($("mockSolutionFile")) $("mockSolutionFile").value = "";
-
-    await loadAdminMockPapers();
-
-  } catch (error) {
-    console.error(error);
-    notify("Mock upload failed: " + error.message);
-  }
-}
-
-async function loadAdminMockPapers() {
-  if (!(await isAdmin())) return;
-
-  const container = $("mockAdminPaperList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading mock papers...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("mock_papers")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No mock papers available.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(paper => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${esc(paper.title)}</strong>
-          <p>${esc(paper.subject)} · ${paper.duration_minutes} minutes</p>
-          <p>${paper.is_published ? "Published" : "Unpublished"}</p>
-        </div>
-        <div class="admin-actions">
-          <button onclick="toggleMockPaper('${paper.id}',${!paper.is_published})">
-            ${paper.is_published ? "Unpublish" : "Publish"}
-          </button>
-          <button onclick="deleteMockPaper('${paper.id}')">Delete</button>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Mock papers load nahi ho paye.</p>";
-  }
-}
-
-async function toggleMockPaper(id, published) {
-  if (!(await isAdmin())) return;
-
-  const { error } = await db
-    .from("mock_papers")
-    .update({ is_published: published })
-    .eq("id", id);
-
-  if (error) return notify(error.message);
-
-  await loadAdminMockPapers();
-}
-
-async function deleteMockPaper(id) {
-  if (!(await isAdmin())) return;
-
-  if (!confirm("Delete this mock paper?")) return;
-
-  try {
-    const { data: paper, error: fetchError } = await db
-      .from("mock_papers")
-      .select("id,question_path,solution_path")
-      .eq("id", id)
-      .single();
-
-    if (fetchError) throw fetchError;
-
-    const { error: rowError } = await db
-      .from("mock_papers")
-      .delete()
-      .eq("id", id);
-
-    if (rowError) throw rowError;
-
-    const { error: storageError } = await db.storage
-      .from("study-notes")
-      .remove([paper.question_path, paper.solution_path]);
-
-    if (storageError) {
-      console.error(storageError);
-      notify("Paper entry deleted, but one or more files remain in Storage.");
-    } else {
-      notify("Mock paper deleted.");
-    }
-
-    await loadAdminMockPapers();
-
-  } catch (error) {
-    console.error(error);
-    notify("Delete failed: " + error.message);
-  }
-}
-
-// ==========================================
-// STUDENT MOCK TEST — SERVER SIDE SESSION
-// ==========================================
-
-async function loadMockPapers() {
-  if (!db) return;
-
-  const container = $("pdfMockListContent");
-  const subjectSelect = $("pdfMockSubject");
-
-  if (!container || !subjectSelect) return;
-
-  const subject = subjectSelect.value;
-
-  container.innerHTML = "<p>Loading mock papers...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("mock_papers")
-      .select("id,title,subject,duration_minutes")
-      .eq("subject", subject)
-      .eq("is_published", true)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No mock papers available for this subject.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(paper => `
-      <div class="mock-paper-card">
-        <h3>${esc(paper.title)}</h3>
-        <p>${esc(paper.subject)} · ${paper.duration_minutes} minutes</p>
-        <button onclick="startMockExam('${paper.id}')">Start Test</button>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Mock papers load nahi ho paye.</p>";
-  }
-}
-
-async function startMockExam(paperId) {
-  try {
-    await ensureStudentSession();
-
-    const { data, error } = await db.rpc("start_mock_exam", {
-      p_paper_id: paperId
-    });
-
-    if (error) throw error;
-
-    const session = Array.isArray(data) ? data[0] : data;
-
-    if (!session?.session_id) {
-      throw new Error("Exam session ID server se nahi mila.");
-    }
-
-    currentMockSession = session.session_id;
-
-    const { data: paper, error: paperError } = await db
-      .from("mock_papers")
-      .select("id,title,subject,question_path,duration_minutes")
-      .eq("id", paperId)
-      .single();
-
-    if (paperError) throw paperError;
-
-    setText("pdfExamTitle", paper.title);
-    setText(
-      "pdfExamInstructions",
-      "Duration: " + paper.duration_minutes +
-      " minutes. Please complete the paper within the allotted time."
-    );
-
-    pdfExamEndTime = Date.now() + paper.duration_minutes * 60 * 1000;
-
-    const { data: file, error: fileError } = await db.storage
-      .from("study-notes")
-      .createSignedUrl(paper.question_path, 3600);
-
-    if (fileError) throw fileError;
-
-    await openPDFViewer(file.signedUrl, true);
-
-    show("pdfExamPage");
-
-    startPDFExamClock();
-
-  } catch (error) {
-    console.error(error);
-    notify("Exam start nahi ho paya: " + error.message);
-  }
-}
-
-async function submitMockExam() {
-  if (!currentMockSession) {
-    return notify("No active exam session.");
-  }
-
-  if (!confirm("Are you sure you want to submit your exam?")) return;
-
-  try {
-    const { data, error } = await db.rpc("submit_mock_exam", {
-      p_session_id: currentMockSession
-    });
-
-    if (error) throw error;
-
-    stopPDFExamTimer();
-
-    const result = Array.isArray(data) ? data[0] : data;
-
-    currentMockSession = null;
-
-    const details = $("pdfExamSubmitDetails");
-
-    if (details) {
-      details.innerHTML = `
-        <h3>Exam submitted successfully</h3>
-        <p>Your exam submission has been recorded by the server.</p>
-      `;
-    }
-
-    show("pdfExamResultPage");
-
-  } catch (error) {
-    console.error(error);
-    notify("Exam submit nahi ho paya: " + error.message);
-  }
-}
-
-// ==========================================
-// END OF PART 3
-// PART 4 WILL COMPLETE THE SCRIPT
-// ==========================================
-
-// ==========================================
-// PART 4 OF 4 — FINAL JAVASCRIPT
-// ==========================================
-
-// ==========================================
-// STCW ADMIN — COURSE MANAGEMENT
-// ==========================================
-
-async function loadAdminCourses() {
-  if (!(await isAdmin())) return;
-
-  const container = $("adminCourseList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading courses...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("stcw_courses")
-      .select("*")
-      .order("sort_order", { ascending: true });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No courses found.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(course => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${esc(course.course_name)}</strong>
-          <p>${esc(course.course_slug)}</p>
-          <p>${course.is_published ? "Published" : "Unpublished"}</p>
-        </div>
-        <div class="admin-actions">
-          <button onclick="toggleSTWCCourse('${course.id}',${!course.is_published})">
-            ${course.is_published ? "Unpublish" : "Publish"}
-          </button>
-          <button onclick="deleteSTWCCourse('${course.id}')">Delete</button>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Courses load nahi ho paye.</p>";
-  }
-}
-
-async function addSTWCCourse() {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const name = $("newCourseName")?.value.trim();
-  const slug = $("newCourseSlug")?.value.trim();
-  const description = $("newCourseDescription")?.value.trim();
-
-  if (!name || !slug) {
-    return notify("Course name aur slug required hain.");
-  }
-
-  try {
-    const { error } = await db
-      .from("stcw_courses")
-      .insert({
-        course_name: name,
-        course_slug: slug,
-        description: description || "",
-        sort_order: 100,
-        is_published: true
-      });
-
-    if (error) throw error;
-
-    notify("STCW course added successfully.");
-
-    if ($("newCourseName")) $("newCourseName").value = "";
-    if ($("newCourseSlug")) $("newCourseSlug").value = "";
-    if ($("newCourseDescription")) $("newCourseDescription").value = "";
-
-    await loadAdminCourses();
-
-  } catch (error) {
-    console.error(error);
-    notify("Course add nahi hua: " + error.message);
-  }
-}
-
-async function toggleSTWCCourse(id, published) {
-  if (!(await isAdmin())) return;
-
-  const { error } = await db
-    .from("stcw_courses")
-    .update({ is_published: published })
-    .eq("id", id);
-
-  if (error) return notify(error.message);
-
-  await loadAdminCourses();
-}
-
-async function deleteSTWCCourse(id) {
-  if (!(await isAdmin())) return;
-
-  if (!confirm("Delete this course?")) return;
-
-  try {
-    const { error } = await db
-      .from("stcw_courses")
-      .delete()
-      .eq("id", id);
-
-    if (error) throw error;
-
-    notify("Course deleted.");
-    await loadAdminCourses();
-
-  } catch (error) {
-    console.error(error);
-    notify("Course delete nahi hua: " + error.message);
-  }
-}
-
-// ==========================================
-// STCW MCQ ADMIN
-// ==========================================
-
-async function addSTWCMCQ() {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const courseId = $("mcqAdminCourse")?.value;
-  const question = $("newMCQQuestion")?.value.trim();
-  const optionA = $("mcqA")?.value.trim();
-  const optionB = $("mcqB")?.value.trim();
-  const optionC = $("mcqC")?.value.trim();
-  const optionD = $("mcqD")?.value.trim();
-  const correct = $("mcqCorrect")?.value;
-  const explanation = $("mcqExplanationAdmin")?.value.trim();
-
-  if (
-    !courseId || !question ||
-    !optionA || !optionB || !optionC || !optionD ||
-    !["a", "b", "c", "d"].includes(String(correct).toLowerCase())
-  ) {
-    return notify("Please complete all MCQ fields.");
-  }
-
-  try {
-    const { error } = await db
-      .from("stcw_mcqs")
-      .insert({
-        course_id: courseId,
-        question,
-        option_a: optionA,
-        option_b: optionB,
-        option_c: optionC,
-        option_d: optionD,
-        correct_option: String(correct).toLowerCase(),
-        explanation: explanation || "",
-        is_published: true
-      });
-
-    if (error) throw error;
-
-    notify("MCQ added successfully.");
-
-    [
-      "newMCQQuestion",
-      "mcqA",
-      "mcqB",
-      "mcqC",
-      "mcqD",
-      "mcqExplanationAdmin"
-    ].forEach(id => {
-      if ($(id)) $(id).value = "";
-    });
-
-  } catch (error) {
-    console.error(error);
-    notify("MCQ add nahi hua: " + error.message);
-  }
-}
-
-async function loadAdminCourseOptions() {
-  if (!(await isAdmin())) return;
-
-  const select = $("mcqAdminCourse");
-  if (!select) return;
-
-  try {
-    const { data, error } = await db
-      .from("stcw_courses")
-      .select("id,course_name")
-      .order("sort_order", { ascending: true });
-
-    if (error) throw error;
-
-    select.innerHTML = (data || []).map(course => `
-      <option value="${course.id}">${esc(course.course_name)}</option>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// ==========================================
-// QUESTION REPORTS
-// ==========================================
-
-async function submitQuestionReport(mcqId, courseId, questionText) {
-  if (!db) return notify("Database connection unavailable.");
-
-  const reportType = prompt(
-    "Report type likhein (Wrong Answer / Incorrect Question / Other):"
-  );
-
-  if (!reportType) return;
-
-  const details = prompt("Additional details (optional):") || "";
-
-  try {
-    await ensureStudentSession();
-
-    const { error } = await db
-      .from("question_reports")
-      .insert({
-        mcq_id: mcqId,
-        course_id: courseId,
-        question_text: questionText,
-        report_type: reportType,
-        report_details: details
-      });
-
-    if (error) throw error;
-
-    notify("Report submitted. Thank you.");
-
-  } catch (error) {
-    console.error(error);
-    notify("Report submit nahi hua: " + error.message);
-  }
-}
-
-async function loadAdminReports() {
-  if (!(await isAdmin())) return;
-
-  const container = $("adminReportList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading reports...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("question_reports")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(100);
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No reports found.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(report => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${esc(report.report_type)}</strong>
-          <p>${esc(report.question_text || "")}</p>
-          <p>${esc(report.report_details || "")}</p>
-          <small>${esc(report.created_at || "")}</small>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Reports load nahi ho paye.</p>";
-  }
-}
-
-// ==========================================
-// STUDY NOTES ADMIN
-// ==========================================
-
-async function addStudyNote() {
-  if (!(await isAdmin())) return notify("Admin access required.");
-
-  const subject = $("noteSubject")?.value;
-  const category = $("noteCategory")?.value;
-  const title = $("noteTitle")?.value.trim();
-  const content = $("noteContent")?.value.trim();
-
-  if (!subject || !category || !title || !content) {
-    return notify("All study note fields required hain.");
-  }
-
-  try {
-    const { error } = await db
-      .from("study_notes")
-      .insert({
-        subject,
-        category,
-        title,
-        content,
-        is_published: true
-      });
-
-    if (error) throw error;
-
-    notify("Study note published successfully.");
-
-    if ($("noteTitle")) $("noteTitle").value = "";
-    if ($("noteContent")) $("noteContent").value = "";
-
-    await loadAdminStudyNotes();
-
-  } catch (error) {
-    console.error(error);
-    notify("Study note add nahi hua: " + error.message);
-  }
-}
-
-async function loadAdminStudyNotes() {
-  if (!(await isAdmin())) return;
-
-  const container = $("adminStudyNoteList");
-  if (!container) return;
-
-  container.innerHTML = "<p>Loading study notes...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("study_notes")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      container.innerHTML = "<p>No study notes found.</p>";
-      return;
-    }
-
-    container.innerHTML = data.map(note => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${esc(note.title)}</strong>
-          <p>${esc(note.subject)} · ${esc(note.category)}</p>
-          <p>${note.is_published ? "Published" : "Unpublished"}</p>
-        </div>
-        <div class="admin-actions">
-          <button onclick="toggleStudyNote('${note.id}',${!note.is_published})">
-            ${note.is_published ? "Unpublish" : "Publish"}
-          </button>
-          <button onclick="deleteStudyNote('${note.id}')">Delete</button>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML = "<p>Study notes load nahi ho paye.</p>";
-  }
-}
-
-async function toggleStudyNote(id, published) {
-  if (!(await isAdmin())) return;
-
-  const { error } = await db
-    .from("study_notes")
-    .update({ is_published: published })
-    .eq("id", id);
-
-  if (error) return notify(error.message);
-
-  await loadAdminStudyNotes();
-}
-
-async function deleteStudyNote(id) {
-  if (!(await isAdmin())) return;
-
-  if (!confirm("Delete this study note?")) return;
-
-  const { error } = await db
-    .from("study_notes")
-    .delete()
-    .eq("id", id);
-
-  if (error) return notify(error.message);
-
-  notify("Study note deleted.");
-  await loadAdminStudyNotes();
-}
-
-// ==========================================
-// 24-HOUR FOLDER CHAT
-// ==========================================
-
-function getChatDisplayName() {
-  let name = localStorage.getItem("mep_chat_name");
-
-  if (!name) {
-    name = prompt("Chat ke liye apna display name enter karo:") || "";
-    name = name.trim().slice(0, 40);
-
-    if (name) {
-      localStorage.setItem("mep_chat_name", name);
-    }
-  }
-
-  return name || "Student";
-}
-
-async function mountFolderChat(room, targetId = "folderChatArea") {
-  stopChatPolling();
-
-  const container = $(targetId);
-  if (!container) return;
-
-  container.innerHTML = `
-    <div class="chat-panel">
-      <h3>${esc(room)} — Student Discussion</h3>
-      <p class="chat-expiry-note">Messages automatically expire after 24 hours.</p>
-      <div id="mepChatMessages" class="chat-messages">
-        Loading messages...
-      </div>
-      <div class="chat-input-row">
-        <input id="mepChatInput" type="text"
-          maxlength="1000" placeholder="Write a message...">
-        <button id="mepChatSendButton" type="button">Send</button>
-      </div>
+/* =========================================
+   STCW COURSE LIST
+========================================= */
+
+async function loadSTCWCourses(){
+ const container=document.getElementById("stcwCourseList");
+ if(!container) return;
+
+ container.innerHTML="<p>Loading courses...</p>";
+
+ try{
+  const {data,error}=await sb.from("stcw_courses")
+   .select("*")
+   .order("created_at",{ascending:true});
+
+  if(error) throw error;
+
+  stcwCourses=data || [];
+
+  if(!stcwCourses.length){
+   container.innerHTML="<p>Courses will be available soon.</p>";
+  }else{
+   container.innerHTML=stcwCourses.map(course=>`
+    <div class="course-card" onclick="openSTCWCourse('${esc(course.id)}')">
+     <h3>${esc(course.title)}</h3>
+     <p>${esc(course.description || "")}</p>
+     <button>Open Course</button>
     </div>
-  `;
-
-  try {
-    await ensureStudentSession();
-  } catch (error) {
-    console.error(error);
-    const messages = $("mepChatMessages");
-    if (messages) messages.textContent = "Chat connection unavailable.";
-    return;
+   `).join("");
   }
 
-  const sendButton = $("mepChatSendButton");
-  const input = $("mepChatInput");
+  fillSelect("mcqCourseSelect",stcwCourses.map(course=>({
+   name:course.title
+  })));
 
-  if (sendButton) {
-    sendButton.onclick = () => sendFolderChatMessage(room);
+  const select=document.getElementById("mcqCourseSelect");
+  if(select){
+   select.innerHTML=stcwCourses.map(course=>
+    `<option value="${esc(course.id)}">${esc(course.title)}</option>`
+   ).join("");
   }
 
-  if (input) {
-    input.onkeydown = event => {
-      if (event.key === "Enter") {
-        sendFolderChatMessage(room);
-      }
-    };
-  }
-
-  await loadFolderChatMessages(room);
-
-  chatInterval = setInterval(() => {
-    loadFolderChatMessages(room);
-  }, 5000);
+ }catch(error){
+  container.innerHTML=
+   `<p>Unable to load STCW courses: ${esc(error.message)}</p>`;
+ }
 }
 
-async function loadFolderChatMessages(room) {
-  if (!db) return;
+async function openSTCWCourse(courseId){
+ currentCourse=stcwCourses.find(course=>String(course.id)===String(courseId));
+ if(!currentCourse) return;
 
-  const container = $("mepChatMessages");
-  if (!container) return;
+ document.getElementById("stcwIntroTitle").textContent=currentCourse.title;
+ document.getElementById("stcwIntroContent").innerHTML=
+  `<p>${esc(currentCourse.description || "Course study and MCQ practice.")}</p>`;
 
-  try {
-    const expiry = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-
-    const { data, error } = await db
-      .from("folder_chat_messages")
-      .select("id,room,user_id,display_name,message,created_at,expires_at")
-      .eq("room", room)
-      .gt("expires_at", new Date().toISOString())
-      .gte("created_at", expiry)
-      .order("created_at", { ascending: true })
-      .limit(200);
-
-    if (error) throw error;
-
-    container.innerHTML = (data || []).map(message => `
-      <div class="chat-message">
-        <strong>${esc(message.display_name)}</strong>
-        <p>${esc(message.message)}</p>
-        <small>${new Date(message.created_at).toLocaleString()}</small>
-      </div>
-    `).join("") || "<p>No messages yet. Start the discussion.</p>";
-
-    container.scrollTop = container.scrollHeight;
-
-  } catch (error) {
-    console.error("Chat load error:", error);
-    container.textContent = "Messages load nahi ho paye.";
-  }
+ show("stcwIntroPage");
 }
 
-async function sendFolderChatMessage(room) {
-  if (!db) return;
+/* Supports both spellings used by the page */
+function startSTWCMcq(){
+ startSTCWMcq();
+}
 
-  const input = $("mepChatInput");
-  if (!input) return;
+async function startSTCWMcq(){
+ if(!currentCourse) return;
 
-  const message = input.value.trim();
+ try{
+  const {data,error}=await sb.from("stcw_mcqs")
+   .select("*")
+   .eq("course_id",currentCourse.id);
 
-  if (!message) return;
+  if(error) throw error;
 
-  if (message.length > 1000) {
-    return notify("Message maximum 1000 characters ka ho sakta hai.");
+  currentMCQs=data || [];
+  if(!currentMCQs.length){
+   alert("No MCQs are available for this course yet.");
+   return;
   }
 
-  try {
-    const user = await ensureStudentSession();
-    const displayName = getChatDisplayName();
+  mcqIndex=0;
+  mcqAnswers=new Array(currentMCQs.length).fill(null);
+  renderMCQ();
+  show("stcwMcqPage");
 
-    const now = new Date();
-    const expires = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-
-    const { error } = await db
-      .from("folder_chat_messages")
-      .insert({
-        room,
-        user_id: user.id,
-        display_name: displayName,
-        message,
-        created_at: now.toISOString(),
-        expires_at: expires.toISOString()
-      });
-
-    if (error) throw error;
-
-    input.value = "";
-    await loadFolderChatMessages(room);
-
-  } catch (error) {
-    console.error(error);
-    notify("Message send nahi hua: " + error.message);
-  }
+ }catch(error){
+  alert("Unable to load MCQs: "+error.message);
+ }
 }
 
-// ==========================================
-// SEARCH INPUT SUPPORT
-// ==========================================
+function getMCQOptions(question){
+ if(Array.isArray(question.options)) return question.options;
 
-function openSearch() {
-  const panel = $("searchPanel");
-  if (!panel) return;
-
-  panel.style.display =
-    panel.style.display === "block" ? "none" : "block";
+ return [
+  question.option_a,
+  question.option_b,
+  question.option_c,
+  question.option_d
+ ];
 }
 
-function closeSearch() {
-  const panel = $("searchPanel");
-  if (panel) panel.style.display = "none";
+function getCorrectIndex(question){
+ if(question.correct_answer!==undefined){
+  const answer=String(question.correct_answer).trim().toUpperCase();
+  if(["A","B","C","D"].includes(answer)) return answer.charCodeAt(0)-65;
+  return Number(question.correct_answer);
+ }
+ return Number(question.answer_index ?? question.correct_option ?? 0);
 }
 
-// ==========================================
-// ADMIN DASHBOARD INITIALIZATION
-// ==========================================
+function renderMCQ(){
+ const question=currentMCQs[mcqIndex];
+ if(!question) return;
 
-async function openAdminDashboard() {
-  if (!(await isAdmin())) {
-    return showAdminLogin();
-  }
+ document.getElementById("mcqProgressText").textContent=
+  `Question ${mcqIndex+1} of ${currentMCQs.length}`;
 
-  await loadAdminDashboard();
-  await loadAdminCourseOptions();
+ document.getElementById("mcqProgressBar").style.width=
+  ((mcqIndex+1)/currentMCQs.length*100)+"%";
 
-  show("adminPage");
+ document.getElementById("mcqQuestion").textContent=
+  question.question || question.question_text || "";
+
+ const options=getMCQOptions(question);
+ const selected=mcqAnswers[mcqIndex];
+
+ document.getElementById("mcqOptions").innerHTML=options.map((option,index)=>`
+  <button class="mcq-option ${selected===index?"selected":""}"
+   onclick="chooseMCQ(${index})">
+   ${String.fromCharCode(65+index)}. ${esc(option)}
+  </button>
+ `).join("");
+
+ document.getElementById("mcqExplanation").innerHTML="";
 }
 
-// ==========================================
-// AUTH STATE
-// ==========================================
+function chooseMCQ(index){
+ mcqAnswers[mcqIndex]=index;
 
-function initializeAuthListener() {
-  if (!db) return;
+ document.querySelectorAll("#mcqOptions button").forEach((button,i)=>{
+  button.style.borderColor=i===index?"#1266a5":"#d6dee8";
+  button.style.background=i===index?"#e5effa":"white";
+ });
 
-  db.auth.onAuthStateChange((event, session) => {
-    currentUser = session?.user || null;
+}
 
-    if (event === "SIGNED_OUT") {
-      stopChatPolling();
-      stopPDFExamTimer();
-      currentMockSession = null;
-    }
+function previousMCQ(){
+ if(mcqIndex>0){
+  mcqIndex--;
+  renderMCQ();
+ }
+}
+
+function nextMCQ(){
+ if(mcqIndex<currentMCQs.length-1){
+  mcqIndex++;
+  renderMCQ();
+ }else{
+  finishMCQ();
+ }
+}
+
+function finishMCQ(){
+ if(!currentMCQs.length) return;
+
+ let correct=0;
+ currentMCQs.forEach((question,index)=>{
+  if(mcqAnswers[index]===getCorrectIndex(question)) correct++;
+ });
+
+ const attempted=mcqAnswers.filter(answer=>answer!==null).length;
+ const wrong=attempted-correct;
+ const percentage=Math.round(correct/currentMCQs.length*100);
+
+ document.getElementById("mcqResult").textContent=
+  percentage+"%";
+
+ document.getElementById("mcqResultDetails").innerHTML=`
+  <p>Total Questions: ${currentMCQs.length}</p>
+  <p>Attempted: ${attempted}</p>
+  <p>Correct: ${correct}</p>
+  <p>Incorrect: ${wrong}</p>
+  <p>Not Attempted: ${currentMCQs.length-attempted}</p>
+ `;
+
+ show("stcwResultPage");
+}
+
+/* =========================================
+   QUESTION REPORT
+========================================= */
+
+function reportCurrentQuestion(question){
+ currentReportQuestion=question;
+ document.getElementById("reportQuestionText").textContent=
+  typeof question==="string"?question:
+  question.question || question.question_text || "";
+ show("reportPage");
+}
+
+async function submitQuestionReport(){
+ const message=document.getElementById("reportMessage").value.trim();
+ if(!message){
+  alert("Please describe the issue.");
+  return;
+ }
+
+ try{
+  const questionText=typeof currentReportQuestion==="string"
+   ?currentReportQuestion
+   :(currentReportQuestion?.question || currentReportQuestion?.question_text || "");
+
+  const {error}=await sb.from("question_reports").insert({
+   question:questionText,
+   message:message
   });
+
+  if(error) throw error;
+
+  alert("Report submitted successfully.");
+  document.getElementById("reportMessage").value="";
+  show("stcwMcqPage");
+
+ }catch(error){
+  alert("Unable to submit report: "+error.message);
+ }
+}
+</script>
+
+<script>
+/* =========================================
+   ADMIN LOGIN AND LOGOUT
+========================================= */
+
+async function adminLogin(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+
+ setMessage("adminLoginMessage","Signing in...");
+
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
+  if(data.user.email!==ADMIN_EMAIL){
+   await sb.auth.signOut();
+   throw new Error("You are not authorised as admin.");
+  }
+
+  show("adminDashboard");
+  await adminLoadMaterials();
+  await adminLoadMockPapers();
+  await adminLoadReports();
+  await adminLoadStudyNotes();
+  await loadSTCWCourses();
+  await adminLoadCourses();
+
+ }catch(error){
+  setMessage("adminLoginMessage",error.message);
+ }
 }
 
-// ==========================================
-// WEBSITE INITIALIZATION
-// ==========================================
+async function adminLogout(){
+ await sb.auth.signOut();
+ show("home");
+}
 
-document.addEventListener("DOMContentLoaded", async () => {
-  renderSubjects();
+async function requireAdmin(){
+ const allowed=await isAdmin();
+ if(!allowed) throw new Error("Admin access required.");
+}
 
-  initializeAuthListener();
+/* =========================================
+   ADMIN - UPLOAD BOOKS AND NOTES
+========================================= */
 
-  // Search input
-  const searchInput = $("globalSearchInput");
+async function uploadMaterial(){
+ try{
+  await requireAdmin();
 
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      searchStudyContent();
-    });
+  const folder=document.getElementById("uploadFolder").value;
+  const subject=document.getElementById("uploadSubject").value;
+  const type=document.getElementById("uploadMaterialType").value;
+  const title=document.getElementById("uploadTitle").value.trim();
+  const file=document.getElementById("uploadPDF").files[0];
+
+  if(!title || !file) throw new Error("Enter title and select a PDF.");
+  if(file.type!=="application/pdf") throw new Error("Only PDF files are allowed.");
+
+  const fileName=Date.now()+"-"+safeFilePart(file.name);
+  const path=folderPath(folder,subject,type,fileName);
+
+  const {error:uploadError}=await sb.storage.from(BUCKET)
+   .upload(path,file,{contentType:"application/pdf",upsert:false});
+
+  if(uploadError) throw uploadError;
+
+  const {error:insertError}=await sb.from("study_materials").insert({
+   folder:folder,
+   subject:subject,
+   type:type,
+   title:title,
+   file_path:path
+  });
+
+  if(insertError){
+   await sb.storage.from(BUCKET).remove([path]);
+   throw insertError;
   }
 
-  // Initial page
-  show("homePage");
+  setMessage("uploadMessage","Material uploaded successfully.");
+  document.getElementById("uploadTitle").value="";
+  document.getElementById("uploadPDF").value="";
+  await adminLoadMaterials();
 
-  // Admin login form support
-  const adminLoginForm = $("adminLoginForm");
+ }catch(error){
+  setMessage("uploadMessage",error.message);
+ }
+}
 
-  if (adminLoginForm) {
-    adminLoginForm.addEventListener("submit", event => {
-      event.preventDefault();
-      adminLogin();
-    });
+async function adminLoadMaterials(){
+ const container=document.getElementById("adminMaterialsList");
+ if(!container) return;
+
+ try{
+  await requireAdmin();
+
+  const {data,error}=await sb.from("study_materials")
+   .select("*").order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(item=>`
+   <div class="item">
+    <strong>${esc(item.title)}</strong>
+    <p>${esc(item.folder)} / ${esc(item.subject)} / ${esc(item.type)}</p>
+    <button class="danger" onclick="adminDeleteMaterial('${esc(item.id)}','${esc(item.file_path)}')">
+     Delete
+    </button>
+   </div>
+  `).join("") || "<p>No materials found.</p>";
+
+ }catch(error){
+  container.textContent=error.message;
+ }
+}
+
+async function adminDeleteMaterial(id,path){
+ if(!confirm("Delete this material?")) return;
+
+ try{
+  await requireAdmin();
+
+  const {error:dbError}=await sb.from("study_materials")
+   .delete().eq("id",id);
+
+  if(dbError) throw dbError;
+
+  const {error:storageError}=await sb.storage.from(BUCKET).remove([path]);
+  if(storageError) throw storageError;
+
+  await adminLoadMaterials();
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* =========================================
+   PDF MOCK TESTS
+========================================= */
+
+function openPDFMockList(){
+ show("pdfMockList");
+ loadPDFMockList();
+}
+
+async function loadPDFMockList(){
+ const container=document.getElementById("pdfMockListContent");
+ container.innerHTML="<p>Loading mock tests...</p>";
+
+ try{
+  const {data,error}=await sb.from("mock_papers")
+   .select("*")
+   .eq("folder",selectedFolder)
+   .eq("subject",selectedSubject)
+   .eq("published",true)
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(paper=>`
+   <div class="item">
+    <h3>${esc(paper.title)}</h3>
+    <p>Duration: ${Number(paper.duration_minutes || 120)} minutes</p>
+    <button onclick="startPDFMock('${esc(paper.id)}')">Start Test</button>
+   </div>
+  `).join("") || "<p>No published mock tests available.</p>";
+
+ }catch(error){
+  container.innerHTML=`<p>${esc(error.message)}</p>`;
+ }
+}
+
+async function startPDFMock(id){
+ try{
+  const {data,error}=await sb.from("mock_papers")
+   .select("*").eq("id",id).single();
+
+  if(error) throw error;
+
+  activePDFPaper=data;
+  activePDFDuration=Number(data.duration_minutes || 120)*60;
+  activePDFStartedAt=Date.now();
+  activePDFSolutionPath=data.solution_path || null;
+
+  document.getElementById("pdfExamTitle").textContent=data.title;
+  document.getElementById("pdfExamInstructions").textContent=
+   "Read the question paper carefully. Submit your examination before the timer ends.";
+
+  show("pdfExam");
+  startPDFExamClock();
+
+ }catch(error){
+  alert("Unable to start test: "+error.message);
+ }
+}
+
+function startPDFExamClock(){
+ clearInterval(pdfExamClock);
+
+ function updateClock(){
+  const elapsed=Math.floor((Date.now()-activePDFStartedAt)/1000);
+  const remaining=Math.max(0,activePDFDuration-elapsed);
+
+  const hours=String(Math.floor(remaining/3600)).padStart(2,"0");
+  const minutes=String(Math.floor((remaining%3600)/60)).padStart(2,"0");
+  const seconds=String(remaining%60).padStart(2,"0");
+
+  document.getElementById("pdfExamTimer").textContent=
+   `${hours}:${minutes}:${seconds}`;
+
+  if(remaining<=0){
+   clearInterval(pdfExamClock);
+   submitPDFExam(true);
+  }
+ }
+
+ updateClock();
+ pdfExamClock=setInterval(updateClock,1000);
+}
+
+async function openPDFExamPaper(){
+ if(!activePDFPaper) return;
+
+ try{
+  pdfReturnPage="pdfExam";
+
+  document.getElementById("pdfTitle").textContent=
+   activePDFPaper.title+" — Question Paper";
+
+  document.getElementById("pdfCanvasContainer").innerHTML="";
+  document.getElementById("pdfLoading").textContent="Loading question paper...";
+
+  show("pdfPage");
+
+  const {data,error}=await sb.storage.from(BUCKET)
+   .createSignedUrl(activePDFPaper.question_path,3600);
+
+  if(error) throw error;
+
+  await loadPDFViewer(data.signedUrl);
+
+ }catch(error){
+  document.getElementById("pdfLoading").textContent=error.message;
+ }
+}
+
+async function submitPDFExam(autoSubmit=false){
+ if(isSubmittingPDFExam || !activePDFPaper) return;
+ if(!autoSubmit && !confirm("Are you sure you want to submit this examination?")) return;
+
+ isSubmittingPDFExam=true;
+ clearInterval(pdfExamClock);
+
+ const elapsed=Math.floor((Date.now()-activePDFStartedAt)/1000);
+
+ document.getElementById("pdfExamSubmitDetails").innerHTML=`
+  <p>Test: ${esc(activePDFPaper.title)}</p>
+  <p>Time spent: ${Math.floor(elapsed/60)} minutes</p>
+  <p>${autoSubmit?"Time is over. Your test has been submitted.":"Your test has been submitted."}</p>
+ `;
+
+ show("pdfExamSubmitted");
+ isSubmittingPDFExam=false;
+}
+
+async function uploadMockPaper(){
+ try{
+  await requireAdmin();
+
+  const folder=document.getElementById("mockFolder").value;
+  const subject=document.getElementById("mockSubject").value;
+  const title=document.getElementById("mockTitle").value.trim();
+  const duration=Number(document.getElementById("mockDuration").value);
+  const questionFile=document.getElementById("mockQuestionPDF").files[0];
+  const solutionFile=document.getElementById("mockSolutionPDF").files[0];
+
+  if(!title || !questionFile) throw new Error("Title and question PDF are required.");
+  if(questionFile.type!=="application/pdf") throw new Error("Question paper must be a PDF.");
+  if(solutionFile && solutionFile.type!=="application/pdf") throw new Error("Solution must be a PDF.");
+  if(!duration || duration<1) throw new Error("Enter a valid duration.");
+
+  const questionPath=folderPath(folder,subject,"Mock-Questions",Date.now()+"-"+safeFilePart(questionFile.name));
+
+  const {error:questionUploadError}=await sb.storage.from(BUCKET)
+   .upload(questionPath,questionFile,{contentType:"application/pdf"});
+
+  if(questionUploadError) throw questionUploadError;
+
+  let solutionPath=null;
+
+  if(solutionFile){
+   solutionPath=folderPath(folder,subject,"Mock-Solutions",Date.now()+"-"+safeFilePart(solutionFile.name));
+
+   const {error:solutionUploadError}=await sb.storage.from(BUCKET)
+    .upload(solutionPath,solutionFile,{contentType:"application/pdf"});
+
+   if(solutionUploadError){
+    await sb.storage.from(BUCKET).remove([questionPath]);
+    throw solutionUploadError;
+   }
   }
 
-  console.log("Maritime Exam Pro initialized.");
+  const {error:insertError}=await sb.from("mock_papers").insert({
+   folder:folder,
+   subject:subject,
+   title:title,
+   duration_minutes:duration,
+   question_path:questionPath,
+   solution_path:solutionPath,
+   published:false
+  });
+
+  if(insertError){
+   await sb.storage.from(BUCKET).remove([questionPath]);
+   if(solutionPath) await sb.storage.from(BUCKET).remove([solutionPath]);
+   throw insertError;
+  }
+
+  setMessage("mockUploadMessage","Mock test uploaded. Publish it from Manage PDF Mock Tests.");
+  await adminLoadMockPapers();
+
+ }catch(error){
+  setMessage("mockUploadMessage",error.message);
+ }
+}
+
+async function adminLoadMockPapers(){
+ const container=document.getElementById("adminMockList");
+ if(!container) return;
+
+ try{
+  await requireAdmin();
+
+  const {data,error}=await sb.from("mock_papers")
+   .select("*").order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(paper=>`
+   <div class="item">
+    <strong>${esc(paper.title)}</strong>
+    <p>${esc(paper.folder)} / ${esc(paper.subject)}</p>
+    <p>Status: ${paper.published?"Published":"Unpublished"}</p>
+    <button onclick="toggleMockPublish('${esc(paper.id)}',${!paper.published})">
+     ${paper.published?"Unpublish":"Publish"}
+    </button>
+    <button class="danger" onclick="adminDeleteMock('${esc(paper.id)}','${esc(paper.question_path)}','${esc(paper.solution_path || "")}')">
+     Delete
+    </button>
+   </div>
+  `).join("") || "<p>No mock tests uploaded.</p>";
+
+ }catch(error){
+  container.textContent=error.message;
+ }
+}
+
+async function toggleMockPublish(id,published){
+ try{
+  await requireAdmin();
+
+  const {error}=await sb.from("mock_papers")
+   .update({published:published}).eq("id",id);
+
+  if(error) throw error;
+  await adminLoadMockPapers();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function adminDeleteMock(id,questionPath,solutionPath){
+ if(!confirm("Delete this mock test?")) return;
+
+ try{
+  await requireAdmin();
+
+  const {error}=await sb.from("mock_papers").delete().eq("id",id);
+  if(error) throw error;
+
+  const paths=[questionPath,solutionPath].filter(Boolean);
+  if(paths.length){
+   const {error:storageError}=await sb.storage.from(BUCKET).remove(paths);
+   if(storageError) throw storageError;
+  }
+
+  await adminLoadMockPapers();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* =========================================
+   STCW ADMIN FUNCTIONS
+========================================= */
+
+async function adminAddCourse(){
+ try{
+  await requireAdmin();
+
+  const title=document.getElementById("newCourseTitle").value.trim();
+  const description=document.getElementById("newCourseDescription").value.trim();
+
+  if(!title) throw new Error("Enter course name.");
+
+  const {error}=await sb.from("stcw_courses").insert({
+   title:title,
+   description:description,
+   active:true
+  });
+
+  if(error) throw error;
+
+  document.getElementById("newCourseTitle").value="";
+  document.getElementById("newCourseDescription").value="";
+
+  await loadSTCWCourses();
+  await adminLoadCourses();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function adminLoadCourses(){
+ const container=document.getElementById("adminCourseList");
+ if(!container) return;
+
+ try{
+  await requireAdmin();
+
+  const {data,error}=await sb.from("stcw_courses")
+   .select("*").order("created_at",{ascending:true});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(course=>`
+   <div class="item">
+    <strong>${esc(course.title)}</strong>
+    <button onclick="adminToggleCourse('${esc(course.id)}',${!course.active})">
+     ${course.active?"Deactivate":"Activate"}
+    </button>
+   </div>
+  `).join("");
+
+ }catch(error){
+  container.textContent=error.message;
+ }
+}
+
+async function adminToggleCourse(id,active){
+ try{
+  await requireAdmin();
+
+  const {error}=await sb.from("stcw_courses")
+   .update({active:active}).eq("id",id);
+
+  if(error) throw error;
+  await loadSTCWCourses();
+  await adminLoadCourses();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function adminAddMCQ(){
+ try{
+  await requireAdmin();
+
+  const courseId=document.getElementById("mcqCourseSelect").value;
+  const question=document.getElementById("newMCQQuestion").value.trim();
+  const optionA=document.getElementById("newMCQOptionA").value.trim();
+  const optionB=document.getElementById("newMCQOptionB").value.trim();
+  const optionC=document.getElementById("newMCQOptionC").value.trim();
+  const optionD=document.getElementById("newMCQOptionD").value.trim();
+  const answer=Number(document.getElementById("newMCQAnswer").value);
+  const explanation=document.getElementById("newMCQExplanation").value.trim();
+
+  if(!courseId || !question || !optionA || !optionB || !optionC || !optionD){
+   throw new Error("Complete all question and option fields.");
+  }
+
+  const {error}=await sb.from("stcw_mcqs").insert({
+   course_id:courseId,
+   question:question,
+   option_a:optionA,
+   option_b:optionB,
+   option_c:optionC,
+   option_d:optionD,
+   correct_answer:String.fromCharCode(65+answer),
+   explanation:explanation
+  });
+
+  if(error) throw error;
+
+  setMessage("mcqAdminMessage","MCQ added successfully.");
+
+  ["newMCQQuestion","newMCQOptionA","newMCQOptionB","newMCQOptionC","newMCQOptionD","newMCQExplanation"]
+   .forEach(id=>document.getElementById(id).value="");
+
+ }catch(error){
+  setMessage("mcqAdminMessage",error.message);
+ }
+}
+
+/* =========================================
+   ADMIN QUESTION REPORTS
+========================================= */
+
+async function adminLoadReports(){
+ const container=document.getElementById("adminReportsList");
+ if(!container) return;
+
+ try{
+  await requireAdmin();
+
+  const {data,error}=await sb.from("question_reports")
+   .select("*").order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(report=>`
+   <div class="item">
+    <strong>${esc(report.question || "Reported question")}</strong>
+    <p>${esc(report.message || "")}</p>
+    <p>Status: ${esc(report.status || "Pending")}</p>
+    <button onclick="adminResolveReport('${esc(report.id)}')">Mark Resolved</button>
+   </div>
+  `).join("") || "<p>No reports found.</p>";
+
+ }catch(error){
+  container.textContent=error.message;
+ }
+}
+
+async function adminResolveReport(id){
+ try{
+  await requireAdmin();
+
+  const {error}=await sb.from("question_reports")
+   .update({status:"Resolved"}).eq("id",id);
+
+  if(error) throw error;
+  await adminLoadReports();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* =========================================
+   STUDY NOTES LINKS
+========================================= */
+
+async function adminAddStudyNote(){
+ try{
+  await requireAdmin();
+
+  const title=document.getElementById("studyNoteTitle").value.trim();
+  const link=document.getElementById("studyNoteLink").value.trim();
+
+  if(!title || !link) throw new Error("Enter title and URL.");
+
+  let parsed;
+  try{
+   parsed=new URL(link);
+  }catch{
+   throw new Error("Enter a valid URL.");
+  }
+
+  if(!["https:","http:"].includes(parsed.protocol)){
+   throw new Error("Only HTTP or HTTPS links are allowed.");
+  }
+
+  const {error}=await sb.from("study_notes").insert({
+   title:title,
+   url:link
+  });
+
+  if(error) throw error;
+
+  document.getElementById("studyNoteTitle").value="";
+  document.getElementById("studyNoteLink").value="";
+  await adminLoadStudyNotes();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function adminLoadStudyNotes(){
+ const container=document.getElementById("adminStudyNotesList");
+ if(!container) return;
+
+ try{
+  await requireAdmin();
+
+  const {data,error}=await sb.from("study_notes")
+   .select("*").order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(note=>`
+   <div class="item">
+    <strong>${esc(note.title)}</strong>
+    <p>${esc(note.url)}</p>
+    <button class="danger" onclick="adminDeleteStudyNote('${esc(note.id)}')">Delete</button>
+   </div>
+  `).join("") || "<p>No study notes added.</p>";
+
+ }catch(error){
+  container.textContent=error.message;
+ }
+}
+
+async function adminDeleteStudyNote(id){
+ if(!confirm("Delete this study note?")) return;
+
+ try{
+  await requireAdmin();
+
+  const {error}=await sb.from("study_notes").delete().eq("id",id);
+  if(error) throw error;
+
+  await adminLoadStudyNotes();
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* =========================================
+   FOLDER GROUP CHAT
+   Uses folder_chat_messages table
+========================================= */
+
+let folderChatTimer=null;
+let activeChatRoom="";
+
+function mountFolderChat(room){
+ activeChatRoom=room;
+
+ const area=document.getElementById("folderChatArea");
+ if(!area) return;
+
+ if(folderChatTimer){
+  clearInterval(folderChatTimer);
+  folderChatTimer=null;
+ }
+
+ area.innerHTML=`
+  <div class="card chat-card">
+   <h3>💬 ${esc(room)} Group Chat</h3>
+   <p class="small-muted">Messages automatically expire after 24 hours.</p>
+   <div id="folderChatMessages" class="chat-messages">
+    Loading messages...
+   </div>
+   <textarea id="folderChatInput" maxlength="1000"
+    placeholder="Write a message..."></textarea>
+   <button onclick="sendFolderChatMessage()">Send Message</button>
+   <p class="small-muted">Please keep the discussion respectful and study-related.</p>
+  </div>
+ `;
+
+ loadFolderChatMessages();
+
+ folderChatTimer=setInterval(()=>{
+  if(activeChatRoom===room) loadFolderChatMessages();
+ },5000);
+}
+
+async function loadFolderChatMessages(){
+ const container=document.getElementById("folderChatMessages");
+ if(!container || !activeChatRoom) return;
+
+ try{
+  const {data,error}=await sb.from("folder_chat_messages")
+   .select("*")
+   .eq("room",activeChatRoom)
+   .gt("expires_at",new Date().toISOString())
+   .order("created_at",{ascending:true})
+   .limit(100);
+
+  if(error) throw error;
+
+  container.innerHTML=(data || []).map(message=>`
+   <div class="chat-message">
+    <strong>${esc(message.display_name || "Cadet")}</strong>
+    <p>${esc(message.message)}</p>
+    <small>${new Date(message.created_at).toLocaleString()}</small>
+   </div>
+  `).join("") || "<p>No messages yet. Start the discussion.</p>";
+
+  container.scrollTop=container.scrollHeight;
+
+ }catch(error){
+  container.textContent="Chat unavailable: "+error.message;
+ }
+}
+
+async function sendFolderChatMessage(){
+ const input=document.getElementById("folderChatInput");
+ if(!input) return;
+
+ const message=input.value.trim();
+ if(!message) return;
+
+ try{
+  const session=await ensureStudentSession();
+  const userId=session.user.id;
+
+  const {error}=await sb.from("folder_chat_messages").insert({
+   room:activeChatRoom,
+   user_id:userId,
+   display_name:"Cadet",
+   message:message,
+   expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
+  });
+
+  if(error) throw error;
+
+  input.value="";
+  await loadFolderChatMessages();
+
+ }catch(error){
+  alert("Unable to send message: "+error.message);
+ }
+}
+
+/* =========================================
+   SEARCH HELPER FUNCTIONS
+========================================= */
+
+async function runGlobalSearch(query){
+ const input=document.getElementById("globalSearch");
+ if(input){
+  input.value=query;
+  globalSearchNow();
+ }
+}
+
+function searchOpenMaterial(path,title){
+ viewPDF(path,title);
+}
+
+function searchOpenCourse(courseId){
+ openSTCWCourse(courseId);
+}
+
+function searchOpenQuestionCourse(courseId){
+ openSTCWCourse(courseId);
+}
+
+function openStudyNote(url){
+ try{
+  const parsed=new URL(url);
+  if(!["https:","http:"].includes(parsed.protocol)) throw new Error();
+  window.open(parsed.href,"_blank","noopener,noreferrer");
+ }catch{
+  alert("Invalid study note link.");
+ }
+}
+
+/* =========================================
+   START WEBSITE
+========================================= */
+
+document.addEventListener("DOMContentLoaded",()=>{
+ initializePage();
+
+ sb.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT" && folderChatTimer){
+   clearInterval(folderChatTimer);
+   folderChatTimer=null;
+  }
+ });
 });
 
-// ==========================================
-// END OF PART 4
-// ==========================================
 </script>
+
 </body>
 </html>
