@@ -797,7 +797,20 @@ document.getElementById("pdfCanvas").style.display="none";
 currentPDF=null;currentPDFPage=1;currentPDFScale=1.2;
 show("pdfPage");
 
-const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,14400);
+let pdfUrl;
+
+if (source === "drive") {
+  pdfUrl = "https://fptcmlmsbdhkgiojcnwq.supabase.co/functions/v1/drive-pdf-proxy?fileId=" + encodeURIComponent(path);
+} else {
+  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 14400);
+  if (error) throw error;
+  pdfUrl = data.signedUrl;
+}
+
+const loadingTask = pdfjsLib.getDocument({
+  url: pdfUrl,
+  disableRange: source === "drive"
+});
 if(error)throw error;
 const loadingTask=pdfjsLib.getDocument({url:data.signedUrl});
 currentPDF=await loadingTask.promise;
