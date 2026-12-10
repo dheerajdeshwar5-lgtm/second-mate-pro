@@ -1185,7 +1185,45 @@ document.getElementById("uploadFile").value="";
 loadAdminPDFs();
 }catch(e){msg.innerText="Upload error: "+e.message;}
 }
+async function addDrivePDF(){
+  const msg=document.getElementById("driveUploadMessage");
 
+  if(!await isAdmin()){
+    msg.innerText="Admin login required.";
+    return;
+  }
+
+  const type=document.getElementById("driveUploadType").value;
+  const subject=document.getElementById("driveUploadSubject").value;
+  const title=document.getElementById("driveUploadTitle").value.trim();
+  const link=document.getElementById("driveUploadLink").value.trim();
+
+  const match=link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  const fileId=match ? match[1] : null;
+
+  if(!title || !fileId){
+    msg.innerText="Enter title and a valid Google Drive PDF link.";
+    return;
+  }
+
+  msg.innerText="Saving...";
+
+  const {error}=await sb.from("drive_study_materials").insert({
+    subject,
+    title,
+    category:type,
+    file_id:fileId
+  });
+
+  if(error){
+    msg.innerText="Error: "+error.message;
+    return;
+  }
+
+  msg.innerText="Google Drive PDF added successfully.";
+  document.getElementById("driveUploadTitle").value="";
+  document.getElementById("driveUploadLink").value="";
+}
 async function loadAdminPDFs(){
 if(!await isAdmin())return;
 const type=document.getElementById("manageType").value;
