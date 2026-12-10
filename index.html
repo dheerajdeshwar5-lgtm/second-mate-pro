@@ -782,7 +782,7 @@ await loadPDFViewer(path,name,"materialsPage");
 
 /* PDF VIEWER */
 
-async function loadPDFViewer(path,name,returnPage){
+async function loadPDFViewer(path,name,returnPage,source="supabase"){
 try{
 await ensureStudentSession();
 pdfReturnPage=returnPage;
