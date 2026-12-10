@@ -708,30 +708,70 @@ show("subjectPage");
 
 /* BOOKS AND NOTES */
 
-async function openMaterials(type){
-document.getElementById("materialHeading").innerText=type+" - "+selectedSubject;
-const list=document.getElementById("materialList");
-list.innerText="Loading...";
-show("materialsPage");
+async function openMaterials(type) {
+  document.getElementById("materialHeading").innerText =
+    type + " - " + selectedSubject;
 
-try{
-await ensureStudentSession();
-const {data,error}=await sb.from("study_materials")
-.select("*").eq("category",type).eq("subject",selectedSubject)
-.order("created_at",{ascending:false});
-if(error)throw error;
+  const list = document.getElementById("materialList");
+  list.innerText = "Loading...";
 
-if(!data?.length){
-list.innerHTML="<div class='card info'>No PDFs uploaded yet.</div>";
-return;
-}
+  show("materialsPage");
 
-list.innerHTML=data.map(f=>`
-<div class="card">
-<b>${esc(f.title)}</b><br>
-<button onclick="viewPDF('${encodeURIComponent(f.storage_path)}','${encodeURIComponent(f.title)}')">View PDF</button>
-</div>`).join("");
-}catch(e){list.innerText="Unable to load materials: "+e.message;}
+  try {
+    await ensureStudentSession();
+
+    const [supabaseResult, driveResult] = await Promise.all([
+      sb.from("study_materials")
+        .select("*")
+        .eq("category", type)
+        .eq("subject", selectedSubject)
+        .order("created_at", { ascending: false }),
+
+      sb.from("drive_study_materials")
+        .select("*")
+        .eq("category", type)
+        .eq("subject", selectedSubject)
+        .order("created_at", { ascending: false })
+    ]);
+
+    if (supabaseResult.error) throw supabaseResult.error;
+    if (driveResult.error) throw driveResult.error;
+
+    const oldFiles = supabaseResult.data || [];
+    const driveFiles = driveResult.data || [];
+
+    if (!oldFiles.length && !driveFiles.length) {
+      list.innerHTML =
+        "<div class='card info'>No PDFs uploaded yet.</div>";
+      return;
+    }
+
+    const oldHTML = oldFiles.map(f => `
+      <div class="card">
+        <p><b>${esc(f.title)}</b></p>
+        <br>
+        <button onclick="viewPDF('${encodeURIComponent(f.storage_path)}','${encodeURIComponent(f.title)}')">
+          View PDF
+        </button>
+      </div>
+    `);
+
+    const driveHTML = driveFiles.map(f => `
+      <div class="card">
+        <p><b>${esc(f.title)}</b></p>
+        <br>
+        <button onclick="viewDrivePDF('${encodeURIComponent(f.file_id)}','${encodeURIComponent(f.title)}')">
+          View PDF
+        </button>
+      </div>
+    `);
+
+    list.innerHTML = [...oldHTML, ...driveHTML].join("");
+
+  } catch (e) {
+    console.error(e);
+    list.innerText = "Unable to load materials: " + e.message;
+  }
 }
 
 async function viewPDF(p,n){
