@@ -467,7 +467,35 @@ Merchant Navy Examination Preparation
 <button onclick="uploadPDF()">Upload PDF</button>
 <p id="uploadMessage"></p>
 </div>
+<div class="card">
+  <h3>Add Google Drive PDF</h3>
 
+  <label>Type</label>
+  <select id="driveUploadType">
+    <option>Books</option>
+    <option>Notes</option>
+    <option>Previous Year Papers</option>
+  </select>
+
+  <label>Subject</label>
+  <select id="driveUploadSubject">
+    <option>Bridge Equipment</option>
+    <option>Meteorology</option>
+    <option>Cargo Work</option>
+    <option>TCN</option>
+    <option>CN</option>
+    <option>Stability</option>
+  </select>
+
+  <label>PDF Title</label>
+  <input id="driveUploadTitle" placeholder="PDF Title">
+
+  <label>Google Drive PDF Link</label>
+  <input id="driveUploadLink" placeholder="Paste Google Drive link">
+
+  <button onclick="addDrivePDF()">Add Google Drive PDF</button>
+  <p id="driveUploadMessage"></p>
+</div>
 <div class="card">
 <h3>Manage PDFs</h3>
 <label>Type</label>
