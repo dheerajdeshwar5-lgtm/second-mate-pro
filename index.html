@@ -370,6 +370,49 @@ main{padding:12px}
 </div>
 </section>
 
+<section id="suggestionsPage" class="hidden">
+<button class="secondary" onclick="show('home')">← Dashboard</button>
+
+<div class="card">
+<h2>Suggestions & Feedback</h2>
+<p>Help us improve Maritime Exam Pro. Share your feedback, problems or new ideas.</p>
+
+<label>Student Name</label>
+<input id="suggestionName" placeholder="Enter your name" maxlength="80">
+
+<label>Course</label>
+<select id="suggestionCourse">
+<option value="">Select your course</option>
+<option>DNS</option>
+<option>B.Sc Nautical Science</option>
+<option>GP Rating</option>
+<option>Deck Cadet</option>
+<option>Second Mate FG</option>
+<option>Chief Mate</option>
+<option>Other</option>
+</select>
+
+<label>Suggestion Category</label>
+<select id="suggestionCategory">
+<option value="">Select category</option>
+<option>Website Improvement</option>
+<option>New Study Material Required</option>
+<option>Report a Problem</option>
+<option>Request a New Feature</option>
+<option>Question or Answer Correction</option>
+<option>Other Suggestion</option>
+</select>
+
+<label>Your Message</label>
+<textarea id="suggestionMessage" maxlength="2000"
+placeholder="Write your suggestion or problem here..."></textarea>
+
+<button onclick="submitSuggestion()">Submit Suggestion</button>
+
+<p id="suggestionStatus"></p>
+</div>
+</section>
+
 </main>
 <section id="aboutPage" class="hidden">
 <button class="secondary" onclick="show('home')">← Dashboard</button>
