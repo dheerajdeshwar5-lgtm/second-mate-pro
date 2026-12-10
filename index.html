@@ -779,7 +779,20 @@ const path=decodeURIComponent(p),name=decodeURIComponent(n);
 pdfReturnPage="materialsPage";
 await loadPDFViewer(path,name,"materialsPage");
 }
+let pdfUrl;
 
+if (source === "drive") {
+  pdfUrl = "https://fptcmlmsbdhkgiojcnwq.supabase.co/functions/v1/drive-pdf-proxy?fileId=" + encodeURIComponent(path);
+} else {
+  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 14400);
+  if (error) throw error;
+  pdfUrl = data.signedUrl;
+}
+
+const loadingTask = pdfjsLib.getDocument({
+  url: pdfUrl,
+  disableRange: source === "drive"
+});
 /* PDF VIEWER */
 
 async function loadPDFViewer(path,name,returnPage,source="supabase"){
