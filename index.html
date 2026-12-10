@@ -1462,6 +1462,113 @@ const {error}=await sb.from("study_notes").delete().eq("id",id);
 if(error){alert(error.message);return;}loadAdminStudyNotes();
 }
 
+/* STUDENT SUGGESTIONS */
+
+async function submitSuggestion(){
+
+const name=document.getElementById("suggestionName").value.trim();
+const course=document.getElementById("suggestionCourse").value;
+const category=document.getElementById("suggestionCategory").value;
+const message=document.getElementById("suggestionMessage").value.trim();
+const status=document.getElementById("suggestionStatus");
+
+if(!name||!category||!message){
+status.innerText="Please fill Name, Category and Message.";
+return;
+}
+
+status.innerText="Submitting...";
+
+try{
+await ensureStudentSession();
+
+const {error}=await sb.from("suggestions").insert({
+student_name:name,
+course:course,
+category:category,
+message:message
+});
+
+if(error)throw error;
+
+status.innerText="Suggestion submitted successfully. Thank you!";
+
+document.getElementById("suggestionName").value="";
+document.getElementById("suggestionCourse").value="";
+document.getElementById("suggestionCategory").value="";
+document.getElementById("suggestionMessage").value="";
+
+}catch(e){
+status.innerText="Submission failed: "+e.message;
+}
+}
+
+
+/* ADMIN SUGGESTIONS */
+
+async function loadAdminSuggestions(){
+
+const list=document.getElementById("adminSuggestionsList");
+
+if(!await isAdmin()){
+list.innerText="Admin login required.";
+return;
+}
+
+list.innerText="Loading suggestions...";
+
+try{
+const {data,error}=await sb.from("suggestions")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+if(!data||data.length===0){
+list.innerText="No suggestions received yet.";
+return;
+}
+
+list.innerHTML=data.map(s=>`
+<div class="item">
+<b>👤 ${esc(s.student_name)}</b>
+<p><b>Course:</b> ${esc(s.course||"Not specified")}</p>
+<p><b>Category:</b> ${esc(s.category)}</p>
+<p><b>Message:</b><br>${esc(s.message)}</p>
+<p class="small-muted">${esc(new Date(s.created_at).toLocaleString("en-IN"))}</p>
+<button class="danger" onclick="deleteSuggestion('${s.id}')">
+Delete Suggestion
+</button>
+</div>
+`).join("");
+
+}catch(e){
+list.innerText="Error: "+e.message;
+}
+}
+
+
+async function deleteSuggestion(id){
+
+if(!await isAdmin()){
+alert("Admin login required.");
+return;
+}
+
+if(!confirm("Delete this suggestion?"))return;
+
+try{
+const {error}=await sb.from("suggestions").delete().eq("id",id);
+if(error)throw error;
+
+alert("Suggestion deleted successfully.");
+await loadAdminSuggestions();
+
+}catch(e){
+alert("Delete error: "+e.message);
+}
+}
+
 /* INITIAL */
 showMockDuration();
 loadSTCWCourses();
