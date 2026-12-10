@@ -467,35 +467,7 @@ Merchant Navy Examination Preparation
 <button onclick="uploadPDF()">Upload PDF</button>
 <p id="uploadMessage"></p>
 </div>
-<div class="card">
-  <h3>Add Google Drive PDF</h3>
 
-  <label>Type</label>
-  <select id="driveUploadType">
-    <option>Books</option>
-    <option>Notes</option>
-    <option>Previous Year Papers</option>
-  </select>
-
-  <label>Subject</label>
-  <select id="driveUploadSubject">
-    <option>Bridge Equipment</option>
-    <option>Meteorology</option>
-    <option>Cargo Work</option>
-    <option>TCN</option>
-    <option>CN</option>
-    <option>Stability</option>
-  </select>
-
-  <label>PDF Title</label>
-  <input id="driveUploadTitle" placeholder="PDF Title">
-
-  <label>Google Drive PDF Link</label>
-  <input id="driveUploadLink" placeholder="Paste Google Drive link">
-
-  <button onclick="addDrivePDF()">Add Google Drive PDF</button>
-  <p id="driveUploadMessage"></p>
-</div>
 <div class="card">
 <h3>Manage PDFs</h3>
 <label>Type</label>
@@ -736,70 +708,30 @@ show("subjectPage");
 
 /* BOOKS AND NOTES */
 
-async function openMaterials(type) {
-  document.getElementById("materialHeading").innerText =
-    type + " - " + selectedSubject;
+async function openMaterials(type){
+document.getElementById("materialHeading").innerText=type+" - "+selectedSubject;
+const list=document.getElementById("materialList");
+list.innerText="Loading...";
+show("materialsPage");
 
-  const list = document.getElementById("materialList");
-  list.innerText = "Loading...";
+try{
+await ensureStudentSession();
+const {data,error}=await sb.from("study_materials")
+.select("*").eq("category",type).eq("subject",selectedSubject)
+.order("created_at",{ascending:false});
+if(error)throw error;
 
-  show("materialsPage");
+if(!data?.length){
+list.innerHTML="<div class='card info'>No PDFs uploaded yet.</div>";
+return;
+}
 
-  try {
-    await ensureStudentSession();
-
-    const [supabaseResult, driveResult] = await Promise.all([
-      sb.from("study_materials")
-        .select("*")
-        .eq("category", type)
-        .eq("subject", selectedSubject)
-        .order("created_at", { ascending: false }),
-
-      sb.from("drive_study_materials")
-        .select("*")
-        .eq("category", type)
-        .eq("subject", selectedSubject)
-        .order("created_at", { ascending: false })
-    ]);
-
-    if (supabaseResult.error) throw supabaseResult.error;
-    if (driveResult.error) throw driveResult.error;
-
-    const oldFiles = supabaseResult.data || [];
-    const driveFiles = driveResult.data || [];
-
-    if (!oldFiles.length && !driveFiles.length) {
-      list.innerHTML =
-        "<div class='card info'>No PDFs uploaded yet.</div>";
-      return;
-    }
-
-    const oldHTML = oldFiles.map(f => `
-      <div class="card">
-        <p><b>${esc(f.title)}</b></p>
-        <br>
-        <button onclick="viewPDF('${encodeURIComponent(f.storage_path)}','${encodeURIComponent(f.title)}')">
-          View PDF
-        </button>
-      </div>
-    `);
-
-    const driveHTML = driveFiles.map(f => `
-      <div class="card">
-        <p><b>${esc(f.title)}</b></p>
-        <br>
-        <button onclick="viewDrivePDF('${encodeURIComponent(f.file_id)}','${encodeURIComponent(f.title)}')">
-          View PDF
-        </button>
-      </div>
-    `);
-
-    list.innerHTML = [...oldHTML, ...driveHTML].join("");
-
-  } catch (e) {
-    console.error(e);
-    list.innerText = "Unable to load materials: " + e.message;
-  }
+list.innerHTML=data.map(f=>`
+<div class="card">
+<b>${esc(f.title)}</b><br>
+<button onclick="viewPDF('${encodeURIComponent(f.storage_path)}','${encodeURIComponent(f.title)}')">View PDF</button>
+</div>`).join("");
+}catch(e){list.innerText="Unable to load materials: "+e.message;}
 }
 
 async function viewPDF(p,n){
@@ -807,23 +739,10 @@ const path=decodeURIComponent(p),name=decodeURIComponent(n);
 pdfReturnPage="materialsPage";
 await loadPDFViewer(path,name,"materialsPage");
 }
-let pdfUrl;
 
-if (source === "drive") {
-  pdfUrl = "https://fptcmlmsbdhkgiojcnwq.supabase.co/functions/v1/drive-pdf-proxy?fileId=" + encodeURIComponent(path);
-} else {
-  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 14400);
-  if (error) throw error;
-  pdfUrl = data.signedUrl;
-}
-
-const loadingTask = pdfjsLib.getDocument({
-  url: pdfUrl,
-  disableRange: source === "drive"
-});
 /* PDF VIEWER */
 
-async function loadPDFViewer(path,name,returnPage,source="supabase"){
+async function loadPDFViewer(path,name,returnPage){
 try{
 await ensureStudentSession();
 pdfReturnPage=returnPage;
@@ -838,20 +757,7 @@ document.getElementById("pdfCanvas").style.display="none";
 currentPDF=null;currentPDFPage=1;currentPDFScale=1.2;
 show("pdfPage");
 
-let pdfUrl;
-
-if (source === "drive") {
-  pdfUrl = "https://fptcmlmsbdhkgiojcnwq.supabase.co/functions/v1/drive-pdf-proxy?fileId=" + encodeURIComponent(path);
-} else {
-  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 14400);
-  if (error) throw error;
-  pdfUrl = data.signedUrl;
-}
-
-const loadingTask = pdfjsLib.getDocument({
-  url: pdfUrl,
-  disableRange: source === "drive"
-});
+const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,14400);
 if(error)throw error;
 const loadingTask=pdfjsLib.getDocument({url:data.signedUrl});
 currentPDF=await loadingTask.promise;
@@ -1185,45 +1091,7 @@ document.getElementById("uploadFile").value="";
 loadAdminPDFs();
 }catch(e){msg.innerText="Upload error: "+e.message;}
 }
-async function addDrivePDF(){
-  const msg=document.getElementById("driveUploadMessage");
 
-  if(!await isAdmin()){
-    msg.innerText="Admin login required.";
-    return;
-  }
-
-  const type=document.getElementById("driveUploadType").value;
-  const subject=document.getElementById("driveUploadSubject").value;
-  const title=document.getElementById("driveUploadTitle").value.trim();
-  const link=document.getElementById("driveUploadLink").value.trim();
-
-  const match=link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  const fileId=match ? match[1] : null;
-
-  if(!title || !fileId){
-    msg.innerText="Enter title and a valid Google Drive PDF link.";
-    return;
-  }
-
-  msg.innerText="Saving...";
-
-  const {error}=await sb.from("drive_study_materials").insert({
-    subject,
-    title,
-    category:type,
-    file_id:fileId
-  });
-
-  if(error){
-    msg.innerText="Error: "+error.message;
-    return;
-  }
-
-  msg.innerText="Google Drive PDF added successfully.";
-  document.getElementById("driveUploadTitle").value="";
-  document.getElementById("driveUploadLink").value="";
-}
 async function loadAdminPDFs(){
 if(!await isAdmin())return;
 const type=document.getElementById("manageType").value;
