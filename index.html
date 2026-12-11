@@ -10,14 +10,6 @@
 <meta name="author" content="Maritime Exam Pro">
 <meta name="theme-color" content="#102b50">
 <meta name="keywords" content="Maritime Exam Pro, Merchant Navy exam preparation, Second Mate FG, STCW MCQ, Meteorology, Bridge Equipment, Cargo Work, Stability, maritime study materials">
-  <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K166LD58E2"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-K166LD58E2');
-</script>
 <link rel="canonical" href="https://maritimeexampro.github.io/second-mate-pro/">
 
 <meta property="og:type" content="website">
@@ -149,67 +141,6 @@ main{padding:12px}
 .search-box .search-results{
   width:220px;
 }
-  /* Merchant Navy Information Hub */
-
-.merchant-info-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  margin-top:20px;
-}
-
-.merchant-info-card{
-  min-height:150px;
-  padding:22px;
-  border-radius:18px;
-  background:linear-gradient(135deg,#12365b,#061c36);
-  border:1px solid #315d83;
-  color:#ffffff;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  box-shadow:0 5px 15px rgba(0,0,0,0.25);
-  transition:0.3s;
-}
-
-.merchant-info-card h3{
-  color:#f5c542;
-  font-size:19px;
-  margin:0 0 8px;
-}
-
-.merchant-info-card p{
-  color:#e0eaf5;
-  font-size:14px;
-  margin:0;
-  line-height:1.5;
-}
-.merchant-info-card img{
-  width:100%;
-  height:150px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-bottom:14px;
-  display:block;
-}
-.merchant-info-card:hover{
-  transform:translateY(-4px);
-  border-color:#f5c542;
-  box-shadow:0 5px 18px rgba(245,197,66,0.25);
-}
-
-@media(max-width:700px){
-  .merchant-info-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-  }
-}
-
-@media(max-width:420px){
-  .merchant-info-grid{
-    grid-template-columns:1fr;
-  }
-}
 </style>
 </head>
 
@@ -287,58 +218,7 @@ main{padding:12px}
 <div id="folderContent"></div>
 </div>
 </section>
-<section id="merchantInfoPage" class="hidden">
 
-  <button class="secondary" onclick="show('home')">
-    ← Dashboard
-  </button>
-
-  <div class="card">
-    <h2>Merchant Navy Information Hub</h2>
-    <p>Complete guidance about Merchant Navy career, salary, eligibility, courses and admission.</p>
-
-    <div class="merchant-info-grid">
-
-      <div class="merchant-info-card">
-        https://d10wfu188w6k91.cloudfront.net/uploads/a-ships-captain-1024x572.jpg
-        <h3>Merchant Navy Salary</h3>
-        <p>Salary, rank-wise pay and benefits</p>
-      </div>
-
-      <div class="merchant-info-card">
-        https://www.saltyseamarinegroup.com/media/image/8983695IMG_2386.jpeg
-        <h3>Age Limit</h3>
-        <p>Age criteria for Merchant Navy courses</p>
-      </div>
-
-      <div class="merchant-info-card">
-        <img src="https://www.geinstitute.com/uploads/content/classrooms-with-students-attending-lecture.webp" alt="Merchant Navy Cadets Classroom Training">
-        <h3>Eligibility</h3>
-        <p>Education, marks and requirements</p>
-      </div>
-
-      <div class="merchant-info-card">
-        https://maritime.solent.ac.uk/media-library/images/content-pages/maritime-industry/industry-updates-ecdis-8758.xbbd706a0.jpg?crop=600%2C600%2C191%2C0&h=600&w=982
-        <h3>Courses & Admission</h3>
-        <p>DNS, B.Sc Nautical and GP Rating</p>
-      </div>
-
-      <div class="merchant-info-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Figure_1-_Maritime_medical_doctor_in_dialogue_with_seafarer.png" alt="Maritime Doctor Examining Seafarer">
-        <h3>Medical Requirements</h3>
-        <p>Medical fitness and eyesight criteria</p>
-      </div>
-
-      <div class="merchant-info-card">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/US_Merchant_Navy_Captain_on_deck_%28AM_79667-1%29.jpg" alt="Merchant Navy Captain on Deck">
-        <h3>Career & Promotion</h3>
-        <p>Career path and rank progression</p>
-      </div>
-
-    </div>
-  </div>
-
-</section>
 <section id="stcwCoursePage" class="hidden">
 <button class="secondary" onclick="show('home')">← Dashboard</button>
 <div class="card">
@@ -716,8 +596,7 @@ const folders=[
 {name:"DNS / B.Sc Nautical",icon:"🎓",description:"Nautical Science Education"},
 {name:"GP Rating",icon:"🛳️",description:"GP Rating Examination"},
 {name:"MEO Class Exams",icon:"⚙️",description:"Marine Engineer Officer Exams"},
-{name:"GMDSS & ECDIS",icon:"📡",description:"GMDSS and ECDIS Courses"},
-{name:"Merchant Navy Information",icon:"🚢",description:"Salary, Eligibility, Courses, Age Limit and Career"}
+{name:"GMDSS & ECDIS",icon:"📡",description:"GMDSS and ECDIS Courses"}
 ];
 
 let selectedSubject="";
@@ -812,7 +691,6 @@ document.getElementById("mockManageSubject").innerHTML=
 '<option value="All">All Subjects</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 
 function openFolder(i){
-  if(i===8){show("merchantInfoPage");return;}
 if(i===0){show("secondMatePage");return;}
 if(i===3){loadSTCWCourses();show("stcwCoursePage");return;}
 document.getElementById("folderTitle").innerText=folders[i].name;
