@@ -171,9 +171,7 @@ main{padding:12px}
 <button onclick="show('suggestionsPage')" style="background:transparent;color:#e5b442;border:1px solid #d9aa45;padding:7px 16px;margin:0">
 ✉ Suggestions
 </button>
-<button onclick="openCalculators()" style="background:transparent;color:#e5b442;border:none;cursor:pointer;">
-    🧮 Calculators
-</button>
+
 <button onclick="show('aboutPage')" style="background:transparent;color:#e5b442;border:1px solid #d9aa45;padding:7px 16px;margin:0">
 ℹ About Us
 </button>
@@ -1793,4 +1791,58 @@ loadSTCWCourses();
       </div>
     </details>
 
-  
+    <details class="mep-section">
+      <summary>🎓 Career & Education</summary>
+      <div class="mep-links">
+        <a href="#mep-courses">Courses</a>
+        <a href="#mep-eligibility">Eligibility</a>
+        <a href="#mep-admission">Admission Information</a>
+        <a href="#mep-guidance">Career Guidance</a>
+      </div>
+    </details>
+
+    <details class="mep-section">
+      <summary>⚙️ Help & Legal</summary>
+      <div class="mep-links">
+        <a href="#contact">Contact Us</a>
+        <a href="#help">Help Centre</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+    </details>
+
+  </div>
+</aside>
+
+<script>
+function mepToggleMenu(open) {
+
+  const drawer = document.getElementById("mepDrawer");
+  const overlay = document.getElementById("mepOverlay");
+  const button = document.getElementById("mepMenuBtn");
+
+  const shouldOpen =
+    typeof open === "boolean"
+      ? open
+      : !drawer.classList.contains("active");
+
+  drawer.classList.toggle("active", shouldOpen);
+  overlay.classList.toggle("active", shouldOpen);
+
+  button.setAttribute("aria-expanded", shouldOpen);
+
+  document.body.style.overflow =
+    shouldOpen ? "hidden" : "";
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    mepToggleMenu(false);
+  }
+});
+</script>
+
+<!-- END INFORMATION MENU -->
+
+</body>
+</html>
