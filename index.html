@@ -1575,33 +1575,41 @@ showMockDuration();
 loadSTCWCourses();
 </script>
   
-<!-- MARITIME EXAM PRO - INFORMATION MENU -->
+<!-- MARITIME EXAM PRO INFORMATION MENU -->
 
 <style>
 #mepMenuBtn {
   position: fixed !important;
   top: 18px !important;
   right: 18px !important;
-  z-index: 999999 !important;
-  width: 46px;
-  height: 46px;
-  border: 1.5px solid #d9b64c;
-  border-radius: 10px;
-  background: #102e50;
-  color: #f2c653;
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 3px 12px #0003;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 2147483647 !important;
+
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: #102e50 !important;
+  color: #f2c653 !important;
+  border: 1.5px solid #d9b64c !important;
+  border-radius: 10px !important;
+
+  font-size: 26px !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 12px #0003 !important;
 }
 
 #mepOverlay {
-  position: fixed;
-  inset: 0;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483645 !important;
   background: rgba(0,0,0,.55);
-  z-index: 999997;
   opacity: 0;
   visibility: hidden;
   transition: .3s;
@@ -1613,15 +1621,20 @@ loadSTCWCourses();
 }
 
 #mepDrawer {
-  position: fixed;
-  top: 0;
-  right: 0;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+
   width: min(330px, 85vw);
   height: 100vh;
   height: 100dvh;
+
   background: #102e50;
   color: white;
-  z-index: 999998;
+  z-index: 2147483646 !important;
+
   overflow-y: auto;
   transform: translateX(105%);
   transition: transform .3s ease;
@@ -1712,20 +1725,26 @@ loadSTCWCourses();
 }
 </style>
 
+<!-- HAMBURGER BUTTON -->
 <button id="mepMenuBtn"
- onclick="mepToggleMenu(true)"
- aria-label="Open Information Menu">
+ onclick="mepToggleMenu()"
+ aria-label="Information Menu"
+ aria-expanded="false">
  ☰
 </button>
 
+<!-- OVERLAY -->
 <div id="mepOverlay"
- onclick="mepToggleMenu(false)"></div>
+ onclick="mepToggleMenu(false)">
+</div>
 
+<!-- SLIDING MENU -->
 <aside id="mepDrawer">
 
   <div id="mepHeader">
     <button id="mepClose"
      onclick="mepToggleMenu(false)">×</button>
+
     <h2>MARITIME EXAM PRO</h2>
     <p>MERCHANT NAVY INFORMATION HUB</p>
   </div>
@@ -1763,8 +1782,10 @@ loadSTCWCourses();
       <div class="mep-links">
         <a href="https://www.dgshipping.gov.in/"
          target="_blank" rel="noopener">DG Shipping</a>
+
         <a href="https://www.imu.edu.in/"
          target="_blank" rel="noopener">Indian Maritime University</a>
+
         <a href="https://www.imo.org/"
          target="_blank" rel="noopener">International Maritime Organization</a>
       </div>
@@ -1795,14 +1816,23 @@ loadSTCWCourses();
 
 <script>
 function mepToggleMenu(open) {
-  document.getElementById("mepDrawer")
-    .classList.toggle("active", open);
 
-  document.getElementById("mepOverlay")
-    .classList.toggle("active", open);
+  const drawer = document.getElementById("mepDrawer");
+  const overlay = document.getElementById("mepOverlay");
+  const button = document.getElementById("mepMenuBtn");
+
+  const shouldOpen =
+    typeof open === "boolean"
+      ? open
+      : !drawer.classList.contains("active");
+
+  drawer.classList.toggle("active", shouldOpen);
+  overlay.classList.toggle("active", shouldOpen);
+
+  button.setAttribute("aria-expanded", shouldOpen);
 
   document.body.style.overflow =
-    open ? "hidden" : "";
+    shouldOpen ? "hidden" : "";
 }
 
 document.addEventListener("keydown", function(e) {
