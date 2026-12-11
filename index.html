@@ -1846,5 +1846,184 @@ document.addEventListener("keydown", function(e) {
 
 <!-- END INFORMATION MENU -->
 
+<!-- CALCULATORS MODAL -->
+<div id="calculatorsModal" style="display:none;">
+  <div class="calc-container">
+
+    <button onclick="closeCalculators()" class="calc-back">
+      ← Back to Dashboard
+    </button>
+
+    <h2>🧮 Calculators</h2>
+    <p>Select a calculator</p>
+
+    <div class="calc-card" onclick="showAgeCalculator()">
+      📅 Age Calculator
+    </div>
+
+    <div class="calc-card" onclick="showBMICalculator()">
+      ❤️ BMI Calculator
+    </div>
+
+    <div id="calculatorContent"></div>
+  </div>
+</div>
+
+<style>
+#calculatorsModal {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#f4f7fb;
+  overflow-y:auto;
+  padding:20px;
+  box-sizing:border-box;
+}
+.calc-container {
+  max-width:600px;
+  margin:auto;
+  color:#102b50;
+}
+.calc-back {
+  padding:10px 18px;
+  border:0;
+  border-radius:8px;
+  background:#123653;
+  color:white;
+  cursor:pointer;
+}
+.calc-card {
+  background:white;
+  padding:20px;
+  margin:14px 0;
+  border-radius:12px;
+  box-shadow:0 2px 10px #0001;
+  cursor:pointer;
+  font-weight:bold;
+}
+.calc-input {
+  width:100%;
+  padding:13px;
+  margin:8px 0 16px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  box-sizing:border-box;
+}
+.calc-btn {
+  width:100%;
+  padding:13px;
+  background:#123653;
+  color:white;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+}
+.calc-result {
+  margin-top:18px;
+  background:#e8f1fa;
+  padding:16px;
+  border-radius:10px;
+  font-weight:bold;
+}
+</style>
+
+<script>
+function openCalculators(){
+  document.getElementById("calculatorsModal").style.display="block";
+  document.body.style.overflow="hidden";
+}
+
+function closeCalculators(){
+  document.getElementById("calculatorsModal").style.display="none";
+  document.body.style.overflow="";
+}
+
+function showAgeCalculator(){
+  document.getElementById("calculatorContent").innerHTML=`
+    <h3>📅 Age Calculator</h3>
+    <label>Date of Birth</label>
+    <input type="date" id="dob" class="calc-input">
+    <button class="calc-btn" onclick="calculateAge()">Calculate Age</button>
+    <div id="ageResult"></div>
+  `;
+}
+
+function calculateAge(){
+  const value=document.getElementById("dob").value;
+  const result=document.getElementById("ageResult");
+
+  if(!value){
+    result.innerHTML="Please select date of birth.";
+    return;
+  }
+
+  const dob=new Date(value+"T00:00:00");
+  const today=new Date();
+  today.setHours(0,0,0,0);
+
+  if(dob>today){
+    result.innerHTML="Date cannot be in future.";
+    return;
+  }
+
+  let y=today.getFullYear()-dob.getFullYear();
+  let m=today.getMonth()-dob.getMonth();
+  let d=today.getDate()-dob.getDate();
+
+  if(d<0){
+    m--;
+    d+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  }
+
+  if(m<0){
+    y--;
+    m+=12;
+  }
+
+  result.innerHTML=`
+    <div class="calc-result">
+      Your Age:<br>
+      ${y} Years, ${m} Months, ${d} Days
+    </div>`;
+}
+
+function showBMICalculator(){
+  document.getElementById("calculatorContent").innerHTML=`
+    <h3>❤️ BMI Calculator</h3>
+    <label>Height (cm)</label>
+    <input type="number" id="bmiHeight" class="calc-input" placeholder="Example: 175">
+    <label>Weight (kg)</label>
+    <input type="number" id="bmiWeight" class="calc-input" placeholder="Example: 70">
+    <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+    <div id="bmiResult"></div>
+  `;
+}
+
+function calculateBMI(){
+  const h=Number(document.getElementById("bmiHeight").value);
+  const w=Number(document.getElementById("bmiWeight").value);
+  const result=document.getElementById("bmiResult");
+
+  if(!h||!w||h<=0||w<=0||h>300||w>500){
+    result.innerHTML="Please enter valid height and weight.";
+    return;
+  }
+
+  const bmi=w/((h/100)**2);
+  let category;
+
+  if(bmi<18.5) category="Underweight";
+  else if(bmi<25) category="Normal";
+  else if(bmi<30) category="Overweight";
+  else category="Obese";
+
+  result.innerHTML=`
+    <div class="calc-result">
+      Your BMI: ${bmi.toFixed(1)}<br>
+      Category: ${category}
+    </div>`;
+}
+</script>
+
 </body>
 </html>
