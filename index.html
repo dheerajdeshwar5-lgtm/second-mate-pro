@@ -174,6 +174,522 @@ main{padding:12px}
 <button onclick="openCalculators()" style="background:transparent;color:#e5b442;border:none;cursor:pointer;">
     🧮 Calculators
 </button>
+  
+<!-- FILE TOOLS BUTTON -->
+<button onclick="ftOpen()" style="background:transparent;color:#e5b442;border:none;cursor:pointer;padding:10px;">
+  📁 File Tools
+</button>
+
+<!-- FILE TOOLS MODAL -->
+<div id="ftModal" style="display:none;">
+  <div class="ft-container">
+
+    <button class="ft-back" onclick="ftClose()">← Back to Dashboard</button>
+
+    <h2>📁 File Tools</h2>
+    <p>Compress your photos and PDF files</p>
+
+    <div class="ft-card" onclick="ftShow('photo')">
+      <span>🖼️</span>
+      <div>
+        <b>Photo Compressor</b>
+        <small>Reduce JPG, PNG and WebP size</small>
+      </div>
+    </div>
+
+    <div class="ft-card" onclick="ftShow('pdf')">
+      <span>📄</span>
+      <div>
+        <b>PDF Compressor</b>
+        <small>Reduce PDF document size</small>
+      </div>
+    </div>
+
+    <div id="ftWork"></div>
+
+  </div>
+</div>
+
+<style>
+#ftModal {
+  position:fixed;
+  inset:0;
+  z-index:100000;
+  background:#f3f6fb;
+  overflow-y:auto;
+  padding:20px;
+  box-sizing:border-box;
+  color:#153452;
+  font-family:Arial,sans-serif;
+}
+
+.ft-container {
+  max-width:600px;
+  margin:auto;
+}
+
+.ft-back {
+  background:#123653;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 17px;
+  cursor:pointer;
+}
+
+.ft-card {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:white;
+  padding:19px;
+  margin:14px 0;
+  border-radius:13px;
+  box-shadow:0 2px 9px #0001;
+  cursor:pointer;
+}
+
+.ft-card span {
+  font-size:30px;
+}
+
+.ft-card small {
+  display:block;
+  color:#777;
+  margin-top:6px;
+}
+
+.ft-panel {
+  background:white;
+  padding:20px;
+  border-radius:13px;
+  margin-top:20px;
+  box-shadow:0 2px 10px #0001;
+}
+
+.ft-input {
+  width:100%;
+  padding:13px;
+  margin:10px 0 18px;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  box-sizing:border-box;
+}
+
+.ft-btn {
+  width:100%;
+  padding:14px;
+  background:#123653;
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.ft-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.ft-result {
+  background:#edf4fa;
+  padding:15px;
+  border-radius:9px;
+  margin-top:15px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.ft-note {
+  font-size:12px;
+  color:#777;
+  line-height:1.6;
+}
+
+.ft-status {
+  margin-top:12px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+</style>
+
+<script>
+(function(){
+
+  const ftModal = document.getElementById("ftModal");
+  const ftWork = document.getElementById("ftWork");
+
+  let ftBusy = false;
+
+  window.ftOpen = function(){
+    ftModal.style.display = "block";
+    document.body.style.overflow = "hidden";
+  };
+
+  window.ftClose = function(){
+    if(ftBusy) return;
+    ftModal.style.display = "none";
+    document.body.style.overflow = "";
+  };
+
+  function ftSize(bytes){
+    if(bytes < 1024) return bytes + " B";
+    if(bytes < 1024*1024)
+      return (bytes/1024).toFixed(1)+" KB";
+    return (bytes/(1024*1024)).toFixed(2)+" MB";
+  }
+
+  function ftStatus(message){
+    const el = document.getElementById("ftStatus");
+    if(el) el.textContent = message;
+  }
+
+  function ftLoadScript(src){
+    return new Promise((resolve,reject)=>{
+      const existing = document.querySelector(
+        'script[src="'+src+'"]'
+      );
+
+      if(existing){
+        if(existing.dataset.loaded === "yes"){
+          resolve();
+          return;
+        }
+        existing.addEventListener("load",resolve,{once:true});
+        existing.addEventListener("error",reject,{once:true});
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = ()=>{
+        script.dataset.loaded = "yes";
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  window.ftShow = function(type){
+
+    if(type === "photo"){
+      ftWork.innerHTML = `
+        <div class="ft-panel">
+          <h3>🖼️ Photo Compressor</h3>
+
+          <label>Select Photo</label>
+          <input class="ft-input" type="file"
+            id="ftPhoto"
+            accept="image/jpeg,image/png,image/webp">
+
+          <label>Image Quality: <b id="ftQualityLabel">70%</b></label>
+          <input class="ft-input" type="range"
+            id="ftQuality"
+            min="10" max="95" value="70">
+
+          <p class="ft-note">
+            Compressed photos are saved as JPEG.
+            Transparent backgrounds will become white.
+          </p>
+
+          <button class="ft-btn" id="ftPhotoBtn"
+            onclick="ftCompressPhoto()">
+            Compress Photo
+          </button>
+
+          <div id="ftStatus" class="ft-status"></div>
+          <div id="ftPhotoResult"></div>
+        </div>
+      `;
+
+      document.getElementById("ftQuality").oninput = function(){
+        document.getElementById("ftQualityLabel").textContent =
+          this.value+"%";
+      };
+    }
+
+    if(type === "pdf"){
+      ftWork.innerHTML = `
+        <div class="ft-panel">
+          <h3>📄 PDF Compressor</h3>
+
+          <label>Select PDF</label>
+          <input class="ft-input" type="file"
+            id="ftPDF" accept="application/pdf">
+
+          <label>Compression Quality</label>
+          <select class="ft-input" id="ftPDFQuality">
+            <option value="0.80">High quality</option>
+            <option value="0.60" selected>Medium compression</option>
+            <option value="0.40">High compression</option>
+          </select>
+
+          <p class="ft-note">
+            PDF pages are converted into images.
+            Text selection, links, forms and original
+            vector content will not be preserved.
+            Large PDFs may require substantial device memory.
+            Maximum recommended upload: 30 MB.
+          </p>
+
+          <button class="ft-btn" id="ftPDFBtn"
+            onclick="ftCompressPDF()">
+            Compress PDF
+          </button>
+
+          <div id="ftStatus" class="ft-status"></div>
+          <div id="ftPDFResult"></div>
+        </div>
+      `;
+    }
+  };
+
+  window.ftCompressPhoto = async function(){
+
+    const input = document.getElementById("ftPhoto");
+    const btn = document.getElementById("ftPhotoBtn");
+    const file = input.files[0];
+
+    if(!file){
+      ftStatus("Please select a photo.");
+      return;
+    }
+
+    if(!file.type.startsWith("image/")){
+      ftStatus("Invalid image file.");
+      return;
+    }
+
+    ftBusy = true;
+    btn.disabled = true;
+    ftStatus("Compressing photo...");
+
+    try{
+      const image = new Image();
+      const url = URL.createObjectURL(file);
+
+      await new Promise((resolve,reject)=>{
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+
+      const maxDimension = 2500;
+      const scale = Math.min(
+        1,
+        maxDimension / Math.max(image.width,image.height)
+      );
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width*scale);
+      canvas.height = Math.round(image.height*scale);
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+
+      const quality =
+        Number(document.getElementById("ftQuality").value)/100;
+
+      const blob = await new Promise(resolve=>{
+        canvas.toBlob(resolve,"image/jpeg",quality);
+      });
+
+      URL.revokeObjectURL(url);
+
+      if(!blob) throw new Error("Image compression failed.");
+
+      const outputURL = URL.createObjectURL(blob);
+      const saved = file.name.replace(/\.[^.]+$/,"")+"_compressed.jpg";
+
+      document.getElementById("ftPhotoResult").innerHTML = `
+        <div class="ft-result">
+          Original: ${ftSize(file.size)}<br>
+          Compressed: ${ftSize(blob.size)}<br>
+          ${
+            blob.size < file.size
+            ? "Reduced by "+((1-blob.size/file.size)*100).toFixed(1)+"%"
+            : "The compressed file is not smaller than the original."
+          }
+          <br>
+          <a href="${outputURL}" download="${saved}">
+            <button class="ft-btn">⬇ Download Compressed Photo</button>
+          </a>
+        </div>
+      `;
+
+      ftStatus("Photo compression complete.");
+
+    }catch(error){
+      ftStatus("Error: "+error.message);
+    }finally{
+      ftBusy = false;
+      btn.disabled = false;
+    }
+  };
+
+  window.ftCompressPDF = async function(){
+
+    const input = document.getElementById("ftPDF");
+    const btn = document.getElementById("ftPDFBtn");
+    const file = input.files[0];
+
+    if(!file){
+      ftStatus("Please select a PDF.");
+      return;
+    }
+
+    if(file.type !== "application/pdf" &&
+       !file.name.toLowerCase().endsWith(".pdf")){
+      ftStatus("Please select a valid PDF.");
+      return;
+    }
+
+    if(file.size > 30*1024*1024){
+      ftStatus("PDF is larger than 30 MB. Please use a smaller file.");
+      return;
+    }
+
+    ftBusy = true;
+    btn.disabled = true;
+
+    let pdfDocument = null;
+
+    try{
+      ftStatus("Loading PDF compression engine...");
+
+      await ftLoadScript(
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+      );
+
+      await ftLoadScript(
+        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      );
+
+      if(!window.pdfjsLib || !window.jspdf){
+        throw new Error("Compression libraries could not load.");
+      }
+
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      ftStatus("Reading PDF...");
+
+      const buffer = await file.arrayBuffer();
+
+      pdfDocument = await window.pdfjsLib.getDocument({
+        data:new Uint8Array(buffer)
+      }).promise;
+
+      if(pdfDocument.numPages > 100){
+        throw new Error("Maximum 100 pages allowed.");
+      }
+
+      const quality = Number(
+        document.getElementById("ftPDFQuality").value
+      );
+
+      let outputPDF = null;
+
+      for(let pageNo=1;pageNo<=pdfDocument.numPages;pageNo++){
+
+        ftStatus(
+          "Compressing page "+pageNo+
+          " of "+pdfDocument.numPages+"..."
+        );
+
+        const page = await pdfDocument.getPage(pageNo);
+        const viewport = page.getViewport({scale:1.4});
+
+        if(viewport.width*viewport.height > 18000000){
+          throw new Error("A page is too large to process safely.");
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+
+        const ctx = canvas.getContext("2d");
+
+        await page.render({
+          canvasContext:ctx,
+          viewport:viewport,
+          background:"rgb(255,255,255)"
+        }).promise;
+
+        const imageData = canvas.toDataURL("image/jpeg",quality);
+
+        const widthMM = viewport.width*0.264583;
+        const heightMM = viewport.height*0.264583;
+
+        if(!outputPDF){
+          outputPDF = new window.jspdf.jsPDF({
+            orientation:widthMM > heightMM ? "landscape":"portrait",
+            unit:"mm",
+            format:[widthMM,heightMM],
+            compress:true
+          });
+        }else{
+          outputPDF.addPage(
+            [widthMM,heightMM],
+            widthMM > heightMM ? "landscape":"portrait"
+          );
+        }
+
+        outputPDF.addImage(
+          imageData,
+          "JPEG",
+          0,0,widthMM,heightMM,
+          undefined,
+          "FAST"
+        );
+
+        canvas.width = 1;
+        canvas.height = 1;
+        page.cleanup();
+      }
+
+      const blob = outputPDF.output("blob");
+      const outputURL = URL.createObjectURL(blob);
+
+      const saved = file.name.replace(/\.pdf$/i,"")+"_compressed.pdf";
+
+      document.getElementById("ftPDFResult").innerHTML = `
+        <div class="ft-result">
+          Original: ${ftSize(file.size)}<br>
+          Compressed: ${ftSize(blob.size)}<br>
+          ${
+            blob.size < file.size
+            ? "Reduced by "+((1-blob.size/file.size)*100).toFixed(1)+"%"
+            : "The new PDF is not smaller than the original."
+          }
+          <br>
+          <a href="${outputURL}" download="${saved}">
+            <button class="ft-btn">⬇ Download Compressed PDF</button>
+          </a>
+        </div>
+      `;
+
+      ftStatus("PDF compression complete.");
+
+    }catch(error){
+      ftStatus("Error: "+error.message);
+    }finally{
+      if(pdfDocument){
+        await pdfDocument.destroy().catch(()=>{});
+      }
+      ftBusy = false;
+      btn.disabled = false;
+    }
+  };
+
+})();
+</script>
+
 <button onclick="show('aboutPage')" style="background:transparent;color:#e5b442;border:1px solid #d9aa45;padding:7px 16px;margin:0">
 ℹ About Us
 </button>
