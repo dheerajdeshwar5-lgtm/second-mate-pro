@@ -700,6 +700,7 @@ document.getElementById("mockManageSubject").innerHTML=
 '<option value="All">All Subjects</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 
 function openFolder(i){
+  if(i===8){show("merchantInfoPage");return;}
 if(i===0){show("secondMatePage");return;}
 if(i===3){loadSTCWCourses();show("stcwCoursePage");return;}
 document.getElementById("folderTitle").innerText=folders[i].name;
