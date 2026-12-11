@@ -1574,5 +1574,229 @@ alert("Delete error: "+e.message);
 showMockDuration();
 loadSTCWCourses();
 </script>
+  
+<!-- MARITIME EXAM PRO INFORMATION MENU -->
+
+<style>
+.mep-menu-btn {
+  position: fixed;
+  top: 115px;
+  right: 16px;
+  z-index: 99999;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #d9b64c;
+  border-radius: 10px;
+  background: #102e50;
+  color: #f2c653;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #0003;
+}
+
+.mep-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 99998;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.mep-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mep-drawer {
+  position: fixed;
+  top: 0;
+  right: -340px;
+  width: min(320px, 85vw);
+  height: 100%;
+  background: #102e50;
+  color: white;
+  z-index: 99999;
+  overflow-y: auto;
+  transition: right .3s ease;
+  box-shadow: -5px 0 20px #0003;
+}
+
+.mep-drawer.active {
+  right: 0;
+}
+
+.mep-head {
+  padding: 25px 20px;
+  background: #0b2039;
+  border-bottom: 2px solid #d9b64c;
+}
+
+.mep-head h2 {
+  color: #edc34d;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.mep-head p {
+  color: #dce7f4;
+  font-size: 12px;
+  margin: 0;
+}
+
+.mep-close {
+  float: right;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.mep-content {
+  padding: 15px;
+}
+
+.mep-section {
+  margin-bottom: 13px;
+  border: 1px solid #345474;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.mep-section summary {
+  padding: 15px 12px;
+  color: #f1c653;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mep-section summary:after {
+  content: "+";
+  float: right;
+  font-size: 19px;
+}
+
+.mep-section[open] summary:after {
+  content: "−";
+}
+
+.mep-links {
+  padding: 0 12px 12px;
+}
+
+.mep-links a {
+  display: block;
+  color: #e2eaf4;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 10px 8px;
+  border-top: 1px solid #345474;
+}
+
+.mep-links a:hover {
+  color: #f2c653;
+  background: #193c60;
+}
+</style>
+
+<button class="mep-menu-btn"
+ onclick="mepToggle(true)" aria-label="Open Information Menu">
+ ☰
+</button>
+
+<div class="mep-overlay" id="mepOverlay"
+ onclick="mepToggle(false)"></div>
+
+<aside class="mep-drawer" id="mepDrawer">
+
+  <div class="mep-head">
+    <button class="mep-close"
+     onclick="mepToggle(false)">×</button>
+    <h2>MARITIME EXAM PRO</h2>
+    <p>MERCHANT NAVY INFORMATION HUB</p>
+  </div>
+
+  <div class="mep-content">
+
+    <details class="mep-section">
+      <summary>🚢 Merchant Navy Information</summary>
+      <div class="mep-links">
+        <a href="#mep-introduction">Introduction to Merchant Navy</a>
+        <a href="#mep-deck">Deck Department</a>
+        <a href="#mep-engine">Engine Department</a>
+        <a href="#mep-ranks">Ranks & Responsibilities</a>
+        <a href="#mep-salary">Salary & Career Growth</a>
+        <a href="#mep-ships">Types of Ships</a>
+        <a href="#mep-life">Life at Sea</a>
+        <a href="#mep-joining">Joining Process</a>
+        <a href="#mep-certificates">Documents & Certificates</a>
+        <a href="#mep-career">Career Opportunities</a>
+        <a href="#mep-terms">Maritime Terminology</a>
+      </div>
+    </details>
+
+    <details class="mep-section">
+      <summary>📰 News & Updates</summary>
+      <div class="mep-links">
+        <a href="#mep-news">Latest Merchant Navy News</a>
+        <a href="#mep-circulars">Shipping Circulars</a>
+        <a href="#mep-notifications">Important Notifications</a>
+      </div>
+    </details>
+
+    <details class="mep-section">
+      <summary>🏛️ Official Resources</summary>
+      <div class="mep-links">
+        <a href="https://www.dgshipping.gov.in/" target="_blank" rel="noopener">DG Shipping</a>
+        <a href="https://www.imu.edu.in/" target="_blank" rel="noopener">Indian Maritime University</a>
+        <a href="https://www.imo.org/" target="_blank" rel="noopener">International Maritime Organization</a>
+      </div>
+    </details>
+
+    <details class="mep-section">
+      <summary>🎓 Career & Education</summary>
+      <div class="mep-links">
+        <a href="#mep-courses">Courses</a>
+        <a href="#mep-eligibility">Eligibility</a>
+        <a href="#mep-admission">Admission Information</a>
+        <a href="#mep-guidance">Career Guidance</a>
+      </div>
+    </details>
+
+    <details class="mep-section">
+      <summary>⚙️ Help & Legal</summary>
+      <div class="mep-links">
+        <a href="#contact">Contact Us</a>
+        <a href="#help">Help Centre</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+    </details>
+
+  </div>
+</aside>
+
+<script>
+function mepToggle(open) {
+  document.getElementById("mepDrawer")
+    .classList.toggle("active", open);
+
+  document.getElementById("mepOverlay")
+    .classList.toggle("active", open);
+
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") mepToggle(false);
+});
+</script>
+
+<!-- END MARITIME EXAM PRO MENU -->
+
 </body>
 </html>
