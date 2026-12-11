@@ -1575,86 +1575,91 @@ showMockDuration();
 loadSTCWCourses();
 </script>
   
-<!-- MARITIME EXAM PRO INFORMATION MENU -->
+<!-- MARITIME EXAM PRO - INFORMATION MENU -->
 
 <style>
-.mep-menu-btn {
-  position: fixed;
-  top: 115px;
-  right: 16px;
-  z-index: 99999;
-  width: 48px;
-  height: 48px;
+#mepMenuBtn {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  z-index: 999999 !important;
+  width: 46px;
+  height: 46px;
   border: 1.5px solid #d9b64c;
   border-radius: 10px;
   background: #102e50;
   color: #f2c653;
-  font-size: 27px;
+  font-size: 26px;
   cursor: pointer;
   box-shadow: 0 3px 12px #0003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.mep-overlay {
+#mepOverlay {
   position: fixed;
   inset: 0;
-  background: #0008;
-  z-index: 99998;
+  background: rgba(0,0,0,.55);
+  z-index: 999997;
   opacity: 0;
   visibility: hidden;
   transition: .3s;
 }
 
-.mep-overlay.active {
+#mepOverlay.active {
   opacity: 1;
   visibility: visible;
 }
 
-.mep-drawer {
+#mepDrawer {
   position: fixed;
   top: 0;
-  right: -340px;
-  width: min(320px, 85vw);
-  height: 100%;
+  right: 0;
+  width: min(330px, 85vw);
+  height: 100vh;
+  height: 100dvh;
   background: #102e50;
   color: white;
-  z-index: 99999;
+  z-index: 999998;
   overflow-y: auto;
-  transition: right .3s ease;
-  box-shadow: -5px 0 20px #0003;
+  transform: translateX(105%);
+  transition: transform .3s ease;
+  box-shadow: -5px 0 20px #0004;
 }
 
-.mep-drawer.active {
-  right: 0;
+#mepDrawer.active {
+  transform: translateX(0);
 }
 
-.mep-head {
-  padding: 25px 20px;
+#mepHeader {
   background: #0b2039;
+  padding: 25px 20px;
   border-bottom: 2px solid #d9b64c;
 }
 
-.mep-head h2 {
+#mepHeader h2 {
   color: #edc34d;
   font-size: 19px;
   margin: 0 0 7px;
 }
 
-.mep-head p {
+#mepHeader p {
   color: #dce7f4;
-  font-size: 12px;
+  font-size: 11px;
   margin: 0;
 }
 
-.mep-close {
+#mepClose {
   float: right;
   color: white;
   background: none;
-  border: 0;
+  border: none;
   font-size: 28px;
   cursor: pointer;
 }
 
-.mep-content {
+#mepContent {
   padding: 15px;
 }
 
@@ -1672,6 +1677,10 @@ loadSTCWCourses();
   font-weight: bold;
   cursor: pointer;
   list-style: none;
+}
+
+.mep-section summary::-webkit-details-marker {
+  display: none;
 }
 
 .mep-section summary:after {
@@ -1693,7 +1702,7 @@ loadSTCWCourses();
   color: #e2eaf4;
   text-decoration: none;
   font-size: 13px;
-  padding: 10px 8px;
+  padding: 11px 8px;
   border-top: 1px solid #345474;
 }
 
@@ -1703,24 +1712,25 @@ loadSTCWCourses();
 }
 </style>
 
-<button class="mep-menu-btn"
- onclick="mepToggle(true)" aria-label="Open Information Menu">
+<button id="mepMenuBtn"
+ onclick="mepToggleMenu(true)"
+ aria-label="Open Information Menu">
  ☰
 </button>
 
-<div class="mep-overlay" id="mepOverlay"
- onclick="mepToggle(false)"></div>
+<div id="mepOverlay"
+ onclick="mepToggleMenu(false)"></div>
 
-<aside class="mep-drawer" id="mepDrawer">
+<aside id="mepDrawer">
 
-  <div class="mep-head">
-    <button class="mep-close"
-     onclick="mepToggle(false)">×</button>
+  <div id="mepHeader">
+    <button id="mepClose"
+     onclick="mepToggleMenu(false)">×</button>
     <h2>MARITIME EXAM PRO</h2>
     <p>MERCHANT NAVY INFORMATION HUB</p>
   </div>
 
-  <div class="mep-content">
+  <div id="mepContent">
 
     <details class="mep-section">
       <summary>🚢 Merchant Navy Information</summary>
@@ -1751,9 +1761,12 @@ loadSTCWCourses();
     <details class="mep-section">
       <summary>🏛️ Official Resources</summary>
       <div class="mep-links">
-        <a href="https://www.dgshipping.gov.in/" target="_blank" rel="noopener">DG Shipping</a>
-        <a href="https://www.imu.edu.in/" target="_blank" rel="noopener">Indian Maritime University</a>
-        <a href="https://www.imo.org/" target="_blank" rel="noopener">International Maritime Organization</a>
+        <a href="https://www.dgshipping.gov.in/"
+         target="_blank" rel="noopener">DG Shipping</a>
+        <a href="https://www.imu.edu.in/"
+         target="_blank" rel="noopener">Indian Maritime University</a>
+        <a href="https://www.imo.org/"
+         target="_blank" rel="noopener">International Maritime Organization</a>
       </div>
     </details>
 
@@ -1781,22 +1794,25 @@ loadSTCWCourses();
 </aside>
 
 <script>
-function mepToggle(open) {
+function mepToggleMenu(open) {
   document.getElementById("mepDrawer")
     .classList.toggle("active", open);
 
   document.getElementById("mepOverlay")
     .classList.toggle("active", open);
 
-  document.body.style.overflow = open ? "hidden" : "";
+  document.body.style.overflow =
+    open ? "hidden" : "";
 }
 
 document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") mepToggle(false);
+  if (e.key === "Escape") {
+    mepToggleMenu(false);
+  }
 });
 </script>
 
-<!-- END MARITIME EXAM PRO MENU -->
+<!-- END INFORMATION MENU -->
 
 </body>
 </html>
